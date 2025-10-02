@@ -42,7 +42,7 @@ export function TestimonialsSection() {
   }
 
   return (
-    <section className="py-24 bg-white">
+    <section id="testimonios" className="py-24 bg-brand-primary">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -51,11 +51,11 @@ export function TestimonialsSection() {
           transition={{ duration: 0.8 }}
           className="text-center mb-16"
         >
-          <h2 className="font-orbitron text-4xl md:text-6xl font-bold text-brand-primary mb-6">
+          <h2 className="font-orbitron text-4xl md:text-6xl font-bold text-white mb-6">
             Lo Que Dicen Nuestros Clientes
           </h2>
-          <div className="w-24 h-1 bg-brand-primary mx-auto mb-6" />
-          <p className="font-inter text-lg text-brand-primary/70 leading-relaxed">Historias de éxito reales</p>
+          <div className="w-24 h-1 bg-white mx-auto mb-6" />
+          <p className="font-inter text-lg text-white/80 leading-relaxed">Historias de éxito reales</p>
         </motion.div>
 
         <div className="max-w-4xl mx-auto relative">
@@ -67,7 +67,7 @@ export function TestimonialsSection() {
               exit={{ opacity: 0, x: -50 }}
               transition={{ duration: 0.5 }}
             >
-              <Card className="p-10 md:p-16 bg-brand-light/50 backdrop-blur-lg shadow-xl border-none rounded-3xl">
+              <Card className="p-10 md:p-16 bg-white/95 backdrop-blur-lg shadow-xl border-none rounded-3xl">
                 <Quote className="w-12 h-12 text-brand-primary/30 mb-8" />
                 <p className="font-inter text-xl md:text-2xl text-brand-primary mb-10 text-pretty leading-relaxed">
                   "{testimonials[currentIndex].quote}"
@@ -96,7 +96,7 @@ export function TestimonialsSection() {
               onClick={prev}
               variant="outline"
               size="icon"
-              className="rounded-full border-2 border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white bg-white transition-all duration-300"
+              className="rounded-full border-2 border-white text-white hover:bg-white hover:text-brand-primary bg-transparent transition-all duration-300"
             >
               <ChevronLeft className="w-5 h-5" />
             </Button>
@@ -106,7 +106,7 @@ export function TestimonialsSection() {
                   key={index}
                   onClick={() => setCurrentIndex(index)}
                   className={`h-2 rounded-full transition-all duration-300 ${
-                    index === currentIndex ? "bg-brand-primary w-8" : "bg-brand-primary/30 w-2"
+                    index === currentIndex ? "bg-white w-8" : "bg-white/30 w-2"
                   }`}
                   aria-label={`Go to testimonial ${index + 1}`}
                 />
@@ -116,7 +116,7 @@ export function TestimonialsSection() {
               onClick={next}
               variant="outline"
               size="icon"
-              className="rounded-full border-2 border-brand-primary text-brand-primary hover:bg-brand-primary hover:text-white bg-white transition-all duration-300"
+              className="rounded-full border-2 border-white text-white hover:bg-white hover:text-brand-primary bg-transparent transition-all duration-300"
             >
               <ChevronRight className="w-5 h-5" />
             </Button>

@@ -1,20 +1,22 @@
 "use client"
 
 import { motion, AnimatePresence } from "framer-motion"
-import { Bot, User, Send } from "lucide-react"
+import { User, Send } from "lucide-react"
 import { Card } from "@/components/ui/card"
 import { useState, useEffect } from "react"
+import Image from "next/image"
 
 export function ChatbotDemo() {
   const [visibleMessages, setVisibleMessages] = useState<number>(0)
   const [isTyping, setIsTyping] = useState(false)
 
   const messages = [
-    { type: "bot", text: "¡Hola! Soy tu asistente de CrecenIA. ¿En qué puedo ayudarte?" },
-    { type: "user", text: "Quiero reservar mesa para mañana." },
-    { type: "bot", text: "Perfecto, ¿para cuántas personas?" },
-    { type: "user", text: "4 personas." },
-    { type: "bot", text: "Reserva confirmada en tu restaurante para mañana a las 20:00h." },
+    { type: "user", text: "¿Cuánto tardan en implementar un chatbot?" },
+    { type: "bot", text: "Normalmente entre 1 y 2 semanas, dependiendo de la complejidad." },
+    { type: "user", text: "¿Necesito saber de tecnología para usarlo?" },
+    { type: "bot", text: "No, nosotros configuramos todo. Tú solo usas el sistema." },
+    { type: "user", text: "¿Qué sectores pueden beneficiarse?" },
+    { type: "bot", text: "Restauración, inmobiliarias, comercio local, turismo y más." },
   ]
 
   useEffect(() => {
@@ -30,7 +32,7 @@ export function ChatbotDemo() {
   }, [visibleMessages, messages.length])
 
   return (
-    <section id="chatbot-demo" className="py-24 bg-gradient-to-b from-white to-brand-light/30">
+    <section id="chatbot-demo" className="py-24 bg-white">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -50,11 +52,17 @@ export function ChatbotDemo() {
           </div>
 
           <div className="flex justify-center">
-            <div className="w-full max-w-[1000px]">
-              <Card className="bg-white/80 backdrop-blur-xl shadow-2xl rounded-3xl border border-brand-primary/10 overflow-hidden">
+            <div className="w-full max-w-3xl px-2 md:px-0">
+              <Card className="bg-white/60 backdrop-blur-xl shadow-2xl rounded-3xl border border-brand-primary/20 overflow-hidden">
                 <div className="bg-brand-primary px-6 py-4 flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center">
-                    <Bot className="w-5 h-5 text-white" />
+                  <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center p-1.5">
+                    <Image
+                      src="/images/crecenia-logo.png"
+                      alt="CrecenIA"
+                      width={32}
+                      height={32}
+                      className="w-full h-full object-contain"
+                    />
                   </div>
                   <div>
                     <h3 className="font-roboto-mono text-white font-semibold text-base">Asistente CrecenIA</h3>
@@ -72,22 +80,37 @@ export function ChatbotDemo() {
                         transition={{ duration: 0.5 }}
                         className={`flex gap-3 ${message.type === "user" ? "flex-row-reverse" : ""}`}
                       >
+                        {message.type === "bot" ? (
+                          <motion.div
+                            animate={{
+                              boxShadow: [
+                                "0 0 0px rgba(61, 43, 255, 0)",
+                                "0 0 20px rgba(61, 43, 255, 0.6)",
+                                "0 0 0px rgba(61, 43, 255, 0)",
+                              ],
+                            }}
+                            transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
+                            className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center shadow-md bg-white p-1"
+                          >
+                            <Image
+                              src="/images/crecenia-logo.png"
+                              alt="CrecenIA"
+                              width={24}
+                              height={24}
+                              className="w-full h-full object-contain"
+                            />
+                          </motion.div>
+                        ) : (
+                          <div className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center shadow-md bg-brand-primary/10 border-2 border-brand-primary">
+                            <User className="w-4 h-4 text-brand-primary" />
+                          </div>
+                        )}
+
                         <div
-                          className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center shadow-md ${
-                            message.type === "bot" ? "bg-brand-primary" : "bg-[#00d4ff]"
-                          }`}
-                        >
-                          {message.type === "bot" ? (
-                            <Bot className="w-4 h-4 text-white" />
-                          ) : (
-                            <User className="w-4 h-4 text-white" />
-                          )}
-                        </div>
-                        <div
-                          className={`max-w-[75%] px-4 py-2.5 rounded-2xl font-inter text-sm shadow-sm ${
+                          className={`max-w-[75%] px-4 py-2.5 rounded-2xl font-inter text-sm shadow-sm transition-all hover:shadow-md ${
                             message.type === "bot"
-                              ? "bg-brand-primary/10 text-brand-primary rounded-tl-none"
-                              : "bg-[#00d4ff] text-white rounded-tr-none"
+                              ? "bg-[#3d2bff] text-white rounded-tl-none"
+                              : "bg-white text-brand-primary border-2 border-brand-primary rounded-tr-none"
                           }`}
                         >
                           {message.text}
@@ -102,23 +125,39 @@ export function ChatbotDemo() {
                         exit={{ opacity: 0 }}
                         className="flex gap-3"
                       >
-                        <div className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center shadow-md bg-brand-primary">
-                          <Bot className="w-4 h-4 text-white" />
-                        </div>
-                        <div className="bg-brand-primary/10 px-4 py-2.5 rounded-2xl rounded-tl-none">
+                        <motion.div
+                          animate={{
+                            boxShadow: [
+                              "0 0 0px rgba(61, 43, 255, 0)",
+                              "0 0 20px rgba(61, 43, 255, 0.6)",
+                              "0 0 0px rgba(61, 43, 255, 0)",
+                            ],
+                          }}
+                          transition={{ duration: 2, repeat: Number.POSITIVE_INFINITY }}
+                          className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center shadow-md bg-white p-1"
+                        >
+                          <Image
+                            src="/images/crecenia-logo.png"
+                            alt="CrecenIA"
+                            width={24}
+                            height={24}
+                            className="w-full h-full object-contain"
+                          />
+                        </motion.div>
+                        <div className="bg-[#3d2bff]/10 px-4 py-2.5 rounded-2xl rounded-tl-none">
                           <div className="flex gap-1">
                             <motion.div
-                              className="w-2 h-2 bg-brand-primary rounded-full"
+                              className="w-2 h-2 bg-[#3d2bff] rounded-full"
                               animate={{ scale: [1, 1.3, 1] }}
                               transition={{ duration: 0.6, repeat: Number.POSITIVE_INFINITY, delay: 0 }}
                             />
                             <motion.div
-                              className="w-2 h-2 bg-brand-primary rounded-full"
+                              className="w-2 h-2 bg-[#3d2bff] rounded-full"
                               animate={{ scale: [1, 1.3, 1] }}
                               transition={{ duration: 0.6, repeat: Number.POSITIVE_INFINITY, delay: 0.2 }}
                             />
                             <motion.div
-                              className="w-2 h-2 bg-brand-primary rounded-full"
+                              className="w-2 h-2 bg-[#3d2bff] rounded-full"
                               animate={{ scale: [1, 1.3, 1] }}
                               transition={{ duration: 0.6, repeat: Number.POSITIVE_INFINITY, delay: 0.4 }}
                             />
@@ -133,16 +172,16 @@ export function ChatbotDemo() {
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
                       transition={{ delay: 0.5, duration: 0.5 }}
-                      className="text-center py-4"
+                      className="text-center py-4 px-2"
                     >
-                      <p className="font-inter text-sm text-brand-primary/60 italic">
-                        Esta es una demostración interactiva — Próximamente disponible en WhatsApp, Instagram y tu web.
+                      <p className="font-inter text-sm text-brand-primary/70 font-medium">
+                        Demo de chatbot — próximamente disponible en WhatsApp, Instagram y tu web
                       </p>
                     </motion.div>
                   )}
                 </div>
 
-                <div className="border-t border-brand-primary/10 p-4 bg-brand-light/30">
+                <div className="border-t border-brand-primary/10 p-4 bg-white/40 backdrop-blur-sm">
                   <div className="flex gap-2">
                     <input
                       type="text"

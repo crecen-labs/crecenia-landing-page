@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { ArrowDown, ArrowRight } from "lucide-react"
+import { ArrowRight, Sparkles } from "lucide-react"
 import { useEffect, useState } from "react"
 
 function NeuralNetworkBackground() {
@@ -13,7 +13,7 @@ function NeuralNetworkBackground() {
     const newNodes = Array.from({ length: 25 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
-      y: Math.random() * 100,
+      y: Math.random() * 80, // Limited to 80% instead of 100%
       delay: Math.random() * 2,
     }))
     setNodes(newNodes)
@@ -133,7 +133,9 @@ export function HeroSection() {
     <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div
         className="absolute inset-0"
-        style={{ background: "linear-gradient(to bottom, #3d2bff, #7c6bff, #fefefe)" }}
+        style={{
+          background: "linear-gradient(to bottom, #3d2bff 0%, #6b4eff 40%, #8b7aff 70%, rgba(255,255,255,0.95) 100%)",
+        }}
       />
 
       <NeuralNetworkBackground />
@@ -144,13 +146,13 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="max-w-3xl mx-auto space-y-8 text-center"
+            className="max-w-4xl mx-auto space-y-8 text-center"
           >
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.8 }}
-              className="font-orbitron text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight"
+              className="font-orbitron text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black text-white leading-tight tracking-tight"
             >
               CRECEN IA
             </motion.h1>
@@ -159,7 +161,7 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8 }}
-              className="font-orbitron text-2xl md:text-3xl lg:text-4xl font-bold text-white/90 leading-tight max-w-2xl mx-auto"
+              className="font-orbitron text-2xl md:text-3xl lg:text-4xl font-bold text-white/90 leading-tight"
             >
               Automatiza hoy, crece mañana.
             </motion.h2>
@@ -170,21 +172,19 @@ export function HeroSection() {
               transition={{ delay: 0.4, duration: 0.8 }}
               className="font-inter text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mx-auto"
             >
-              Venimos a revolucionar la industria tecnológica en Canarias, ofreciendo soluciones de inteligencia artificial accesibles y personalizadas para pymes y autónomos.
+              Somos la agencia que convierte la inteligencia artificial en resultados reales para tu negocio.
             </motion.p>
 
-            {/* CTA Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
-              {/* Primary CTA */}
               <Button
                 onClick={scrollToCTA}
                 size="lg"
-                className="bg-white text-brand-primary font-inter font-semibold text-lg px-8 py-6 rounded-full shadow-2xl hover:bg-brand-primary hover:text-white hover:scale-105 transition-all duration-300 group"
+                className="bg-white hover:bg-white/90 text-brand-primary font-inter font-semibold text-lg px-8 py-6 rounded-full shadow-2xl hover:shadow-[0_0_30px_rgba(61,43,255,0.6)] hover:scale-105 transition-all duration-300 group"
               >
                 Solicita tu demo
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -194,10 +194,10 @@ export function HeroSection() {
                 onClick={scrollToChatbot}
                 size="lg"
                 variant="outline"
-                className="bg-transparent border-2 border-white hover:border-brand-primary text-white font-inter font-medium text-lg px-8 py-6 rounded-full backdrop-blur-sm hover:scale-105 transition-all duration-300 group"
+                className="bg-transparent border-2 border-white hover:bg-white/10 text-white font-inter font-medium text-lg px-8 py-6 rounded-full backdrop-blur-sm hover:shadow-[0_0_20px_rgba(61,43,255,0.4)] hover:scale-105 transition-all duration-300 group"
               >
                 Descubre cómo funciona
-                <ArrowDown className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
+                <Sparkles className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
               </Button>
             </motion.div>
           </motion.div>

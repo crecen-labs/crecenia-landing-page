@@ -97,7 +97,7 @@ const metrics = [
 
 export function UseCasesSection() {
   return (
-    <section className="py-24 bg-gradient-to-b from-white to-[#f5f5f7]">
+    <section id="casos-de-uso" className="py-24 bg-white">
       <div className="container mx-auto px-4">
         {/* SECTION 1: CASOS DE USO */}
         <motion.div
