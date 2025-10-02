@@ -2,120 +2,110 @@
 
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Sparkles } from "lucide-react"
-import { useEffect, useState } from "react"
+import { ChevronDown, Phone } from "lucide-react"
+import { useEffect, useState, useRef } from "react"
 
-function NeuralNetworkBackground() {
-  const [nodes, setNodes] = useState<Array<{ id: number; x: number; y: number; delay: number }>>([])
+function InteractiveNeuralNetwork() {
+  const canvasRef = useRef<HTMLCanvasElement>(null)
+  const [nodes, setNodes] = useState<Array<{ x: number; y: number; vx: number; vy: number }>>([])
+  const mousePos = useRef({ x: 0, y: 0 })
+  const animationFrameId = useRef<number>()
 
   useEffect(() => {
-    // Generate random nodes across the screen
-    const newNodes = Array.from({ length: 25 }, (_, i) => ({
-      id: i,
-      x: Math.random() * 100,
-      y: Math.random() * 100,
-      delay: Math.random() * 2,
+    const canvas = canvasRef.current
+    if (!canvas) return
+
+    const ctx = canvas.getContext("2d")
+    if (!ctx) return
+
+    // Set canvas size
+    const updateCanvasSize = () => {
+      canvas.width = window.innerWidth
+      canvas.height = window.innerHeight
+    }
+    updateCanvasSize()
+    window.addEventListener("resize", updateCanvasSize)
+
+    // Generate nodes
+    const nodeCount = 50
+    const newNodes = Array.from({ length: nodeCount }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
     }))
     setNodes(newNodes)
+
+    // Track mouse position
+    const handleMouseMove = (e: MouseEvent) => {
+      mousePos.current = { x: e.clientX, y: e.clientY }
+    }
+    window.addEventListener("mousemove", handleMouseMove)
+
+    // Animation loop
+    const animate = () => {
+      ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+      // Update and draw nodes
+      newNodes.forEach((node, i) => {
+        // Move nodes
+        node.x += node.vx
+        node.y += node.vy
+
+        // Bounce off edges
+        if (node.x < 0 || node.x > canvas.width) node.vx *= -1
+        if (node.y < 0 || node.y > canvas.height) node.vy *= -1
+
+        // React to mouse
+        const dx = mousePos.current.x - node.x
+        const dy = mousePos.current.y - node.y
+        const distance = Math.sqrt(dx * dx + dy * dy)
+
+        if (distance < 150) {
+          const force = (150 - distance) / 150
+          node.x -= (dx / distance) * force * 2
+          node.y -= (dy / distance) * force * 2
+        }
+
+        // Draw node
+        ctx.beginPath()
+        ctx.arc(node.x, node.y, 3, 0, Math.PI * 2)
+        ctx.fillStyle = "rgba(139, 154, 255, 0.6)"
+        ctx.fill()
+
+        // Draw connections
+        newNodes.slice(i + 1).forEach((otherNode) => {
+          const dx = otherNode.x - node.x
+          const dy = otherNode.y - node.y
+          const distance = Math.sqrt(dx * dx + dy * dy)
+
+          if (distance < 120) {
+            ctx.beginPath()
+            ctx.moveTo(node.x, node.y)
+            ctx.lineTo(otherNode.x, otherNode.y)
+            const opacity = (1 - distance / 120) * 0.3
+            ctx.strokeStyle = `rgba(107, 122, 255, ${opacity})`
+            ctx.lineWidth = 1
+            ctx.stroke()
+          }
+        })
+      })
+
+      animationFrameId.current = requestAnimationFrame(animate)
+    }
+
+    animate()
+
+    return () => {
+      window.removeEventListener("resize", updateCanvasSize)
+      window.removeEventListener("mousemove", handleMouseMove)
+      if (animationFrameId.current) {
+        cancelAnimationFrame(animationFrameId.current)
+      }
+    }
   }, [])
 
-  // Calculate connections between nearby nodes
-  const getConnections = () => {
-    const connections: Array<{ from: (typeof nodes)[0]; to: (typeof nodes)[0] }> = []
-    nodes.forEach((node, i) => {
-      nodes.slice(i + 1).forEach((otherNode) => {
-        const distance = Math.sqrt(Math.pow(node.x - otherNode.x, 2) + Math.pow(node.y - otherNode.y, 2))
-        if (distance < 25) {
-          connections.push({ from: node, to: otherNode })
-        }
-      })
-    })
-    return connections
-  }
-
-  const connections = getConnections()
-
-  return (
-    <div className="absolute inset-0 overflow-hidden">
-      <svg className="absolute inset-0 w-full h-full">
-        {/* Animated connections between nodes */}
-        {connections.map((connection, index) => (
-          <motion.line
-            key={`connection-${index}`}
-            x1={`${connection.from.x}%`}
-            y1={`${connection.from.y}%`}
-            x2={`${connection.to.x}%`}
-            y2={`${connection.to.y}%`}
-            stroke="url(#lineGradient)"
-            strokeWidth="1"
-            initial={{ pathLength: 0, opacity: 0 }}
-            animate={{
-              pathLength: [0, 1, 0],
-              opacity: [0, 0.6, 0],
-            }}
-            transition={{
-              duration: 3 + Math.random() * 2,
-              repeat: Number.POSITIVE_INFINITY,
-              delay: Math.random() * 2,
-              ease: "easeInOut",
-            }}
-          />
-        ))}
-
-        <defs>
-          <linearGradient id="lineGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-            <stop offset="0%" stopColor="rgb(61, 43, 255)" stopOpacity="0.8" />
-            <stop offset="50%" stopColor="rgb(107, 122, 255)" stopOpacity="0.8" />
-            <stop offset="100%" stopColor="rgb(61, 43, 255)" stopOpacity="0.8" />
-          </linearGradient>
-        </defs>
-      </svg>
-
-      {/* Animated nodes */}
-      {nodes.map((node) => (
-        <motion.div
-          key={node.id}
-          className="absolute"
-          style={{
-            left: `${node.x}%`,
-            top: `${node.y}%`,
-          }}
-          initial={{ scale: 0, opacity: 0 }}
-          animate={{
-            scale: [1, 1.3, 1],
-            opacity: [0.6, 1, 0.6],
-          }}
-          transition={{
-            duration: 2 + Math.random(),
-            repeat: Number.POSITIVE_INFINITY,
-            delay: node.delay,
-            ease: "easeInOut",
-          }}
-        >
-          <div
-            className="w-3 h-3 rounded-full bg-brand-primary shadow-[0_0_20px_rgba(61,43,255,0.8)]"
-            style={{
-              boxShadow: "0 0 20px rgba(61, 43, 255, 0.8), 0 0 40px rgba(61, 43, 255, 0.4)",
-            }}
-          />
-
-          {/* Pulsing ring around node */}
-          <motion.div
-            className="absolute inset-0 rounded-full border-2 border-brand-primary"
-            animate={{
-              scale: [1, 2.5, 1],
-              opacity: [0.8, 0, 0.8],
-            }}
-            transition={{
-              duration: 2,
-              repeat: Number.POSITIVE_INFINITY,
-              delay: node.delay,
-            }}
-          />
-        </motion.div>
-      ))}
-    </div>
-  )
+  return <canvas ref={canvasRef} className="absolute inset-0 w-full h-full" style={{ pointerEvents: "none" }} />
 }
 
 export function HeroSection() {
@@ -124,7 +114,7 @@ export function HeroSection() {
     ctaSection?.scrollIntoView({ behavior: "smooth" })
   }
 
-  const scrollToChatbot = () => {
+  const scrollToNext = () => {
     const chatbotSection = document.getElementById("chatbot-demo")
     chatbotSection?.scrollIntoView({ behavior: "smooth" })
   }
@@ -133,35 +123,37 @@ export function HeroSection() {
     <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div
         className="absolute inset-0"
-        style={{ background: "linear-gradient(to bottom, #3d2bff, #7c6bff, #fefefe)" }}
+        style={{
+          background: "linear-gradient(135deg, #6b7aff 0%, #8b9aff 50%, #ffffff 100%)",
+        }}
       />
 
-      <NeuralNetworkBackground />
+      <InteractiveNeuralNetwork />
 
       <div className="container mx-auto px-4 relative z-10 py-20">
-        <div className="max-w-7xl mx-auto">
+        <div className="max-w-4xl mx-auto text-center">
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="max-w-3xl space-y-8 text-center lg:text-left"
+            className="space-y-8"
           >
-            <motion.h1
-              initial={{ opacity: 0, y: 30 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2, duration: 0.8 }}
-              className="font-orbitron text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight"
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ delay: 0.1, duration: 0.8 }}
+              className="space-y-2"
             >
-              Lidera el futuro
-              <br />
-              <span className="text-white">con IA.</span>
-            </motion.h1>
+              <h1 className="font-orbitron text-7xl md:text-8xl lg:text-9xl font-black text-white leading-none tracking-tight">
+                Crecen IA
+              </h1>
+            </motion.div>
 
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8 }}
-              className="font-orbitron text-2xl md:text-3xl lg:text-4xl font-bold text-white/90 leading-tight"
+              className="font-orbitron text-2xl md:text-3xl lg:text-4xl font-bold text-white/95 leading-tight"
             >
               Automatiza hoy, crece mañana.
             </motion.h2>
@@ -170,37 +162,68 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
-              className="font-inter text-lg md:text-xl text-white/80 leading-relaxed"
+              className="font-inter text-xl md:text-2xl text-white/90 leading-relaxed max-w-3xl mx-auto"
             >
-              Somos la agencia que convierte la inteligencia artificial en resultados reales para tu negocio.
+              Transformamos la inteligencia artificial en resultados reales para tu negocio.
             </motion.p>
 
-            {/* CTA Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+              className="flex flex-col sm:flex-row gap-6 justify-center items-center pt-8"
             >
-              {/* Primary CTA */}
               <Button
                 onClick={scrollToCTA}
                 size="lg"
-                className="bg-white hover:bg-white/90 text-brand-primary font-inter font-semibold text-lg px-8 py-6 rounded-full shadow-2xl hover:shadow-[0_0_30px_rgba(61,43,255,0.6)] hover:scale-105 transition-all duration-300 group"
+                className="bg-white hover:bg-white/95 text-brand-primary font-inter font-semibold text-lg px-10 py-7 rounded-full shadow-2xl hover:shadow-[0_0_40px_rgba(255,255,255,0.5)] hover:scale-105 transition-all duration-300 group"
               >
+                <Phone className="mr-3 w-5 h-5" />
                 Solicita tu demo
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
               </Button>
 
               <Button
-                onClick={scrollToChatbot}
+                onClick={scrollToNext}
                 size="lg"
                 variant="outline"
-                className="bg-transparent border-2 border-white hover:bg-white/10 text-white font-inter font-medium text-lg px-8 py-6 rounded-full backdrop-blur-sm hover:shadow-[0_0_20px_rgba(61,43,255,0.4)] hover:scale-105 transition-all duration-300 group"
+                className="bg-white/10 border-2 border-white hover:bg-white/20 text-white font-inter font-medium text-lg px-10 py-7 rounded-full backdrop-blur-sm hover:shadow-[0_0_30px_rgba(255,255,255,0.3)] hover:scale-105 transition-all duration-300 group"
               >
                 Descubre cómo funciona
-                <Sparkles className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
+                <motion.div
+                  animate={{
+                    y: [0, 5, 0],
+                  }}
+                  transition={{
+                    duration: 1.5,
+                    repeat: Number.POSITIVE_INFINITY,
+                    ease: "easeInOut",
+                  }}
+                  className="ml-3"
+                >
+                  <ChevronDown className="w-5 h-5" />
+                </motion.div>
               </Button>
+            </motion.div>
+
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ delay: 1.2, duration: 0.8 }}
+              className="pt-16"
+            >
+              <motion.div
+                animate={{
+                  y: [0, 10, 0],
+                }}
+                transition={{
+                  duration: 2,
+                  repeat: Number.POSITIVE_INFINITY,
+                  ease: "easeInOut",
+                }}
+                className="flex justify-center"
+              >
+                <ChevronDown className="w-8 h-8 text-white/60" />
+              </motion.div>
             </motion.div>
           </motion.div>
         </div>
