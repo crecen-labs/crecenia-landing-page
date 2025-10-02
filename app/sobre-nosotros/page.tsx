@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Navbar } from "@/components/navbar"
+import { Navbar } from "@/components/layout/navbar"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Lightbulb, Shield, TrendingUp, Sparkles, Users, Target, Rocket, Award } from "lucide-react"
