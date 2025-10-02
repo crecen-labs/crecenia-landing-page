@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Home, Settings, BarChart3, Mail } from "lucide-react"
+import { Settings, BarChart3, Mail, MessageSquare, Star, Users } from "lucide-react"
 import Image from "next/image"
 
 export function Header() {
@@ -11,8 +11,20 @@ export function Header() {
   useEffect(() => {
     const handleScroll = () => {
       const heroHeight = window.innerHeight
-      setShowHeader(window.scrollY > heroHeight)
+      const scrollY = window.scrollY
+
+      const footer = document.querySelector("footer")
+      if (footer) {
+        const footerRect = footer.getBoundingClientRect()
+        const isFooterVisible = footerRect.top < window.innerHeight
+
+        // Show header after hero but hide when footer is visible
+        setShowHeader(scrollY > heroHeight && !isFooterVisible)
+      } else {
+        setShowHeader(scrollY > heroHeight)
+      }
     }
+
     window.addEventListener("scroll", handleScroll)
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
@@ -23,10 +35,12 @@ export function Header() {
   }
 
   const navItems = [
-    { id: "inicio", label: "Inicio", icon: Home, side: "left" },
-    { id: "servicios", label: "Servicios", icon: Settings, side: "left" },
-    { id: "casos-de-uso", label: "Casos de uso", icon: BarChart3, side: "right" },
-    { id: "contacto", label: "Contacto", icon: Mail, side: "right" },
+    { id: "chatbot-demo", label: "Demo", icon: MessageSquare, side: "left", type: "scroll" as const },
+    { id: "servicios", label: "Servicios", icon: Settings, side: "left", type: "scroll" as const },
+    { id: "casos-de-uso", label: "Casos de uso", icon: BarChart3, side: "right", type: "scroll" as const },
+    { id: "testimonios", label: "Testimonios", icon: Star, side: "right", type: "scroll" as const },
+    { id: "sobre-nosotros", label: "Sobre Nosotros", icon: Users, side: "right", type: "scroll" as const },
+    { id: "contacto", label: "Contacto", icon: Mail, side: "right", type: "scroll" as const },
   ]
 
   const leftItems = navItems.filter((item) => item.side === "left")
@@ -68,10 +82,9 @@ export function Header() {
                   })}
                 </div>
 
-                {/* Center logo */}
                 <motion.button
-                  onClick={() => scrollToSection("inicio")}
-                  className="relative"
+                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                  className="relative group"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   transition={{ type: "spring", stiffness: 400 }}
@@ -90,6 +103,10 @@ export function Header() {
                       className="w-12 h-12"
                     />
                   </motion.div>
+                  {/* Tooltip for logo */}
+                  <span className="absolute -bottom-10 left-1/2 -translate-x-1/2 bg-brand-primary/90 text-white text-xs font-inter px-3 py-1.5 rounded-lg opacity-0 group-hover:opacity-100 transition-opacity duration-200 whitespace-nowrap pointer-events-none">
+                    Inicio
+                  </span>
                 </motion.button>
 
                 {/* Right navigation icons */}
@@ -129,80 +146,27 @@ export function Header() {
             transition={{ duration: 0.4, ease: "easeOut" }}
             className="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/10 backdrop-blur-xl border-t border-brand-primary/10 shadow-lg"
           >
-            <div className="flex items-center justify-around px-4 py-3">
-              {/* Logo in center for mobile */}
-              {navItems.map((item, index) => {
+            <div className="flex items-center justify-around px-4 py-4">
+              <motion.button
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                className="flex items-center justify-center w-12 h-12 transition-opacity active:opacity-70"
+                whileTap={{ scale: 0.9 }}
+              >
+                <Image src="/images/crecenia-logo.png" alt="Inicio" width={28} height={28} className="w-7 h-7" />
+              </motion.button>
+
+              {navItems.map((item) => {
                 const Icon = item.icon
-                const isCenter = index === 2
-
-                if (isCenter) {
-                  return (
-                    <div key="mobile-nav-items" className="flex items-center gap-6">
-                      <motion.button
-                        onClick={() => scrollToSection(navItems[1].id)}
-                        className="text-white/80 active:text-brand-accent transition-colors"
-                        whileTap={{ scale: 0.9 }}
-                      >
-                        {(() => {
-                          const PrevIcon = navItems[1].icon
-                          return <PrevIcon className="w-6 h-6" />
-                        })()}
-                      </motion.button>
-
-                      <motion.button
-                        onClick={() => scrollToSection("inicio")}
-                        className="relative -mt-6"
-                        whileTap={{ scale: 0.9 }}
-                      >
-                        <div className="bg-brand-primary rounded-full p-3 shadow-lg">
-                          <Image
-                            src="/images/crecenia-logo.png"
-                            alt="CrecenIA"
-                            width={32}
-                            height={32}
-                            className="w-8 h-8"
-                          />
-                        </div>
-                      </motion.button>
-
-                      <motion.button
-                        onClick={() => scrollToSection(item.id)}
-                        className="text-white/80 active:text-brand-accent transition-colors"
-                        whileTap={{ scale: 0.9 }}
-                      >
-                        <Icon className="w-6 h-6" />
-                      </motion.button>
-                    </div>
-                  )
-                }
-
-                if (index < 2) {
-                  return (
-                    <motion.button
-                      key={item.id}
-                      onClick={() => scrollToSection(item.id)}
-                      className="text-white/80 active:text-brand-accent transition-colors"
-                      whileTap={{ scale: 0.9 }}
-                    >
-                      <Icon className="w-6 h-6" />
-                    </motion.button>
-                  )
-                }
-
-                if (index === 3) {
-                  return (
-                    <motion.button
-                      key={item.id}
-                      onClick={() => scrollToSection(item.id)}
-                      className="text-white/80 active:text-brand-accent transition-colors"
-                      whileTap={{ scale: 0.9 }}
-                    >
-                      <Icon className="w-6 h-6" />
-                    </motion.button>
-                  )
-                }
-
-                return null
+                return (
+                  <motion.button
+                    key={item.id}
+                    onClick={() => scrollToSection(item.id)}
+                    className="flex items-center justify-center w-11 h-11 transition-opacity active:opacity-70"
+                    whileTap={{ scale: 0.9 }}
+                  >
+                    <Icon className="w-5 h-5 text-brand-primary" />
+                  </motion.button>
+                )
               })}
             </div>
           </motion.nav>

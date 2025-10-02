@@ -13,7 +13,7 @@ function NeuralNetworkBackground() {
     const newNodes = Array.from({ length: 25 }, (_, i) => ({
       id: i,
       x: Math.random() * 100,
-      y: Math.random() * 100,
+      y: Math.random() * 80, // Limited to 80% instead of 100%
       delay: Math.random() * 2,
     }))
     setNodes(newNodes)
@@ -133,7 +133,9 @@ export function HeroSection() {
     <section id="inicio" className="relative min-h-screen flex items-center justify-center overflow-hidden">
       <div
         className="absolute inset-0"
-        style={{ background: "linear-gradient(to bottom, #3d2bff, #7c6bff, #fefefe)" }}
+        style={{
+          background: "linear-gradient(to bottom, #3d2bff 0%, #6b4eff 40%, #8b7aff 70%, rgba(255,255,255,0.95) 100%)",
+        }}
       />
 
       <NeuralNetworkBackground />
@@ -144,17 +146,15 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="max-w-3xl space-y-8 text-center lg:text-left"
+            className="max-w-4xl mx-auto space-y-8 text-center"
           >
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.2, duration: 0.8 }}
-              className="font-orbitron text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight"
+              className="font-orbitron text-6xl md:text-7xl lg:text-8xl xl:text-9xl font-black text-white leading-tight tracking-tight"
             >
-              Lidera el futuro
-              <br />
-              <span className="text-white">con IA.</span>
+              CRECEN IA
             </motion.h1>
 
             <motion.h2
@@ -170,19 +170,17 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
-              className="font-inter text-lg md:text-xl text-white/80 leading-relaxed"
+              className="font-inter text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mx-auto"
             >
               Somos la agencia que convierte la inteligencia artificial en resultados reales para tu negocio.
             </motion.p>
 
-            {/* CTA Buttons */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+              className="flex flex-col sm:flex-row gap-4 justify-center"
             >
-              {/* Primary CTA */}
               <Button
                 onClick={scrollToCTA}
                 size="lg"

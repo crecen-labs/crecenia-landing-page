@@ -30,7 +30,7 @@ export function ChatbotDemo() {
   }, [visibleMessages, messages.length])
 
   return (
-    <section id="chatbot-demo" className="py-24 bg-gradient-to-b from-white to-brand-light/30">
+    <section id="chatbot-demo" className="py-24 bg-white">
       <div className="container mx-auto px-4">
         <motion.div
           initial={{ opacity: 0, y: 30 }}

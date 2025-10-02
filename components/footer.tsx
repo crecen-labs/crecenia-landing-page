@@ -1,37 +1,191 @@
 "use client"
 
+import { motion } from "framer-motion"
+import { Mail, Phone, Clock, Instagram, Linkedin } from "lucide-react"
+import Link from "next/link"
+
 export function Footer() {
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  }
+
+  const itemVariants = {
+    hidden: { opacity: 0, y: 20 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { duration: 0.5 },
+    },
+  }
+
   return (
-    <footer className="bg-brand-primary py-16">
-      <div className="container mx-auto px-4">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-8 mb-12">
-          {/* Logo */}
-          <div className="font-orbitron text-3xl font-extrabold text-white tracking-tight">CRECEN IA</div>
+    <footer className="relative bg-gradient-to-b from-brand-primary to-[#1a0f5c] text-white overflow-hidden">
+      {/* Decorative background elements */}
+      <div className="absolute inset-0 opacity-10">
+        <div className="absolute top-20 left-10 w-64 h-64 bg-white rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-white rounded-full blur-3xl" />
+      </div>
 
-          {/* Links */}
-          <nav className="flex flex-wrap items-center justify-center gap-8">
-            <a href="#inicio" className="text-white/70 hover:text-white transition-colors font-inter font-medium">
-              Inicio
-            </a>
-            <a href="#servicios" className="text-white/70 hover:text-white transition-colors font-inter font-medium">
-              Servicios
-            </a>
-            <a
-              href="#sobre-nosotros"
-              className="text-white/70 hover:text-white transition-colors font-inter font-medium"
+      <div className="relative z-10 container mx-auto px-4 py-16">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12"
+        >
+          {/* Branding Section */}
+          <motion.div variants={itemVariants} className="lg:col-span-1">
+            <div className="font-orbitron text-3xl font-extrabold text-white tracking-tight mb-4">CRECEN IA</div>
+            <p className="text-white/70 font-inter text-sm leading-relaxed">
+              Agencia digital especializada en inteligencia artificial, automatización y marketing.
+            </p>
+          </motion.div>
+
+          {/* Navigation Links - Column 1 */}
+          <motion.div variants={itemVariants}>
+            <h3 className="font-orbitron text-lg font-bold mb-4">Navegación</h3>
+            <nav className="flex flex-col gap-3">
+              <Link
+                href="#inicio"
+                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+              >
+                Inicio
+              </Link>
+              <Link
+                href="#servicios"
+                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+              >
+                Servicios
+              </Link>
+              <Link
+                href="#casos-de-uso"
+                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+              >
+                Casos de uso
+              </Link>
+              <Link
+                href="/paquetes"
+                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+              >
+                Paquetes
+              </Link>
+              <Link
+                href="#contacto"
+                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+              >
+                Contacto
+              </Link>
+            </nav>
+          </motion.div>
+
+          {/* Legal Links - Column 2 */}
+          <motion.div variants={itemVariants}>
+            <h3 className="font-orbitron text-lg font-bold mb-4">Legal</h3>
+            <nav className="flex flex-col gap-3">
+              <Link
+                href="/terminos"
+                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+              >
+                Términos y Condiciones
+              </Link>
+              <Link
+                href="/privacidad"
+                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+              >
+                Políticas de Privacidad
+              </Link>
+              <Link
+                href="/aviso-legal"
+                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+              >
+                Aviso Legal
+              </Link>
+            </nav>
+          </motion.div>
+
+          {/* Contact Section */}
+          <motion.div variants={itemVariants}>
+            <h3 className="font-orbitron text-lg font-bold mb-4">Contacto</h3>
+            <div className="flex flex-col gap-3">
+              <a
+                href="mailto:crecenia.agencia@gmail.com"
+                className="flex items-center gap-2 text-white/70 hover:text-white transition-colors font-inter text-sm group"
+              >
+                <Mail className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                <span>crecenia.agencia@gmail.com</span>
+              </a>
+              <div className="flex items-center gap-2 text-white/70 font-inter text-sm">
+                <Phone className="w-4 h-4" />
+                <span>+34 XXX XXX XXX</span>
+              </div>
+              <div className="flex items-center gap-2 text-white/70 font-inter text-sm">
+                <Clock className="w-4 h-4" />
+                <span>Lun - Vie, 9:00 - 18:00</span>
+              </div>
+            </div>
+          </motion.div>
+        </motion.div>
+
+        {/* Social Media Section */}
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.4, duration: 0.5 }}
+          className="flex justify-center gap-6 mb-12 pb-12 border-b border-white/20"
+        >
+          <a
+            href="https://instagram.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(157,78,221,0.6)] group"
+          >
+            <Instagram className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
+          </a>
+          <a
+            href="https://linkedin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(157,78,221,0.6)] group"
+          >
+            <Linkedin className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
+          </a>
+          <a
+            href="https://tiktok.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(157,78,221,0.6)] group"
+          >
+            <svg
+              className="w-5 h-5 text-white group-hover:scale-110 transition-transform"
+              fill="currentColor"
+              viewBox="0 0 24 24"
             >
-              Sobre Nosotros
-            </a>
-            <a href="#contacto" className="text-white/70 hover:text-white transition-colors font-inter font-medium">
-              Contacto
-            </a>
-          </nav>
-        </div>
+              <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z" />
+            </svg>
+          </a>
+        </motion.div>
 
-        {/* Copyright with divider line */}
-        <div className="pt-8 border-t border-white/20 text-center">
-          <p className="font-inter text-white/60 text-sm">© 2025 CrecenIA. Todos los derechos reservados.</p>
-        </div>
+        {/* Copyright Section */}
+        <motion.div
+          initial={{ opacity: 0 }}
+          whileInView={{ opacity: 1 }}
+          viewport={{ once: true }}
+          transition={{ delay: 0.6, duration: 0.5 }}
+          className="text-center"
+        >
+          <p className="font-inter text-white/60 text-sm mb-2">© 2025 CrecenIA. Todos los derechos reservados.</p>
+          <p className="font-inter text-white/50 text-xs">
+            Hecho con <span className="text-red-400">❤️</span> en Canarias
+          </p>
+        </motion.div>
       </div>
     </footer>
   )

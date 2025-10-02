@@ -2,100 +2,104 @@
 
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { Mail, Instagram, Linkedin, Clock } from "lucide-react"
+import { Instagram, Linkedin, Twitter } from "lucide-react"
 
 export function CTASection() {
   return (
-    <section id="cta-section" className="py-24 bg-brand-primary relative overflow-hidden">
-      {/* Geometric decoration */}
-      <div className="absolute top-12 left-12 w-24 h-24 opacity-10">
-        <svg viewBox="0 0 100 100" className="w-full h-full">
-          <circle cx="50" cy="50" r="45" fill="none" stroke="white" strokeWidth="2" />
-        </svg>
-      </div>
+    <>
+      {/* Main CTA Section - Purple Background */}
+      <section id="cta-section" className="py-32 bg-brand-primary relative overflow-hidden">
+        {/* Geometric decoration */}
+        <div className="absolute top-12 left-12 w-24 h-24 opacity-10">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
+            <circle cx="50" cy="50" r="45" fill="none" stroke="white" strokeWidth="2" />
+          </svg>
+        </div>
+        <div className="absolute bottom-12 right-12 w-32 h-32 opacity-10">
+          <svg viewBox="0 0 100 100" className="w-full h-full">
+            <rect x="10" y="10" width="80" height="80" fill="none" stroke="white" strokeWidth="2" />
+          </svg>
+        </div>
 
-      <div className="container mx-auto px-4 relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="text-center max-w-4xl mx-auto"
-        >
-          <h2 className="font-orbitron text-4xl md:text-6xl font-bold text-white mb-6 text-balance">
-            Lleva tu negocio al siguiente nivel con IA
-          </h2>
-
-          <div className="w-24 h-1 bg-white/50 mx-auto mb-8" />
-
-          <p className="font-inter text-xl text-white/90 mb-12 leading-relaxed">
-            Agenda una demo gratuita y descubre cómo la inteligencia artificial puede transformar tu empresa
-          </p>
-
-          <Button
-            size="lg"
-            className="bg-white text-brand-primary hover:bg-white/90 font-inter font-semibold text-lg px-10 py-6 rounded-full shadow-2xl hover:scale-105 transition-all duration-300"
+        <div className="container mx-auto px-4 relative z-10">
+          <motion.div
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.8 }}
+            className="text-center max-w-4xl mx-auto"
           >
-            Agenda tu demo gratuita
-          </Button>
+            <h2 className="font-orbitron text-4xl md:text-6xl font-bold text-white mb-12 text-balance leading-tight">
+              Lleva tu negocio al siguiente nivel con inteligencia artificial
+            </h2>
 
-          <div id="contacto" className="mt-20 grid md:grid-cols-3 gap-6">
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2, duration: 0.5 }}
-              className="bg-white rounded-2xl p-8 shadow-lg"
+            <Button
+              size="lg"
+              className="bg-white text-brand-primary hover:bg-white/90 font-inter font-semibold text-lg px-12 py-7 rounded-full shadow-2xl hover:scale-105 transition-all duration-300"
             >
-              <Mail className="w-10 h-10 text-brand-primary mb-4 mx-auto" />
-              <div className="font-roboto-mono text-brand-primary font-bold mb-2 uppercase text-sm tracking-wider">
-                Email
-              </div>
-              <a
-                href="mailto:crecenia.agencia@gmail.com"
-                className="font-inter text-brand-primary/70 hover:text-brand-primary transition-colors text-sm"
+              Solicita tu demo
+            </Button>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* Social Media Section - White Background */}
+      <section id="contacto" className="py-16 bg-white">
+        <div className="container mx-auto px-4">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center"
+          >
+            <p className="font-inter text-brand-primary/60 text-sm mb-6 uppercase tracking-wider">Síguenos</p>
+            <div className="flex items-center justify-center gap-8">
+              <motion.a
+                href="https://linkedin.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                className="group"
               >
-                crecenia.agencia@gmail.com
-              </a>
-            </motion.div>
+                <Linkedin className="w-8 h-8 text-brand-primary/40 group-hover:text-brand-primary transition-colors duration-300" />
+              </motion.a>
+              <motion.a
+                href="https://instagram.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                className="group"
+              >
+                <Instagram className="w-8 h-8 text-brand-primary/40 group-hover:text-brand-primary transition-colors duration-300" />
+              </motion.a>
+              <motion.a
+                href="https://twitter.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                whileHover={{ scale: 1.1 }}
+                whileTap={{ scale: 0.95 }}
+                className="group"
+              >
+                <Twitter className="w-8 h-8 text-brand-primary/40 group-hover:text-brand-primary transition-colors duration-300" />
+              </motion.a>
+            </div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.3, duration: 0.5 }}
-              className="bg-white rounded-2xl p-8 shadow-lg"
-            >
-              <div className="flex items-center justify-center gap-3 mb-4">
-                <Instagram className="w-10 h-10 text-brand-primary" />
-                <Linkedin className="w-10 h-10 text-brand-primary" />
-              </div>
-              <div className="font-roboto-mono text-brand-primary font-bold mb-2 uppercase text-sm tracking-wider">
-                Redes Sociales
-              </div>
-              <div className="font-inter text-brand-primary/70 text-sm">Instagram • LinkedIn • TikTok</div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.4, duration: 0.5 }}
-              className="bg-white rounded-2xl p-8 shadow-lg"
-            >
-              <Clock className="w-10 h-10 text-brand-primary mb-4 mx-auto" />
-              <div className="font-roboto-mono text-brand-primary font-bold mb-2 uppercase text-sm tracking-wider">
-                Horario
-              </div>
-              <div className="font-inter text-brand-primary/70 text-sm">
-                Lunes a Viernes
-                <br />
-                9:00 – 18:00
-              </div>
-            </motion.div>
-          </div>
-        </motion.div>
-      </div>
-    </section>
+            {/* Contact info - subtle and minimal */}
+            <div className="mt-12 pt-8 border-t border-brand-primary/10">
+              <p className="font-inter text-brand-primary/60 text-sm">
+                <a href="mailto:crecenia.agencia@gmail.com" className="hover:text-brand-primary transition-colors">
+                  crecenia.agencia@gmail.com
+                </a>
+                {" • "}
+                <span>Lunes a Viernes, 9:00 – 18:00</span>
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      </section>
+    </>
   )
 }
