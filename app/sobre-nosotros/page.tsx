@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Header } from "@/components/header"
+import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Button } from "@/components/ui/button"
 import { Lightbulb, Shield, TrendingUp, Sparkles, Users, Target, Rocket, Award } from "lucide-react"
@@ -81,7 +81,7 @@ const milestones = [
 export default function AboutPage() {
   return (
     <main className="min-h-screen bg-white">
-      <Header />
+      <Navbar />
 
       {/* Hero Section */}
       <section className="pt-32 pb-20 bg-gradient-to-b from-brand-primary to-brand-primary/80">
@@ -153,7 +153,7 @@ export default function AboutPage() {
                 <Award className="w-10 h-10 text-brand-primary" />
                 <h2 className="font-orbitron text-3xl md:text-4xl font-bold text-brand-primary">Nuestra Filosofía</h2>
               </div>
-              <p className="font-inter text-lg text-brand-primary/80 leading-relaxed">
+              <p className="font-inter text-lg text-brand-primary/70 leading-relaxed">
                 Creemos en la transparencia, la colaboración y el aprendizaje continuo. Cada proyecto es una oportunidad
                 para innovar, cada cliente es un socio estratégico, y cada desafío es una invitación a superar límites.
                 Nos guiamos por la ética en el uso de la IA, priorizando siempre la privacidad, la seguridad y el

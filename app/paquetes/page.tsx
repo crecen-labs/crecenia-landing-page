@@ -1,7 +1,7 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Header } from "@/components/header"
+import { Navbar } from "@/components/navbar"
 import { Footer } from "@/components/footer"
 import { Card } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -69,7 +69,7 @@ const packages = [
 export default function PaquetesPage() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-white via-brand-light to-white">
-      <Header />
+      <Navbar />
 
       {/* Hero section */}
       <section className="pt-32 pb-16">
