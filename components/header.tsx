@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from "react"
 import { motion, AnimatePresence } from "framer-motion"
+import Link from "next/link"
 import {
   Menu,
   X,
@@ -18,17 +19,17 @@ import {
 import Image from "next/image"
 
 const serviciosSubmenu = [
-  { id: "chatbots", label: "Chatbots y Agentes IA", icon: Bot },
-  { id: "automatizacion", label: "Automatización de Procesos", icon: Zap },
-  { id: "marketing", label: "Marketing Inteligente", icon: TrendingUp },
-  { id: "consultoria", label: "Consultoría Estratégica", icon: Lightbulb },
+  { id: "chatbots", label: "Chatbots y Agentes IA", icon: Bot, href: "/servicios/chatbots" },
+  { id: "automatizacion", label: "Automatización de Procesos", icon: Zap, href: "/servicios/automatizacion" },
+  { id: "marketing", label: "Marketing Inteligente", icon: TrendingUp, href: "/servicios/marketing" },
+  { id: "consultoria", label: "Consultoría Estratégica", icon: Lightbulb, href: "/servicios/consultoria" },
 ]
 
 const sobreNosotrosSubmenu = [
-  { id: "historia", label: "Nuestra Historia", icon: BookOpen },
-  { id: "mision", label: "Misión y Visión", icon: Target },
-  { id: "valores", label: "Valores", icon: Heart },
-  { id: "equipo", label: "Equipo", icon: UsersRound },
+  { id: "historia", label: "Nuestra Historia", icon: BookOpen, href: "/sobre-nosotros/historia" },
+  { id: "mision", label: "Misión y Visión", icon: Target, href: "/sobre-nosotros/mision-vision" },
+  { id: "valores", label: "Valores", icon: Heart, href: "/sobre-nosotros/valores" },
+  { id: "equipo", label: "Equipo", icon: UsersRound, href: "/sobre-nosotros/equipo" },
 ]
 
 export function Header() {
@@ -138,7 +139,10 @@ export function Header() {
                         </motion.button>
                       ) : (
                         <>
-                          <button className="flex items-center gap-1 text-white/90 hover:text-white font-inter font-medium text-sm transition-colors group">
+                          <button
+                            onClick={() => scrollToSection(item.id)}
+                            className="flex items-center gap-1 text-white/90 hover:text-white font-inter font-medium text-sm transition-colors group"
+                          >
                             {item.label}
                             <ChevronDown
                               className={`w-4 h-4 transition-transform duration-200 ${
@@ -166,18 +170,18 @@ export function Header() {
                                 {item.submenu.map((subItem, index) => {
                                   const Icon = subItem.icon
                                   return (
-                                    <motion.button
-                                      key={subItem.id}
-                                      initial={{ opacity: 0, x: -10 }}
-                                      animate={{ opacity: 1, x: 0 }}
-                                      transition={{ delay: index * 0.05 }}
-                                      onClick={() => scrollToSection(item.id)}
-                                      className="w-full flex items-center gap-3 px-4 py-3 text-left text-white/90 hover:bg-white/10 hover:text-white transition-all duration-200"
-                                      whileHover={{ x: 4 }}
-                                    >
-                                      <Icon className="w-5 h-5 text-brand-primary" />
-                                      <span className="font-inter text-sm">{subItem.label}</span>
-                                    </motion.button>
+                                    <Link key={subItem.id} href={subItem.href}>
+                                      <motion.div
+                                        initial={{ opacity: 0, x: -10 }}
+                                        animate={{ opacity: 1, x: 0 }}
+                                        transition={{ delay: index * 0.05 }}
+                                        className="w-full flex items-center gap-3 px-4 py-3 text-left text-white/90 hover:bg-white/10 hover:text-white transition-all duration-200 cursor-pointer"
+                                        whileHover={{ x: 4 }}
+                                      >
+                                        <Icon className="w-5 h-5 text-brand-primary" />
+                                        <span className="font-inter text-sm">{subItem.label}</span>
+                                      </motion.div>
+                                    </Link>
                                   )
                                 })}
                               </motion.div>
@@ -299,15 +303,16 @@ export function Header() {
                                   {item.submenu.map((subItem) => {
                                     const Icon = subItem.icon
                                     return (
-                                      <motion.button
-                                        key={subItem.id}
-                                        onClick={() => scrollToSection(item.id)}
-                                        className="w-full flex items-center gap-3 px-10 py-3 text-left text-gray-700 hover:bg-brand-primary/10 hover:text-brand-primary transition-all duration-200"
-                                        whileTap={{ scale: 0.98 }}
-                                      >
-                                        <Icon className="w-4 h-4 text-brand-primary" />
-                                        <span className="font-inter text-sm">{subItem.label}</span>
-                                      </motion.button>
+                                      <Link key={subItem.id} href={subItem.href}>
+                                        <motion.div
+                                          onClick={() => setIsMobileMenuOpen(false)}
+                                          className="w-full flex items-center gap-3 px-10 py-3 text-left text-gray-700 hover:bg-brand-primary/10 hover:text-brand-primary transition-all duration-200 cursor-pointer"
+                                          whileTap={{ scale: 0.98 }}
+                                        >
+                                          <Icon className="w-4 h-4 text-brand-primary" />
+                                          <span className="font-inter text-sm">{subItem.label}</span>
+                                        </motion.div>
+                                      </Link>
                                     )
                                   })}
                                 </motion.div>
