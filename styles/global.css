@@ -1,0 +1,34 @@
+@import "tailwindcss";
+@plugin "tailwindcss-animate";
+
+@import "./variables.css";
+@import "./animations.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Custom utility classes for font families */
+.font-orbitron {
+  font-family: var(--font-orbitron);
+}
+
+.font-roboto-mono {
+  font-family: var(--font-roboto-mono);
+}
+
+.font-inter {
+  font-family: var(--font-inter);
+}
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}

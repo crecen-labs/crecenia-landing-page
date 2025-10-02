@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowDown, ArrowRight, Sparkles } from "lucide-react"
 import { useEffect, useState } from "react"
 
 function NeuralNetworkBackground() {
@@ -144,7 +144,7 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8 }}
-            className="max-w-3xl space-y-8 text-center lg:text-left"
+            className="max-w-3xl mx-auto space-y-8 text-center"
           >
             <motion.h1
               initial={{ opacity: 0, y: 30 }}
@@ -152,16 +152,14 @@ export function HeroSection() {
               transition={{ delay: 0.2, duration: 0.8 }}
               className="font-orbitron text-5xl md:text-6xl lg:text-7xl font-black text-white leading-tight"
             >
-              Lidera el futuro
-              <br />
-              <span className="text-white">con IA.</span>
+              CRECEN IA
             </motion.h1>
 
             <motion.h2
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3, duration: 0.8 }}
-              className="font-orbitron text-2xl md:text-3xl lg:text-4xl font-bold text-white/90 leading-tight"
+              className="font-orbitron text-2xl md:text-3xl lg:text-4xl font-bold text-white/90 leading-tight max-w-2xl mx-auto"
             >
               Automatiza hoy, crece mañana.
             </motion.h2>
@@ -170,9 +168,9 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.4, duration: 0.8 }}
-              className="font-inter text-lg md:text-xl text-white/80 leading-relaxed"
+              className="font-inter text-lg md:text-xl text-white/80 leading-relaxed max-w-2xl mx-auto"
             >
-              Somos la agencia que convierte la inteligencia artificial en resultados reales para tu negocio.
+              Venimos a revolucionar la industria tecnológica en Canarias, ofreciendo soluciones de inteligencia artificial accesibles y personalizadas para pymes y autónomos.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -180,13 +178,13 @@ export function HeroSection() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.6, duration: 0.8 }}
-              className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start"
+              className="flex flex-col sm:flex-row gap-4 justify-center"
             >
               {/* Primary CTA */}
               <Button
                 onClick={scrollToCTA}
                 size="lg"
-                className="bg-white hover:bg-white/90 text-brand-primary font-inter font-semibold text-lg px-8 py-6 rounded-full shadow-2xl hover:shadow-[0_0_30px_rgba(61,43,255,0.6)] hover:scale-105 transition-all duration-300 group"
+                className="bg-white text-brand-primary font-inter font-semibold text-lg px-8 py-6 rounded-full shadow-2xl hover:bg-brand-primary hover:text-white hover:scale-105 transition-all duration-300 group"
               >
                 Solicita tu demo
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -196,10 +194,10 @@ export function HeroSection() {
                 onClick={scrollToChatbot}
                 size="lg"
                 variant="outline"
-                className="bg-transparent border-2 border-white hover:bg-white/10 text-white font-inter font-medium text-lg px-8 py-6 rounded-full backdrop-blur-sm hover:shadow-[0_0_20px_rgba(61,43,255,0.4)] hover:scale-105 transition-all duration-300 group"
+                className="bg-transparent border-2 border-white hover:border-brand-primary text-white font-inter font-medium text-lg px-8 py-6 rounded-full backdrop-blur-sm hover:scale-105 transition-all duration-300 group"
               >
                 Descubre cómo funciona
-                <Sparkles className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
+                <ArrowDown className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
               </Button>
             </motion.div>
           </motion.div>

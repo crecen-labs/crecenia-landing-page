@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { Orbitron, Roboto_Mono, Inter } from "next/font/google"
 import { Analytics } from "@vercel/analytics/next"
 import { Suspense } from "react"
+
 import "./globals.css"
 
 const orbitron = Orbitron({
