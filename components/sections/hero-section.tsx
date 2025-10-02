@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { ArrowDown, ArrowRight, Sparkles } from "lucide-react"
+import { ArrowDown, ArrowRight } from "lucide-react"
 import { useEffect, useState } from "react"
 
 function NeuralNetworkBackground() {
