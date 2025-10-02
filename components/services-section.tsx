@@ -278,9 +278,9 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
     offset: ["start end", "end start"],
   })
 
-  const opacity = useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [0, 1, 1, 1, 0])
-  const scale = useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [0.8, 1, 1, 1, 0.8])
-  const y = useTransform(scrollYProgress, [0, 0.3, 0.5, 0.7, 1], [100, 0, 0, 0, -100])
+  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.5, 0.8, 1], [0, 1, 1, 1, 0])
+  const scale = useTransform(scrollYProgress, [0, 0.2, 0.5, 0.8, 1], [0.95, 1, 1, 1, 0.95])
+  const y = useTransform(scrollYProgress, [0, 0.2, 0.5, 0.8, 1], [50, 0, 0, 0, -50])
 
   const handleDemoClick = () => {
     setIsDemoActive(false)
@@ -288,7 +288,7 @@ function ServiceCard({ service, index }: { service: (typeof services)[0]; index:
   }
 
   return (
-    <motion.div ref={ref} style={{ opacity, scale, y }} className="min-h-screen flex items-center justify-center py-20">
+    <motion.div ref={ref} style={{ opacity, scale, y }} className="min-h-[80vh] flex items-center justify-center py-12">
       <Card className="relative max-w-4xl w-full mx-4 overflow-hidden border-none shadow-2xl">
         <div className="absolute inset-0 bg-white/95 backdrop-blur-xl" />
 
