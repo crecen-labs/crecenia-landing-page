@@ -1,5 +1,5 @@
 import { Navbar } from "@/components/layout/navbar"
-import { Footer } from "@/components/footer"
+import { Footer } from "@/components/layout/footer"
 
 export default function AvisoLegalPage() {
   return (

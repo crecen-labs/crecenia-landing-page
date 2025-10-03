@@ -1,8 +1,8 @@
-"use client"
+"use client";
 
-import { motion } from "framer-motion"
-import { Mail, Phone, Clock, Instagram, Linkedin } from "lucide-react"
-import Link from "next/link"
+import { motion } from "framer-motion";
+import { Mail, Phone, Clock, Instagram, Linkedin } from "lucide-react";
+import Link from "next/link";
 
 export function Footer() {
   const containerVariants = {
@@ -13,7 +13,7 @@ export function Footer() {
         staggerChildren: 0.1,
       },
     },
-  }
+  };
 
   const itemVariants = {
     hidden: { opacity: 0, y: 20 },
@@ -22,7 +22,7 @@ export function Footer() {
       y: 0,
       transition: { duration: 0.5 },
     },
-  }
+  };
 
   return (
     <footer className="relative bg-gradient-to-b from-brand-primary to-[#1a0f5c] text-white overflow-hidden">
@@ -42,9 +42,12 @@ export function Footer() {
         >
           {/* Branding Section */}
           <motion.div variants={itemVariants} className="lg:col-span-1">
-            <div className="font-orbitron text-3xl font-extrabold text-white tracking-tight mb-4">CRECEN IA</div>
+            <div className="font-orbitron text-3xl font-extrabold text-white tracking-tight mb-4">
+              CRECEN IA
+            </div>
             <p className="text-white/70 font-inter text-sm leading-relaxed">
-              Agencia digital especializada en inteligencia artificial, automatización y marketing.
+              Agencia digital especializada en inteligencia artificial,
+              automatización y marketing.
             </p>
           </motion.div>
 
@@ -55,32 +58,47 @@ export function Footer() {
               <Link
                 href="#inicio"
                 className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                style={{ width: "fit-content" }}
               >
-                Inicio
+                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                  Inicio
+                </span>
               </Link>
               <Link
                 href="#servicios"
                 className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                style={{ width: "fit-content" }}
               >
-                Servicios
+                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                  Servicios
+                </span>
               </Link>
               <Link
                 href="#casos-de-uso"
                 className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                style={{ width: "fit-content" }}
               >
-                Casos de uso
+                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                  Casos de Uso
+                </span>
               </Link>
               <Link
                 href="/paquetes"
                 className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                style={{ width: "fit-content" }}
               >
-                Paquetes
+                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                  Paquetes
+                </span>
               </Link>
               <Link
                 href="#contacto"
                 className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                style={{ width: "fit-content" }}
               >
-                Contacto
+                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                  Contacto
+                </span>
               </Link>
             </nav>
           </motion.div>
@@ -91,21 +109,31 @@ export function Footer() {
             <nav className="flex flex-col gap-3">
               <Link
                 href="/terminos"
-                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                className="text-white/70 hover:text-white hover:translate-x-1 transition-colors font-inter text-sm  inline-block duration-300"
+                style={{ width: "fit-content" }}
               >
-                Términos y Condiciones
+                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                  {" "}
+                  Términos y Condiciones
+                </span>
               </Link>
               <Link
                 href="/privacidad"
-                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                className="text-white/70 hover:text-white hover:translate-x-1 transition-colors font-inter text-sm inline-block duration-300"
+                style={{ width: "fit-content" }}
               >
-                Políticas de Privacidad
+                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                  Política de Privacidad
+                </span>
               </Link>
               <Link
                 href="/aviso-legal"
-                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                className="text-white/70 hover:text-white hover:translate-x-1 transition-colors font-inter text-sm inline-block duration-300"
+                style={{ width: "fit-content" }}
               >
-                Aviso Legal
+                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                  Aviso Legal
+                </span>
               </Link>
             </nav>
           </motion.div>
@@ -118,7 +146,7 @@ export function Footer() {
                 href="mailto:crecenia.agencia@gmail.com"
                 className="flex items-center gap-2 text-white/70 hover:text-white transition-colors font-inter text-sm group"
               >
-                <Mail className="w-4 h-4 group-hover:scale-110 transition-transform" />
+                <Mail className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
                 <span>crecenia.agencia@gmail.com</span>
               </a>
               <div className="flex items-center gap-2 text-white/70 font-inter text-sm">
@@ -145,7 +173,7 @@ export function Footer() {
             href="https://instagram.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(157,78,221,0.6)] group"
+            className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
           >
             <Instagram className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
           </a>
@@ -153,7 +181,7 @@ export function Footer() {
             href="https://linkedin.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(157,78,221,0.6)] group"
+            className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
           >
             <Linkedin className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
           </a>
@@ -161,7 +189,7 @@ export function Footer() {
             href="https://tiktok.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110 hover:shadow-[0_0_20px_rgba(157,78,221,0.6)] group"
+            className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
           >
             <svg
               className="w-5 h-5 text-white group-hover:scale-110 transition-transform"
@@ -181,12 +209,11 @@ export function Footer() {
           transition={{ delay: 0.6, duration: 0.5 }}
           className="text-center"
         >
-          <p className="font-inter text-white/60 text-sm mb-2">© 2025 CrecenIA. Todos los derechos reservados.</p>
-          <p className="font-inter text-white/50 text-xs">
-            Hecho con <span className="text-red-400">❤️</span> en Canarias
+          <p className="font-inter text-white/60 text-sm mb-2">
+            © 2025 CrecenIA. Todos los derechos reservados.
           </p>
         </motion.div>
       </div>
     </footer>
-  )
+  );
 }

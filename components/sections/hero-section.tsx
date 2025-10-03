@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion"
 import { Button } from "@/components/ui/button"
-import { ArrowRight, Sparkles } from "lucide-react"
+import { ArrowDown, ArrowRight, Sparkles } from "lucide-react"
 import { useEffect, useState } from "react"
 
 function NeuralNetworkBackground() {
@@ -184,7 +184,7 @@ export function HeroSection() {
               <Button
                 onClick={scrollToCTA}
                 size="lg"
-                className="bg-white hover:bg-white/90 text-brand-primary font-inter font-semibold text-lg px-8 py-6 rounded-full shadow-2xl hover:shadow-[0_0_30px_rgba(61,43,255,0.6)] hover:scale-105 transition-all duration-300 group"
+                className="bg-white hover:bg-brand-primary hover:text-white text-brand-primary font-inter font-semibold text-lg px-8 py-6 rounded-full shadow-lg hover:scale-105 transition-all duration-300 group"
               >
                 Solicita tu demo
                 <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
@@ -194,10 +194,10 @@ export function HeroSection() {
                 onClick={scrollToChatbot}
                 size="lg"
                 variant="outline"
-                className="bg-transparent border-2 border-white hover:bg-white/10 text-white font-inter font-medium text-lg px-8 py-6 rounded-full backdrop-blur-sm hover:shadow-[0_0_20px_rgba(61,43,255,0.4)] hover:scale-105 transition-all duration-300 group"
+                className="bg-transparent border-2 border-white hover:border-brand-primary hover:text-brand-primary text-white font-inter font-medium text-lg px-8 py-6 rounded-full backdrop-blur-sm hover:scale-105 transition-all duration-300 group"
               >
                 Descubre cómo funciona
-                <Sparkles className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
+                <ArrowDown className="ml-2 w-5 h-5 group-hover:rotate-12 transition-transform" />
               </Button>
             </motion.div>
           </motion.div>

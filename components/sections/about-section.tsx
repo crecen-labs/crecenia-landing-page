@@ -51,14 +51,6 @@ export function AboutSection() {
               Creemos en un mundo donde la IA no solo automatiza procesos, sino que potencia la creatividad humana y
               genera valor real para nuestros clientes.
             </p>
-            <Link href="/sobre-nosotros">
-              <Button
-                size="lg"
-                className="bg-brand-primary hover:bg-brand-primary/90 text-white font-inter font-semibold px-8 py-6 rounded-full shadow-lg hover:shadow-xl transition-all duration-300"
-              >
-                Conócenos más
-              </Button>
-            </Link>
           </motion.div>
 
           {/* Right column - Values grid */}
