@@ -2,14 +2,15 @@
 
 import { Footer } from "@/components/layout/footer"
 import { Header } from "@/components/layout/header"
-import { PackagesTeaserSection } from "@/components/sections/packages-teaser-section"
-import { AboutSection } from "@/components/sections/about-section"
-import { ChatbotDemo } from "@/components/sections/chatbot-demo"
-import { CTASection } from "@/components/sections/cta-section"
 import { HeroSection } from "@/components/sections/hero-section"
+import { ChatbotDemo } from "@/components/sections/chatbot-demo"
 import { ServicesSection } from "@/components/sections/services-section"
-import { TestimonialsSection } from "@/components/sections/testimonials-section"
+import { GanchoHighlightSection } from "@/components/sections/gancho-highlight-section"
 import { UseCasesSection } from "@/components/sections/use-cases-section"
+import { PackagesSection } from "@/components/sections/packages-section"
+import { TestimonialsSection } from "@/components/sections/testimonials-section"
+import { AboutSection } from "@/components/sections/about-section"
+import { CTASection } from "@/components/sections/cta-section"
 
 export default function Home() {
   return (
@@ -18,7 +19,8 @@ export default function Home() {
       <HeroSection />
       <ChatbotDemo />
       <ServicesSection />
-      <PackagesTeaserSection />
+      <GanchoHighlightSection />
+      <PackagesSection />
       <UseCasesSection />
       <TestimonialsSection />
       <AboutSection />

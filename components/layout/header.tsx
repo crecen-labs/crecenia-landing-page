@@ -1,87 +1,41 @@
-"use client"
+"use client";
 
-import { useState, useEffect } from "react"
-import { motion, AnimatePresence } from "framer-motion"
-import Link from "next/link"
-import {
-  Menu,
-  X,
-  ChevronDown,
-  Bot,
-  Zap,
-  TrendingUp,
-  Lightbulb,
-  BookOpen,
-  Target,
-  Heart,
-  UsersRound,
-} from "lucide-react"
-import Image from "next/image"
-
-const serviciosSubmenu = [
-  { id: "chatbots", label: "Chatbots y Agentes IA", icon: Bot, href: "/servicios/chatbots" },
-  { id: "automatizacion", label: "Automatización de Procesos", icon: Zap, href: "/servicios/automatizacion" },
-  { id: "marketing", label: "Marketing Inteligente", icon: TrendingUp, href: "/servicios/marketing" },
-  { id: "consultoria", label: "Consultoría Estratégica", icon: Lightbulb, href: "/servicios/consultoria" },
-]
-
-const sobreNosotrosSubmenu = [
-  { id: "historia", label: "Nuestra Historia", icon: BookOpen, href: "/sobre-nosotros/historia" },
-  { id: "mision", label: "Misión y Visión", icon: Target, href: "/sobre-nosotros/mision-vision" },
-  { id: "valores", label: "Valores", icon: Heart, href: "/sobre-nosotros/valores" },
-  { id: "equipo", label: "Equipo", icon: UsersRound, href: "/sobre-nosotros/equipo" },
-]
+import { useState, useEffect } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { navItems as navData } from "@/data/nav";
+import { Menu, X, ChevronDown } from "lucide-react";
+import Image from "next/image";
+import { useSectionScroll } from "@/hooks/useSectionScroll";
+import { useHeaderVisibility } from "@/hooks/useHeaderVisibility";
+import { useHeaderTheme } from "@/hooks/useHeaderTheme";
 
 export function Header() {
-  const [showHeader, setShowHeader] = useState(false)
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
-  const [mobileExpandedMenu, setMobileExpandedMenu] = useState<string | null>(null)
+  const [showHeader, setShowHeader] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
+  const [mobileExpandedMenu, setMobileExpandedMenu] = useState<string | null>(
+    null
+  );
+  // Derived values
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const scrollTo = useSectionScroll(isHome);
+  const computedShow = useHeaderVisibility(isHome);
+  useEffect(() => setShowHeader(computedShow), [computedShow]);
+  const theme = useHeaderTheme(72);
 
-  useEffect(() => {
-    const handleScroll = () => {
-      const heroHeight = window.innerHeight
-      const scrollY = window.scrollY
+  const handleNavClick = (sectionId: string) => {
+    scrollTo(sectionId);
+    setIsMobileMenuOpen(false);
+    setActiveDropdown(null);
+  };
 
-      const footer = document.querySelector("footer")
-      if (footer) {
-        const footerRect = footer.getBoundingClientRect()
-        const isFooterVisible = footerRect.top < window.innerHeight
-
-        setShowHeader(scrollY > heroHeight && !isFooterVisible)
-      } else {
-        setShowHeader(scrollY > heroHeight)
-      }
-    }
-
-    window.addEventListener("scroll", handleScroll)
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
-
-  useEffect(() => {
-    if (isMobileMenuOpen) {
-      document.body.style.overflow = "hidden"
-    } else {
-      document.body.style.overflow = "unset"
-    }
-    return () => {
-      document.body.style.overflow = "unset"
-    }
-  }, [isMobileMenuOpen])
-
-  const scrollToSection = (sectionId: string) => {
-    const section = document.getElementById(sectionId)
-    section?.scrollIntoView({ behavior: "smooth" })
-    setIsMobileMenuOpen(false)
-    setActiveDropdown(null)
-  }
-
-  const navItems = [
-    { id: "servicios", label: "Servicios", type: "dropdown" as const, submenu: serviciosSubmenu },
-    { id: "sobre-nosotros", label: "Sobre Nosotros", type: "dropdown" as const, submenu: sobreNosotrosSubmenu },
-    { id: "casos-de-uso", label: "Casos de Uso", type: "scroll" as const },
-    { id: "testimonios", label: "Testimonios", type: "scroll" as const },
-  ]
+  const navLinkClass =
+    theme === "dark"
+      ? "text-white hover:text-white/80"
+      : "text-black hover:text-brand-secondary";
 
   return (
     <>
@@ -99,7 +53,9 @@ export function Header() {
               <div className="flex items-center justify-between">
                 {/* Logo */}
                 <motion.button
-                  onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                  onClick={() =>
+                    window.scrollTo({ top: 0, behavior: "smooth" })
+                  }
                   className="relative group"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -115,17 +71,21 @@ export function Header() {
 
                 {/* Navigation */}
                 <nav className="flex items-center gap-8">
-                  {navItems.map((item) => (
+                  {navData.map((item) => (
                     <div
                       key={item.id}
                       className="relative"
-                      onMouseEnter={() => item.type === "dropdown" && setActiveDropdown(item.id)}
-                      onMouseLeave={() => item.type === "dropdown" && setActiveDropdown(null)}
+                      onMouseEnter={() =>
+                        item.type === "dropdown" && setActiveDropdown(item.id)
+                      }
+                      onMouseLeave={() =>
+                        item.type === "dropdown" && setActiveDropdown(null)
+                      }
                     >
                       {item.type === "scroll" ? (
                         <motion.button
-                          onClick={() => scrollToSection(item.id)}
-                          className="relative text-black hover:text-brand-secondary font-inter font-medium text-sm transition-colors group"
+                          onClick={() => handleNavClick(item.id)}
+                          className={`relative ${navLinkClass} font-inter font-medium text-sm transition-colors group`}
                           whileHover={{ scale: 1.05 }}
                         >
                           {item.label}
@@ -139,8 +99,8 @@ export function Header() {
                       ) : (
                         <>
                           <button
-                            onClick={() => scrollToSection(item.id)}
-                            className="flex items-center gap-1 text-black hover:text-brand-secondary font-inter font-medium text-sm transition-colors group"
+                            onClick={() => handleNavClick(item.id)}
+                            className={`flex items-center gap-1 ${navLinkClass} font-inter font-medium text-sm transition-colors group`}
                           >
                             {item.label}
                             <ChevronDown
@@ -151,7 +111,9 @@ export function Header() {
                             <motion.span
                               className="absolute -bottom-1 left-0 h-0.5 bg-brand-primary"
                               initial={{ width: 0 }}
-                              animate={{ width: activeDropdown === item.id ? "100%" : 0 }}
+                              animate={{
+                                width: activeDropdown === item.id ? "100%" : 0,
+                              }}
                               transition={{ duration: 0.3 }}
                             />
                           </button>
@@ -167,7 +129,7 @@ export function Header() {
                                 className="absolute top-full left-0 mt-2 w-64 bg-white backdrop-blur-xl border border-white/20 rounded-xl shadow-xl overflow-hidden"
                               >
                                 {item.submenu.map((subItem, index) => {
-                                  const Icon = subItem.icon
+                                  const Icon = subItem.icon;
                                   return (
                                     <Link key={subItem.id} href={subItem.href}>
                                       <motion.div
@@ -178,10 +140,12 @@ export function Header() {
                                         whileHover={{ x: 4 }}
                                       >
                                         <Icon className="w-5 h-5 text-brand-secondary" />
-                                        <span className="font-inter text-sm">{subItem.label}</span>
+                                        <span className="font-inter text-sm">
+                                          {subItem.label}
+                                        </span>
                                       </motion.div>
                                     </Link>
-                                  )
+                                  );
                                 })}
                               </motion.div>
                             )}
@@ -193,7 +157,7 @@ export function Header() {
 
                   {/* CTA Button */}
                   <motion.button
-                    onClick={() => scrollToSection("cta-section")}
+                    onClick={() => handleNavClick("cta-section")}
                     className="relative px-6 py-2.5 bg-brand-primary text-white font-inter font-semibold text-sm rounded-lg overflow-hidden"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -201,7 +165,8 @@ export function Header() {
                     <motion.span
                       className="absolute inset-0 bg-brand-primary"
                       whileHover={{
-                        boxShadow: "0 0 20px rgba(61, 43, 255, 0.6), 0 0 40px rgba(61, 43, 255, 0.4)",
+                        boxShadow:
+                          "0 0 20px rgba(61, 43, 255, 0.6), 0 0 40px rgba(61, 43, 255, 0.4)",
                       }}
                       transition={{ duration: 0.3 }}
                     />
@@ -228,12 +193,18 @@ export function Header() {
               {/* Logo */}
               <motion.button
                 onClick={() => {
-                  window.scrollTo({ top: 0, behavior: "smooth" })
-                  setIsMobileMenuOpen(false)
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                  setIsMobileMenuOpen(false);
                 }}
                 whileTap={{ scale: 0.95 }}
               >
-                <Image src="/images/crecenia-logo.png" alt="CrecenIA" width={40} height={40} className="w-10 h-10" />
+                <Image
+                  src="/images/crecenia-logo.png"
+                  alt="CrecenIA"
+                  width={40}
+                  height={40}
+                  className="w-10 h-10"
+                />
               </motion.button>
 
               {/* Hamburger Menu Button */}
@@ -242,7 +213,11 @@ export function Header() {
                 className="p-2 text-brand-primary"
                 whileTap={{ scale: 0.95 }}
               >
-                {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+                {isMobileMenuOpen ? (
+                  <X className="w-6 h-6" />
+                ) : (
+                  <Menu className="w-6 h-6" />
+                )}
               </motion.button>
             </div>
 
@@ -257,18 +232,20 @@ export function Header() {
                   className="overflow-hidden bg-white/95 backdrop-blur-xl border-t border-white/20"
                 >
                   <nav className="py-2">
-                    {navItems.map((item, index) => (
+                    {navData.map((item, index) => (
                       <div key={item.id}>
                         {item.type === "scroll" ? (
                           <motion.button
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: index * 0.05 }}
-                            onClick={() => scrollToSection(item.id)}
+                            onClick={() => handleNavClick(item.id)}
                             className="w-full flex items-center gap-4 px-6 py-4 text-left text-gray-800 hover:bg-brand-primary/10 hover:text-brand-primary active:bg-brand-primary/20 transition-all duration-200"
                             whileTap={{ scale: 0.98 }}
                           >
-                            <span className="font-inter font-medium">{item.label}</span>
+                            <span className="font-inter font-medium">
+                              {item.label}
+                            </span>
                           </motion.button>
                         ) : (
                           <>
@@ -277,45 +254,63 @@ export function Header() {
                               initial={{ opacity: 0, x: -20 }}
                               animate={{ opacity: 1, x: 0 }}
                               transition={{ delay: index * 0.05 }}
-                              onClick={() => setMobileExpandedMenu(mobileExpandedMenu === item.id ? null : item.id)}
+                              onClick={() =>
+                                setMobileExpandedMenu(
+                                  mobileExpandedMenu === item.id
+                                    ? null
+                                    : item.id
+                                )
+                              }
                               className="w-full flex items-center justify-between px-6 py-4 text-left text-gray-800 hover:bg-brand-primary/10 hover:text-brand-primary transition-all duration-200"
                               whileTap={{ scale: 0.98 }}
                             >
-                              <span className="font-inter font-medium">{item.label}</span>
+                              <span className="font-inter font-medium">
+                                {item.label}
+                              </span>
                               <ChevronDown
                                 className={`w-5 h-5 transition-transform duration-200 ${
-                                  mobileExpandedMenu === item.id ? "rotate-180" : ""
+                                  mobileExpandedMenu === item.id
+                                    ? "rotate-180"
+                                    : ""
                                 }`}
                               />
                             </motion.button>
 
                             {/* Accordion Content */}
                             <AnimatePresence>
-                              {mobileExpandedMenu === item.id && item.submenu && (
-                                <motion.div
-                                  initial={{ height: 0, opacity: 0 }}
-                                  animate={{ height: "auto", opacity: 1 }}
-                                  exit={{ height: 0, opacity: 0 }}
-                                  transition={{ duration: 0.2 }}
-                                  className="overflow-hidden bg-gray-50"
-                                >
-                                  {item.submenu.map((subItem) => {
-                                    const Icon = subItem.icon
-                                    return (
-                                      <Link key={subItem.id} href={subItem.href}>
-                                        <motion.div
-                                          onClick={() => setIsMobileMenuOpen(false)}
-                                          className="w-full flex items-center gap-3 px-10 py-3 text-left text-gray-700 hover:bg-brand-primary/10 hover:text-brand-primary transition-all duration-200 cursor-pointer"
-                                          whileTap={{ scale: 0.98 }}
+                              {mobileExpandedMenu === item.id &&
+                                item.submenu && (
+                                  <motion.div
+                                    initial={{ height: 0, opacity: 0 }}
+                                    animate={{ height: "auto", opacity: 1 }}
+                                    exit={{ height: 0, opacity: 0 }}
+                                    transition={{ duration: 0.2 }}
+                                    className="overflow-hidden bg-gray-50"
+                                  >
+                                    {item.submenu.map((subItem) => {
+                                      const Icon = subItem.icon;
+                                      return (
+                                        <Link
+                                          key={subItem.id}
+                                          href={subItem.href}
                                         >
-                                          <Icon className="w-4 h-4 text-brand-primary" />
-                                          <span className="font-inter text-sm">{subItem.label}</span>
-                                        </motion.div>
-                                      </Link>
-                                    )
-                                  })}
-                                </motion.div>
-                              )}
+                                          <motion.div
+                                            onClick={() =>
+                                              setIsMobileMenuOpen(false)
+                                            }
+                                            className="w-full flex items-center gap-3 px-10 py-3 text-left text-gray-700 hover:bg-brand-primary/10 hover:text-brand-primary transition-all duration-200 cursor-pointer"
+                                            whileTap={{ scale: 0.98 }}
+                                          >
+                                            <Icon className="w-4 h-4 text-brand-primary" />
+                                            <span className="font-inter text-sm">
+                                              {subItem.label}
+                                            </span>
+                                          </motion.div>
+                                        </Link>
+                                      );
+                                    })}
+                                  </motion.div>
+                                )}
                             </AnimatePresence>
                           </>
                         )}
@@ -326,8 +321,8 @@ export function Header() {
                     <motion.button
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: navItems.length * 0.05 }}
-                      onClick={() => scrollToSection("contacto")}
+                      transition={{ delay: navData.length * 0.05 }}
+                      onClick={() => handleNavClick("contacto")}
                       className="w-full mx-6 my-4 px-6 py-3 bg-brand-primary text-white font-inter font-semibold text-sm rounded-lg"
                       whileTap={{ scale: 0.98 }}
                     >
@@ -341,5 +336,5 @@ export function Header() {
         )}
       </AnimatePresence>
     </>
-  )
+  );
 }
