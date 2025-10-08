@@ -4,29 +4,7 @@ import { motion } from "framer-motion"
 import Image from "next/image"
 import Link from "next/link"
 import { Button } from "@/components/ui/button"
-
-const useCases = [
-  {
-    title: "Hostelería y Turismo",
-    caption: "Reservas automáticas 24/7.",
-    image: "/images/casos/hosteleria.jpg",
-  },
-  {
-    title: "Inmobiliarias y Construcción",
-    caption: "Leads filtrados y visitas organizadas con IA.",
-    image: "/images/casos/inmobiliaria.jpg",
-  },
-  {
-    title: "Comercio Local",
-    caption: "Campañas que entienden a tus clientes.",
-    image: "/images/casos/comercio.jpg",
-  },
-  {
-    title: "Ocio y Entretenimiento",
-    caption: "Eventos llenos gracias a segmentación inteligente.",
-    image: "/images/casos/ocio.jpg",
-  },
-]
+import { useCases } from "@/data/use-cases"
 
 export function UseCasesSection() {
   return (
@@ -63,7 +41,7 @@ export function UseCasesSection() {
                   src={item.image}
                   alt={item.caption}
                   fill
-                  className="object-cover brightness-[0.85] transition duration-300 group-hover:brightness-100"
+                  className="object-cover opacity-75 transition duration-300 group-hover:opacity-90 transform group-hover:scale-105"
                   sizes="(min-width: 768px) 50vw, 100vw"
                 />
                 <div className="absolute inset-0 bg-[color:var(--brand-secondary)]/50 transition duration-300 group-hover:bg-[color:var(--brand-secondary)]/40" />
