@@ -1,15 +1,16 @@
-"use client"
+"use client";
 
-import { useState } from "react"
-import { motion } from "framer-motion"
-import { Card } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Check } from "lucide-react"
+import { useState } from "react";
+import { motion } from "framer-motion";
+import { Card } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Check } from "lucide-react";
 
 const packages = [
   {
     name: "Paquete Initial",
-    description: "Ideal para pequeñas empresas que inician su transformación digital con IA.",
+    description:
+      "Ideal para pequeñas empresas que inician su transformación digital con IA.",
     monthlyPrice: "€299",
     yearlyPrice: "€2.990",
     note: "Soporte básico y actualizaciones regulares.",
@@ -23,7 +24,8 @@ const packages = [
   },
   {
     name: "Paquete Standard",
-    description: "Nuestro plan más elegido para escalar atención y marketing sin complicaciones.",
+    description:
+      "Nuestro plan más elegido para escalar atención y marketing sin complicaciones.",
     monthlyPrice: "€549",
     yearlyPrice: "€5.490",
     note: "Resultados visibles desde el primer mes.",
@@ -38,7 +40,8 @@ const packages = [
   },
   {
     name: "Paquete Premium",
-    description: "La solución integral para operaciones de alto volumen con IA dedicada.",
+    description:
+      "La solución integral para operaciones de alto volumen con IA dedicada.",
     monthlyPrice: "€849",
     yearlyPrice: "€8.490",
     note: "Consultor senior y soporte 24/7 incluidos.",
@@ -50,10 +53,12 @@ const packages = [
     ],
     ctaLabel: "Diseñar plan a medida",
   },
-]
+];
 
 export function PackagesSection() {
-  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">("monthly")
+  const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">(
+    "monthly"
+  );
 
   return (
     <section className="relative py-24 overflow-hidden">
@@ -68,8 +73,9 @@ export function PackagesSection() {
             transition={{ duration: 0.6 }}
             className="font-orbitron text-4xl md:text-5xl font-bold text-brand-light mb-4"
           >
-            Elige el paquete ideal para tu negocio
+            Elige el paquete perfecto para ti
           </motion.h2>
+          <div className="w-48 h-1 bg-white mx-auto mb-6" />
           <motion.p
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -77,7 +83,8 @@ export function PackagesSection() {
             transition={{ duration: 0.6, delay: 0.1 }}
             className="font-inter text-lg md:text-xl text-brand-light max-w-2xl mx-auto"
           >
-            Tarifas simples, sin sorpresas. Elige tu plan y comienza a transformar tu negocio hoy.
+            Tarifas simples, sin sorpresas. Elige tu plan y comienza a
+            transformar tu negocio hoy.
           </motion.p>
 
           <motion.div
@@ -114,9 +121,11 @@ export function PackagesSection() {
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-6xl mx-auto">
           {packages.map((pkg, index) => {
-            const price = billingCycle === "monthly" ? pkg.monthlyPrice : pkg.yearlyPrice
-            const priceCaption = billingCycle === "monthly" ? "Por mes" : "Por año"
-            const isPopular = Boolean(pkg.popular)
+            const price =
+              billingCycle === "monthly" ? pkg.monthlyPrice : pkg.yearlyPrice;
+            const priceCaption =
+              billingCycle === "monthly" ? "Por mes" : "Por año";
+            const isPopular = Boolean(pkg.popular);
 
             return (
               <motion.div
@@ -134,26 +143,46 @@ export function PackagesSection() {
                       : "border-gray-200 bg-white text-gray-900 shadow-md"
                   }`}
                 >
-                  <div className={`absolute inset-0 ${isPopular ? "bg-brand-primary" : ""} opacity-90`} />
+                  <div
+                    className={`absolute inset-0 ${
+                      isPopular ? "bg-brand-primary" : ""
+                    } opacity-90`}
+                  />
 
                   <div className="relative z-10 p-10 flex flex-col h-full">
                     <div className="flex items-start justify-between mb-8">
                       <div>
-                        <p className={`text-sm mb-1 ${isPopular ? "text-white/80" : "text-gray-500"}`}>{priceCaption}</p>
-                        <h3 className={`font-orbitron text-3xl font-bold ${isPopular ? "text-white" : "text-brand-primary"}`}>
+                        <p
+                          className={`text-sm mb-1 ${
+                            isPopular ? "text-white/80" : "text-gray-500"
+                          }`}
+                        >
+                          {priceCaption}
+                        </p>
+                        <h3
+                          className={`font-orbitron text-3xl font-bold ${
+                            isPopular ? "text-white" : "text-brand-primary"
+                          }`}
+                        >
                           {pkg.name}
                         </h3>
                       </div>
                       <div
                         className={`rounded-xl px-4 py-2 text-xl font-bold ${
-                          isPopular ? "bg-white/20 text-white" : "bg-brand-primary/10 text-brand-primary"
+                          isPopular
+                            ? "bg-white/20 text-white"
+                            : "bg-brand-primary/10 text-brand-primary"
                         }`}
                       >
                         {price}
                       </div>
                     </div>
 
-                    <p className={`font-inter text-base mb-6 ${isPopular ? "text-white/90" : "text-gray-600"}`}>
+                    <p
+                      className={`font-inter text-base mb-6 ${
+                        isPopular ? "text-white/90" : "text-gray-600"
+                      }`}
+                    >
                       {pkg.description}
                     </p>
 
@@ -165,12 +194,24 @@ export function PackagesSection() {
                               isPopular ? "text-white" : "text-brand-primary"
                             }`}
                           />
-                          <span className={`text-sm ${isPopular ? "text-white/90" : "text-gray-700"}`}>{benefit}</span>
+                          <span
+                            className={`text-sm ${
+                              isPopular ? "text-white/90" : "text-gray-700"
+                            }`}
+                          >
+                            {benefit}
+                          </span>
                         </div>
                       ))}
                     </div>
 
-                    <p className={`text-sm mb-8 ${isPopular ? "text-white/80" : "text-gray-500"}`}>{pkg.note}</p>
+                    <p
+                      className={`text-sm mb-8 ${
+                        isPopular ? "text-white/80" : "text-gray-500"
+                      }`}
+                    >
+                      {pkg.note}
+                    </p>
 
                     <Button
                       size="lg"
@@ -185,10 +226,10 @@ export function PackagesSection() {
                   </div>
                 </Card>
               </motion.div>
-            )
+            );
           })}
         </div>
       </div>
     </section>
-  )
+  );
 }

@@ -5,7 +5,6 @@ import { Header } from "@/components/layout/header"
 import { HeroSection } from "@/components/sections/hero-section"
 import { ChatbotDemo } from "@/components/sections/chatbot-demo"
 import { ServicesSection } from "@/components/sections/services-section"
-import { GanchoHighlightSection } from "@/components/sections/gancho-highlight-section"
 import { UseCasesSection } from "@/components/sections/use-cases-section"
 import { PackagesSection } from "@/components/sections/packages-section"
 import { TestimonialsSection } from "@/components/sections/testimonials-section"
@@ -19,7 +18,6 @@ export default function Home() {
       <HeroSection />
       <ChatbotDemo />
       <ServicesSection />
-      <GanchoHighlightSection />
       <PackagesSection />
       <UseCasesSection />
       <TestimonialsSection />
