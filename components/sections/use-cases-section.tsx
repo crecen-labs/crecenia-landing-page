@@ -145,7 +145,7 @@ export function UseCasesSection() {
             ¿Y si tu negocio fuera el siguiente en automatizarse con IA?
             </motion.p>
           <Link
-            href="#cta"
+            href="/solicitar-demo"
             className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-3 font-roboto-mono text-sm uppercase tracking-[0.3em] text-[color:var(--brand-primary)] shadow transition hover:bg-brand-secondary hover:text-white hover:scale-105 duration-300"
           >
             <span>Solicita tu demo</span>

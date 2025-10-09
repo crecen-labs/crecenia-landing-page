@@ -3,7 +3,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { navItems as navData } from "@/data/nav";
 import { Menu, X, ChevronDown } from "lucide-react";
 import Image from "next/image";
@@ -21,6 +21,7 @@ export function Header() {
   // Derived values
   const pathname = usePathname();
   const isHome = pathname === "/";
+  const router = useRouter();
   const scrollTo = useSectionScroll(isHome);
   const computedShow = useHeaderVisibility(isHome);
   useEffect(() => setShowHeader(computedShow), [computedShow]);
@@ -157,7 +158,9 @@ export function Header() {
 
                   {/* CTA Button */}
                   <motion.button
-                    onClick={() => handleNavClick("cta-section")}
+                    onClick={() => {
+                      router.push("/solicitar-demo");
+                    }}
                     className="relative px-6 py-2.5 bg-brand-primary text-white font-inter font-semibold text-sm rounded-lg overflow-hidden"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -322,7 +325,12 @@ export function Header() {
                       initial={{ opacity: 0, x: -20 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{ delay: navData.length * 0.05 }}
-                      onClick={() => handleNavClick("contacto")}
+                      onClick={() => {
+                        router.push("/solicitar-demo");
+                        setIsMobileMenuOpen(false);
+                        setActiveDropdown(null);
+                        setMobileExpandedMenu(null);
+                      }}
                       className="w-full mx-6 my-4 px-6 py-3 bg-brand-primary text-white font-inter font-semibold text-sm rounded-lg"
                       whileTap={{ scale: 0.98 }}
                     >

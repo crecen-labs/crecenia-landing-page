@@ -1,9 +1,10 @@
 "use client"
 
-import { motion } from "framer-motion"
-import { Button } from "@/components/ui/button"
-import { ArrowDown, ArrowRight } from "lucide-react"
 import { useEffect, useState } from "react"
+import Link from "next/link"
+import { motion } from "framer-motion"
+import { ArrowDown, ArrowRight } from "lucide-react"
+import { Button } from "@/components/ui/button"
 
 function NeuralNetworkBackground() {
   const [nodes, setNodes] = useState<Array<{ id: number; x: number; y: number; delay: number }>>([])
@@ -119,11 +120,6 @@ function NeuralNetworkBackground() {
 }
 
 export function HeroSection() {
-  const scrollToCTA = () => {
-    const ctaSection = document.getElementById("cta-section")
-    ctaSection?.scrollIntoView({ behavior: "smooth" })
-  }
-
   const scrollToChatbot = () => {
     const chatbotSection = document.getElementById("chatbot-demo")
     chatbotSection?.scrollIntoView({ behavior: "smooth" })
@@ -182,12 +178,14 @@ export function HeroSection() {
               className="flex flex-col sm:flex-row gap-4 justify-center"
             >
               <Button
-                onClick={scrollToCTA}
+                asChild
                 size="lg"
-                className="bg-white hover:bg-brand-primary hover:text-white text-brand-primary font-inter font-semibold text-lg px-8 py-6 rounded-full shadow-lg hover:scale-105 transition-all duration-300 group"
+                className="group bg-white hover:bg-brand-primary hover:text-white text-brand-primary font-inter font-semibold text-lg px-8 py-6 rounded-full shadow-lg hover:scale-105 transition-all duration-300"
               >
-                Solicita tu demo
-                <ArrowRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" />
+                <Link href="/solicitar-demo">
+                  <span className="relative z-10">Solicita tu demo</span>
+                  <ArrowRight className="ml-2 w-5 h-5 transition-transform group-hover:translate-x-1" />
+                </Link>
               </Button>
 
               <Button

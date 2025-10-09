@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Instagram, Linkedin, Twitter } from "lucide-react";
@@ -55,8 +56,11 @@ export function CTASection() {
             transition={{ duration: 0.8, delay: 0.1 }}
             className="mt-12"
           >
-            <Button className="rounded-full bg-white px-12 py-7 font-inter text-lg font-semibold text-brand-primary shadow-[0_28px_60px_rgba(15,23,42,0.25)] transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_35px_75px_rgba(15,23,42,0.28)]">
-              Solicita tu demo
+            <Button
+              asChild
+              className="rounded-full bg-white px-12 py-7 font-inter text-lg font-semibold text-brand-primary shadow-[0_28px_60px_rgba(15,23,42,0.25)] transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_35px_75px_rgba(15,23,42,0.28)]"
+            >
+              <Link href="/solicitar-demo">Solicita tu demo</Link>
             </Button>
           </motion.div>
         </div>

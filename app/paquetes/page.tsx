@@ -319,11 +319,12 @@ export default function PaquetesPage() {
                   Agenda una demo personalizada y te mostraremos cómo podemos transformar tus procesos, captar nuevos
                   clientes y escalar tu negocio con inteligencia.
                 </p>
-                <Link href="/#contacto">
-                  <Button className="bg-white text-brand-primary hover:bg-brand-light font-orbitron text-xl px-12 py-6 rounded-xl transition-all duration-300 hover:scale-110">
-                    Quiero mi demo gratuita
-                  </Button>
-                </Link>
+                <Button
+                  asChild
+                  className="bg-white text-brand-primary hover:bg-brand-light font-orbitron text-xl px-12 py-6 rounded-xl transition-all duration-300 hover:scale-110"
+                >
+                  <Link href="/solicitar-demo">Quiero mi demo gratuita</Link>
+                </Button>
               </div>
             </Card>
           </motion.div>
