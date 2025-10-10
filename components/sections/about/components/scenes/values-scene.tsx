@@ -1,6 +1,6 @@
 import { forwardRef } from "react";
 import { motion, MotionValue } from "framer-motion";
-import type { ValueItem } from "@/data/about-section";
+import type { ValueItem } from "@/types/about/value-item";
 
 interface ValuesSceneProps {
   values: readonly ValueItem[];

@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { BarChart3 } from "lucide-react";
 
-import { marketingMetrics } from "@/data/services-section";
+import { marketingMetrics } from "@/data/services/marketing-metrics";
 
 interface MarketingDemoProps {
   isActive: boolean;

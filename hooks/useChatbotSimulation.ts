@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 
-import { CHAT_TYPING_INTERVAL_MS, type ChatMessage } from "@/data/chatbot-demo";
+import { CHAT_TYPING_INTERVAL_MS } from "@/data/chatbot-demo";
+import type { ChatMessage } from "@/types/chatbot-demo/chatbot";
 
 interface UseChatbotSimulationOptions {
   messages: readonly ChatMessage[];

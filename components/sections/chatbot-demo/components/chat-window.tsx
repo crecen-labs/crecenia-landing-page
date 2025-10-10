@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-import type { ChatMessage } from "@/data/chatbot-demo";
+import type { ChatMessage } from "@/types/chatbot-demo/chatbot";
 import { Card } from "@/components/ui/card";
 
 import { ChatHeader } from "./chat-header";

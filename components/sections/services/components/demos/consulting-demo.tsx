@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-import { consultingPhases } from "@/data/services-section";
+import { consultingPhases } from "@/data/services/consulting-phases";
 
 interface ConsultingDemoProps {
   isActive: boolean;

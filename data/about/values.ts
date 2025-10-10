@@ -1,4 +1,4 @@
-import { Lightbulb, Shield, Sparkles, Target } from "lucide-react";
+import { Lightbulb, Shield, Target, Sparkles } from "lucide-react";
 
 export const values = [
   {
@@ -22,14 +22,3 @@ export const values = [
     description: "Ideas humanas potenciadas con automatización inteligente.",
   },
 ] as const;
-
-export type ValueItem = (typeof values)[number];
-
-export const sceneOrder = [
-  { id: "historia", label: "Nuestra Historia" },
-  { id: "mision", label: "Misión y Visión" },
-  { id: "valores", label: "Valores" },
-  { id: "equipo", label: "Nuestro Equipo" },
-] as const;
-
-export type SceneMeta = (typeof sceneOrder)[number];

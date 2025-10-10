@@ -1,6 +1,5 @@
 import { motion } from "framer-motion";
-import type { SceneMeta } from "@/data/about-section";
-
+import type { SceneMeta } from "@/types/services/scene-meta";
 interface SceneNavigationProps {
   scenes: readonly SceneMeta[];
   activeScene: SceneMeta["id"];

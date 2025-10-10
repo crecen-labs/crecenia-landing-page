@@ -1,15 +1,4 @@
-export type BillingCycle = "monthly" | "yearly";
-
-export type PackagePlan = {
-  name: string;
-  description: string;
-  monthlyPrice: string;
-  yearlyPrice: string;
-  note: string;
-  benefits: readonly string[];
-  ctaLabel: string;
-  popular?: boolean;
-};
+import type { PackagePlan } from "@/types/packages/package-plan";
 
 export const packages: readonly PackagePlan[] = [
   {

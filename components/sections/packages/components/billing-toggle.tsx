@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 
-import type { BillingCycle } from "@/data/packages-section";
+import type { BillingCycle } from "@/types/packages/billing-cycle";
 
 interface BillingToggleProps {
   billingCycle: BillingCycle;
@@ -14,7 +14,7 @@ export function BillingToggle({ billingCycle, onChange }: BillingToggleProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: 0.2 }}
-      className="mt-8 inline-flex items-center gap-2 rounded-full border border-brand-primary/20 bg-white px-3 py-2 shadow-sm mx-auto"
+      className="mx-auto mt-8 mb-12 flex w-fit items-center justify-center gap-2 rounded-full border border-brand-primary/20 bg-white px-3 py-2 shadow-sm"
     >
       <ToggleButton
         active={billingCycle === "monthly"}

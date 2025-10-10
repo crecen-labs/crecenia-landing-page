@@ -1,4 +1,6 @@
-export const useCases = [
+import type { UseCases } from "@/types/use-cases/usecases";
+
+export const useCases: UseCases = [
   {
     title: "Hostelería y Turismo",
     caption: "Reservas automáticas 24/7.",
@@ -19,4 +21,4 @@ export const useCases = [
     caption: "Eventos llenos gracias a segmentación inteligente.",
     image: "/images/use-cases/ocio.jpg",
   },
-]
+];

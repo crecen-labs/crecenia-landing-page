@@ -1,4 +1,4 @@
-import { Zap, TrendingUp, Lightbulb, BookOpen, Target, Heart, UsersRound, Hotel, Hammer, Drama, ShoppingCart } from "lucide-react"
+import { BookOpen, Target, Heart, UsersRound, Hotel, Hammer, Drama, ShoppingCart } from "lucide-react"
 import type { NavItem, SubmenuItem } from "@/types/nav"
 
 export const casosDeUsoSubmenu: SubmenuItem[] = [

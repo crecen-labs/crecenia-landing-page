@@ -1,4 +1,5 @@
-import { packages, type BillingCycle } from "@/data/packages-section";
+import { packages } from "@/data/packages";
+import type { BillingCycle } from "@/types/packages/billing-cycle";
 
 import { PackageCard } from "./package-card";
 

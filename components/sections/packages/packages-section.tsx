@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 
-import type { BillingCycle } from "@/data/packages-section";
+import type { BillingCycle } from "@/types/packages/billing-cycle";
 
 import { BillingToggle } from "@/components/sections/packages/components/billing-toggle";
 import { PackagesGrid } from "@/components/sections/packages/components/packages-grid";

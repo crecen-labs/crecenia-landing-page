@@ -1,0 +1,67 @@
+"use client"
+
+import { motion, type MotionProps } from "framer-motion"
+
+type JourneySectionProps = {
+  motionPreset: MotionProps
+}
+
+export function JourneySection({ motionPreset }: JourneySectionProps) {
+  return (
+    <section className="mx-auto max-w-5xl px-6 py-20 md:px-10 lg:px-16">
+      <motion.div
+        {...motionPreset}
+        transition={{ ...motionPreset.transition, duration: 0.8 }}
+        className="grid gap-10 rounded-[32px] border border-brand-secondary/20 bg-white/90 p-10 shadow-xl backdrop-blur md:grid-cols-[1.1fr,0.9fr]"
+      >
+        <div className="space-y-5">
+          <h2 className="text-2xl font-semibold text-brand-primary sm:text-3xl">
+            De la primera consulta al check-out, todo conectado
+          </h2>
+          <p>
+            Cubrimos captación, reserva, pre-estancia, upselling y fidelización con datos unificados
+            para decisiones en tiempo real.
+          </p>
+          <ul className="space-y-3 text-sm text-brand-muted">
+            <li className="flex items-start gap-3">
+              <span className="mt-1 h-2.5 w-2.5 rounded-full bg-brand-primary" />
+              Integración con PMS, CRM y marketing para eliminar duplicidades.
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="mt-1 h-2.5 w-2.5 rounded-full bg-brand-primary" />
+              Paneles de ocupación, satisfacción y margen listos para la acción.
+            </li>
+            <li className="flex items-start gap-3">
+              <span className="mt-1 h-2.5 w-2.5 rounded-full bg-brand-primary" />
+              Automatizaciones supervisadas por personas para mantener tu estilo.
+            </li>
+          </ul>
+        </div>
+
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.4 }}
+          transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
+          className="rounded-3xl border border-brand-secondary/20 bg-brand-light/60 p-8 shadow-inner"
+        >
+          <h3 className="text-xl font-semibold text-brand-primary">Qué conseguimos</h3>
+          <ul className="mt-4 space-y-4 text-sm text-brand-muted">
+            <li>
+              <span className="font-semibold text-brand-primary">+25% de respuestas</span> en la primera
+              hora gracias a asistentes multicanal.
+            </li>
+            <li>
+              <span className="font-semibold text-brand-primary">Check-in fluido</span> con recordatorios
+              y validaciones automáticas.
+            </li>
+            <li>
+              <span className="font-semibold text-brand-primary">Fidelización activa</span> con campañas
+              segmentadas por temporada y perfil de huésped.
+            </li>
+          </ul>
+        </motion.div>
+      </motion.div>
+    </section>
+  )
+}

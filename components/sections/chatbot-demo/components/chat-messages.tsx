@@ -1,6 +1,6 @@
 import { AnimatePresence } from "framer-motion";
 
-import type { ChatMessage } from "@/data/chatbot-demo";
+import type { ChatMessage } from "@/types/chatbot-demo/chatbot";
 
 import { ChatMessageBubble } from "./chat-message-bubble";
 import { CompletionNotice } from "./completion-notice";

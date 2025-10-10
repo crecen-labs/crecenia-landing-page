@@ -1,11 +1,8 @@
-import { Navbar } from "@/components/layout/navbar"
-import { Footer } from "@/components/layout/footer"
+import LegalLayout from "../(legal)/layout";
 
 export default function PrivacidadPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-      <main className="container mx-auto px-4 py-24 max-w-4xl">
+       <LegalLayout>
         <h1 className="font-orbitron text-4xl md:text-5xl font-bold text-brand-primary mb-4">Política de Privacidad</h1>
         <p className="text-gray-600 mb-12">
           Última actualización:{" "}
@@ -199,8 +196,6 @@ export default function PrivacidadPage() {
             </p>
           </section>
         </div>
-      </main>
-      <Footer />
-    </div>
+    </LegalLayout>
   )
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { services } from "@/data/services-section";
+import { services } from "@/data/services/services";
 
 import { ServiceCard } from "@/components/sections/services/components/service-card";
 import { ServicesHeader } from "@/components/sections/services/components/services-header";

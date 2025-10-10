@@ -1,10 +1,4 @@
-export type Testimonial = {
-  name: string;
-  role: string;
-  company: string;
-  quote: string;
-  image: string;
-};
+import type { Testimonial } from "@/types/testimonials/testimonial";
 
 export const testimonials: readonly Testimonial[] = [
   {

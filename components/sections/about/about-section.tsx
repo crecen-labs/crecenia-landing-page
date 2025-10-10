@@ -9,7 +9,9 @@ import { HistoryScene } from "@/components/sections/about/components/scenes/hist
 import { MissionScene } from "@/components/sections/about/components/scenes/mission-scene";
 import { TeamScene } from "@/components/sections/about/components/scenes/team-scene";
 import { ValuesScene } from "@/components/sections/about/components/scenes/values-scene";
-import { sceneOrder, values, type SceneMeta } from "@/data/about-section";
+import { sceneOrder} from "@/data/about/scene-order";
+import { values } from "@/data/about/values";
+import type { SceneMeta } from "@/types/services/scene-meta";
 import { useActiveScene } from "@/hooks/useActiveScene";
 
 type SceneState = { id: SceneMeta["id"]; inView: boolean };

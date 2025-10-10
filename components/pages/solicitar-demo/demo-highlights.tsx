@@ -2,8 +2,8 @@
 
 import { motion } from "framer-motion";
 
-import { demoHighlights } from "./constants";
-import type { ComponentType, SVGProps } from "react";
+import { demoHighlights } from "@/data/demo/demo-highlights";
+import type { Highlight } from "@/types/demo/highlight";
 
 export function DemoHighlights() {
   return (
@@ -30,11 +30,7 @@ export function DemoHighlights() {
   );
 }
 
-interface HighlightCardProps {
-  icon: ComponentType<SVGProps<SVGSVGElement>>;
-  title: string;
-  description: string;
-}
+type HighlightCardProps = Highlight;
 
 function HighlightCard({ icon: Icon, title, description }: HighlightCardProps) {
   return (

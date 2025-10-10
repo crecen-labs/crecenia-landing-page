@@ -2,10 +2,9 @@ import { useRef, useState } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { Play } from "lucide-react";
 
-import type { ServiceItem } from "@/data/services-section";
+import type { ServiceItem } from "@/types/services/services-item";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-
 import { AutomationDemo } from "./demos/automation-demo";
 import { ChatbotDemo } from "./demos/chatbot-demo";
 import { ConsultingDemo } from "./demos/consulting-demo";

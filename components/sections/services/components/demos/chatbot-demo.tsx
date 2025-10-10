@@ -1,7 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { Bot } from "lucide-react";
 
-import { chatbotMessages } from "@/data/services-section";
+import { chatbotMessages } from "@/data/services/chatbot-messages";
 
 interface ChatbotDemoProps {
   isActive: boolean;

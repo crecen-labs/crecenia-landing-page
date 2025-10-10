@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { CheckCircle } from "lucide-react";
 
-import { automationSteps } from "@/data/services-section";
+import { automationSteps } from "@/data/services/automation-steps";
 
 interface AutomationDemoProps {
   isActive: boolean;

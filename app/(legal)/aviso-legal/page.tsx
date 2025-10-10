@@ -1,12 +1,9 @@
-import { Navbar } from "@/components/layout/navbar"
-import { Footer } from "@/components/layout/footer"
+import LegalLayout from "../layout"
 
 export default function AvisoLegalPage() {
   return (
-    <div className="min-h-screen bg-white">
-      <Navbar />
-      <main className="container mx-auto px-4 py-24 max-w-4xl">
-        <h1 className="font-orbitron text-4xl md:text-5xl font-bold text-brand-primary mb-4">Aviso Legal</h1>
+    <LegalLayout>
+      <h1 className="font-orbitron text-4xl md:text-5xl font-bold text-brand-primary mb-4">Aviso Legal</h1>
         <p className="text-gray-600 mb-12">
           Última actualización:{" "}
           {new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" })}
@@ -153,8 +150,6 @@ export default function AvisoLegalPage() {
             </p>
           </section>
         </div>
-      </main>
-      <Footer />
-    </div>
+    </LegalLayout>
   )
 }

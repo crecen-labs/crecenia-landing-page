@@ -1,7 +1,7 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
-import type { BillingCycle, PackagePlan } from "@/data/packages-section";
+import type { BillingCycle, PackagePlan } from "@/data/packages";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
