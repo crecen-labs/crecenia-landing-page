@@ -5,7 +5,7 @@ import { motion } from "framer-motion";
 import { Bot, Sparkle } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { demoScenarioPoints } from "@/data/demo/demo-highlights";
+import { demoScenarioPoints } from "@/data/demo/demo-scenario-points";
 
 export function DemoHero() {
   const scrollToForm = useCallback(() => {

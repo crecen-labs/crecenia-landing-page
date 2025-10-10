@@ -1,5 +1,5 @@
 import { Footer } from "@/components/layout/footer"
-import { Navbar } from "@/components/layout/navbar"
+import { Header } from "@/components/layout/header"
 import { DemoForm } from "@/components/pages/solicitar-demo/demo-form"
 import { DemoHero } from "@/components/pages/solicitar-demo/demo-hero"
 import { DemoHighlights } from "@/components/pages/solicitar-demo/demo-highlights"
@@ -15,7 +15,7 @@ export const metadata = {
 export default function SolicitarDemoPage() {
   return (
     <main className="min-h-screen bg-gradient-to-b from-white via-brand-light/60 to-white">
-      <Navbar />
+      <Header />
       <section className="relative overflow-hidden bg-white pt-28 pb-24 sm:pb-32">
         <div className="absolute inset-x-0 top-0 h-full bg-[radial-gradient(circle_at_top,rgba(61,43,255,0.12),transparent_55%)]" />
         <div className="absolute -right-24 top-40 h-72 w-72 rounded-full bg-[radial-gradient(circle,rgba(107,78,255,0.18),transparent_65%)] blur-2xl" />

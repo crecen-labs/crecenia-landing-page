@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-import { demoSteps } from "@/data/demo/demo-highlights";
+import { demoSteps } from "@/data/demo/demo-steps";
 
 export function DemoProcess() {
   return (

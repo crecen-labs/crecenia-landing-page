@@ -1,16 +1,16 @@
-"use client"
+"use client";
 
-import Image from "next/image"
-import Link from "next/link"
-import { motion, type MotionProps } from "framer-motion"
-import { Quote, Sparkles } from "lucide-react"
+import Image from "next/image";
+import Link from "next/link";
+import { motion, type MotionProps } from "framer-motion";
+import { Quote, Sparkles } from "lucide-react";
 
-import type { HospitalityHighlight } from "@/data/use-cases/hosteleria-y-turismo"
+import type { HospitalityHighlight } from "@/data/use-cases/hosteleria-y-turismo";
 
 type HeroSectionProps = {
-  highlights: readonly HospitalityHighlight[]
-  motionPreset: MotionProps
-}
+  highlights: readonly HospitalityHighlight[];
+  motionPreset: MotionProps;
+};
 
 export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
   return (
@@ -32,9 +32,10 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
           </h1>
 
           <p className="font-inter max-w-2xl text-base leading-relaxed sm:text-lg">
-            Hoteles, cafeterías y alojamientos turísticos invierten horas gestionando reservas, mensajes
-            y reseñas. Automatizamos esos procesos para que tu equipo se concentre en ofrecer
-            experiencias memorables sin perder el toque humano.
+            Hoteles, cafeterías y alojamientos turísticos invierten horas
+            gestionando reservas, mensajes y reseñas. Automatizamos esos
+            procesos para que tu equipo se concentre en ofrecer experiencias
+            memorables sin perder el toque humano.
           </p>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -51,7 +52,9 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
                 <p className="font-orbitron mt-2 text-3xl font-semibold text-brand-primary sm:text-4xl">
                   {highlight.metric}
                 </p>
-                <p className="font-inter text-sm text-brand-muted">{highlight.detail}</p>
+                <p className="font-inter text-sm text-brand-muted">
+                  {highlight.detail}
+                </p>
               </motion.div>
             ))}
           </div>
@@ -61,10 +64,14 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
             transition={{ ...motionPreset.transition, delay: 0.2 }}
             className="flex items-start gap-3 rounded-3xl border border-brand-primary/20 bg-brand-white/95 p-6 shadow-md"
           >
-            <Quote className="mt-1 h-6 w-6 text-brand-secondary" aria-hidden="true" />
+            <Quote
+              className="mt-1 h-6 w-6 text-brand-secondary"
+              aria-hidden="true"
+            />
             <div>
               <p className="font-orbitron text-lg font-medium text-brand-primary">
-                “Automatizar nos permitió atender más clientes sin perder el toque humano.”
+                “Automatizar nos permitió atender más clientes sin perder el
+                toque humano.”
               </p>
               <span className="font-roboto-mono mt-2 block text-xs uppercase text-brand-muted">
                 Dirección general · Boutique Hotel en Tenerife
@@ -124,5 +131,5 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
         </motion.div>
       </div>
     </section>
-  )
+  );
 }
