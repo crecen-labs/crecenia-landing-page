@@ -23,16 +23,18 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
           transition={{ ...motionPreset.transition, duration: 0.9 }}
           className="flex flex-col gap-6"
         >
-          <span className="inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-xs font-medium uppercase tracking-[0.28em] text-brand-muted shadow-sm">
+          <span className="font-roboto-mono inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-xs uppercase tracking-[0.28em] text-brand-muted shadow-sm">
             Casos de uso · Hostelería y Turismo
           </span>
 
-          <h1 className="text-3xl font-semibold leading-tight text-brand-primary sm:text-4xl lg:text-5xl">
+          <h1 className="font-orbitron text-3xl font-semibold leading-tight text-brand-primary sm:text-4xl lg:text-5xl">
             Hostelería y Turismo inteligente con IA
           </h1>
 
-          <p className="max-w-2xl text-base leading-relaxed sm:text-lg">
-            Hoteles, cafeterías y alojamientos turísticos invierten horas gestionando reservas, mensajes y reseñas. Automatizamos esos procesos para que tu equipo se concentre en ofrecer experiencias memorables sin perder el toque humano.
+          <p className="font-inter max-w-2xl text-base leading-relaxed sm:text-lg">
+            Hoteles, cafeterías y alojamientos turísticos invierten horas gestionando reservas, mensajes
+            y reseñas. Automatizamos esos procesos para que tu equipo se concentre en ofrecer
+            experiencias memorables sin perder el toque humano.
           </p>
 
           <div className="grid gap-4 sm:grid-cols-2">
@@ -43,11 +45,13 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
                 transition={{ ...motionPreset.transition, delay: 0.15 }}
                 className="rounded-3xl border border-brand-secondary/30 bg-white/90 p-6 shadow-sm backdrop-blur"
               >
-                <p className="text-sm uppercase tracking-wide text-brand-muted">{highlight.label}</p>
-                <p className="mt-2 text-3xl font-semibold text-brand-primary sm:text-4xl">
+                <p className="font-roboto-mono text-xs uppercase tracking-wide text-brand-muted">
+                  {highlight.label}
+                </p>
+                <p className="font-orbitron mt-2 text-3xl font-semibold text-brand-primary sm:text-4xl">
                   {highlight.metric}
                 </p>
-                <p className="text-sm text-brand-muted">{highlight.detail}</p>
+                <p className="font-inter text-sm text-brand-muted">{highlight.detail}</p>
               </motion.div>
             ))}
           </div>
@@ -59,10 +63,10 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
           >
             <Quote className="mt-1 h-6 w-6 text-brand-secondary" aria-hidden="true" />
             <div>
-              <p className="text-lg font-medium text-brand-primary">
+              <p className="font-orbitron text-lg font-medium text-brand-primary">
                 “Automatizar nos permitió atender más clientes sin perder el toque humano.”
               </p>
-              <span className="mt-2 block text-sm text-brand-muted">
+              <span className="font-roboto-mono mt-2 block text-xs uppercase text-brand-muted">
                 Dirección general · Boutique Hotel en Tenerife
               </span>
             </div>
@@ -74,7 +78,7 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
           >
             <Link
               href="/solicitar-demo"
-              className="inline-flex items-center gap-3 rounded-full bg-brand-primary px-8 py-4 text-base font-semibold text-brand-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-gradient-to-r hover:from-brand-primary hover:to-brand-accent hover:shadow-xl"
+              className="font-roboto-mono inline-flex items-center gap-3 rounded-full bg-brand-primary px-8 py-4 text-base font-semibold text-brand-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-gradient-to-r hover:from-brand-primary hover:to-brand-accent hover:shadow-xl"
             >
               Solicitar demo gratuita
               <Sparkles className="h-5 w-5" aria-hidden="true" />
@@ -105,13 +109,13 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
               />
 
               <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#2a1bcc]/85 via-[#2a1bcc]/40 to-transparent p-8">
-                <p className="text-sm font-medium uppercase tracking-[0.3em] text-brand-light/80">
+                <p className="font-roboto-mono text-sm font-medium uppercase tracking-[0.3em] text-brand-light/80">
                   Canarias · Hoteles · Restauración
                 </p>
-                <p className="mt-4 text-2xl font-semibold">
+                <p className="font-orbitron mt-4 text-2xl font-semibold">
                   Más reservas confirmadas, menos tareas repetitivas
                 </p>
-                <p className="mt-3 text-sm text-brand-light/90">
+                <p className="font-inter mt-3 text-sm text-brand-light/90">
                   Integramos PMS, motores de reserva y canales de atención.
                 </p>
               </div>

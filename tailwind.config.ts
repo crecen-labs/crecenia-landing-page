@@ -64,7 +64,6 @@ const config: Config = {
         orbitron: ["var(--font-orbitron)"],
         "roboto-mono": ["var(--font-roboto-mono)"],
         inter: ["var(--font-inter)"],
-        poppins: ["var(--font-poppins)"],
       },
       borderRadius: {
         lg: "var(--radius)",

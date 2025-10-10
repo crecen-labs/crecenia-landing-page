@@ -1,9 +1,8 @@
-import type React from "react";
 import type { Metadata } from "next";
 import { Analytics } from "@vercel/analytics/next";
 import { Suspense } from "react";
 
-import { orbitron, robotoMono, inter, poppins } from "@/data/fonts";
+import { orbitron, robotoMono, inter } from "@/data/fonts";
 
 import "./globals.css";
 
@@ -31,7 +30,7 @@ export default function RootLayout({
   return (
     <html lang="es">
       <body
-        className={`${orbitron.variable} ${robotoMono.variable} ${inter.variable} ${poppins.variable} font-inter antialiased`}
+        className={`${orbitron.variable} ${robotoMono.variable} ${inter.variable} font-inter antialiased`}
       >
         <Suspense fallback={null}>{children}</Suspense>
         <Analytics />

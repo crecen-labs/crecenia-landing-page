@@ -20,10 +20,10 @@ export function SolutionsSection({ solutions, motionPreset }: SolutionsSectionPr
           transition={{ ...motionPreset.transition, duration: 0.8 }}
           className="flex-1 space-y-4"
         >
-          <h2 className="text-3xl font-semibold sm:text-4xl">
+          <h2 className="font-orbitron text-3xl font-semibold sm:text-4xl">
             Soluciones IA que se adaptan a tu equipo
           </h2>
-          <p className="text-base text-brand-light/90">
+          <p className="font-inter text-base text-brand-light/90">
             Diseñamos jornadas automatizadas que conviven con tu personal para aumentar ocupación,
             reputación y rentabilidad.
           </p>
@@ -41,8 +41,10 @@ export function SolutionsSection({ solutions, motionPreset }: SolutionsSectionPr
                 <solution.icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="text-lg font-semibold text-brand-white">{solution.title}</h3>
-                <p className="text-sm text-brand-accent/90">{solution.description}</p>
+                <h3 className="font-orbitron text-lg font-semibold text-brand-white">
+                  {solution.title}
+                </h3>
+                <p className="font-inter text-sm text-brand-accent/90">{solution.description}</p>
               </div>
             </motion.li>
           ))}

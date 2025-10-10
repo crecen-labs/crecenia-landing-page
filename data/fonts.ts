@@ -1,4 +1,4 @@
-import { Orbitron, Roboto_Mono, Inter, Poppins } from "next/font/google"
+import { Orbitron, Roboto_Mono, Inter } from "next/font/google"
 
 export const orbitron = Orbitron({
   subsets: ["latin"],
@@ -15,11 +15,5 @@ export const robotoMono = Roboto_Mono({
 export const inter = Inter({
   subsets: ["latin"],
   variable: "--font-inter",
-  weight: ["400", "500", "600", "700"],
-})
-
-export const poppins = Poppins({
-  subsets: ["latin"],
-  variable: "--font-poppins",
   weight: ["400", "500", "600", "700"],
 })

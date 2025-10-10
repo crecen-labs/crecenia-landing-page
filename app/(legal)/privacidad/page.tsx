@@ -1,4 +1,6 @@
-import LegalLayout from "../(legal)/layout";
+"use client"
+
+import LegalLayout from "../layout"
 
 export default function PrivacidadPage() {
   return (

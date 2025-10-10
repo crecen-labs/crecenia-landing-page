@@ -15,25 +15,25 @@ export function JourneySection({ motionPreset }: JourneySectionProps) {
         className="grid gap-10 rounded-[32px] border border-brand-secondary/20 bg-white/90 p-10 shadow-xl backdrop-blur md:grid-cols-[1.1fr,0.9fr]"
       >
         <div className="space-y-5">
-          <h2 className="text-2xl font-semibold text-brand-primary sm:text-3xl">
+          <h2 className="font-orbitron text-2xl font-semibold text-brand-primary sm:text-3xl">
             De la primera consulta al check-out, todo conectado
           </h2>
-          <p>
-            Cubrimos captación, reserva, pre-estancia, upselling y fidelización con datos unificados
-            para decisiones en tiempo real.
+          <p className="font-inter">
+            Cubrimos captación, reserva, pre-estancia, upselling y fidelización con datos unificados para
+            que tomes decisiones en tiempo real.
           </p>
           <ul className="space-y-3 text-sm text-brand-muted">
-            <li className="flex items-start gap-3">
+            <li className="font-inter flex items-start gap-3">
               <span className="mt-1 h-2.5 w-2.5 rounded-full bg-brand-primary" />
-              Integración con PMS, CRM y marketing para eliminar duplicidades.
+              Integración con PMS, CRM y herramientas de marketing para evitar duplicidades.
             </li>
-            <li className="flex items-start gap-3">
+            <li className="font-inter flex items-start gap-3">
               <span className="mt-1 h-2.5 w-2.5 rounded-full bg-brand-primary" />
-              Paneles de ocupación, satisfacción y margen listos para la acción.
+              Paneles claros para medir ocupación, satisfacción y rentabilidad en segundos.
             </li>
-            <li className="flex items-start gap-3">
+            <li className="font-inter flex items-start gap-3">
               <span className="mt-1 h-2.5 w-2.5 rounded-full bg-brand-primary" />
-              Automatizaciones supervisadas por personas para mantener tu estilo.
+              Automatizaciones supervisadas por personas, manteniendo el tono de tu marca.
             </li>
           </ul>
         </div>
@@ -45,19 +45,19 @@ export function JourneySection({ motionPreset }: JourneySectionProps) {
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
           className="rounded-3xl border border-brand-secondary/20 bg-brand-light/60 p-8 shadow-inner"
         >
-          <h3 className="text-xl font-semibold text-brand-primary">Qué conseguimos</h3>
+          <h3 className="font-orbitron text-xl font-semibold text-brand-primary">Qué conseguimos</h3>
           <ul className="mt-4 space-y-4 text-sm text-brand-muted">
-            <li>
-              <span className="font-semibold text-brand-primary">+25% de respuestas</span> en la primera
-              hora gracias a asistentes multicanal.
+            <li className="font-inter">
+              <span className="font-roboto-mono text-brand-primary">+25% de respuestas</span> en la
+              primera hora gracias a asistentes multicanal.
             </li>
-            <li>
-              <span className="font-semibold text-brand-primary">Check-in fluido</span> con recordatorios
-              y validaciones automáticas.
+            <li className="font-inter">
+              <span className="font-roboto-mono text-brand-primary">Check-in fluido</span> con
+              recordatorios automatizados y validaciones previas.
             </li>
-            <li>
-              <span className="font-semibold text-brand-primary">Fidelización activa</span> con campañas
-              segmentadas por temporada y perfil de huésped.
+            <li className="font-inter">
+              <span className="font-roboto-mono text-brand-primary">Fidelización activa</span> con
+              campañas segmentadas por temporada y perfil de huésped.
             </li>
           </ul>
         </motion.div>
