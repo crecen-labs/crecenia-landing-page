@@ -43,7 +43,8 @@ export function JourneySection({ motionPreset }: JourneySectionProps) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
-          className="rounded-3xl border border-brand-secondary/20 bg-brand-light/60 p-8 shadow-inner"
+          whileHover={{ scale: 1.02 }}
+          className="rounded-3xl border border-brand-secondary bg-brand-light p-8 shadow-inner"
         >
           <h3 className="font-orbitron text-xl font-semibold text-brand-primary">Qué conseguimos</h3>
           <ul className="mt-4 space-y-4 text-sm text-brand-muted">

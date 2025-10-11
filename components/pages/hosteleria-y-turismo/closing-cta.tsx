@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { motion, type MotionProps } from "framer-motion"
-import { Sparkles } from "lucide-react"
+import { ArrowRight, Sparkles } from "lucide-react"
 
 type ClosingCTAProps = {
   motionPreset: MotionProps
@@ -25,10 +25,10 @@ export function ClosingCTA({ motionPreset }: ClosingCTAProps) {
         </p>
         <Link
           href="/solicitar-demo"
-          className="font-roboto-mono inline-flex items-center gap-3 rounded-full bg-brand-primary px-10 py-4 text-base font-semibold text-brand-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-gradient-to-r hover:from-brand-primary hover:to-brand-accent hover:shadow-xl"
+          className="font-roboto-mono inline-flex items-center gap-3 rounded-full bg-brand-primary px-10 py-4 text-base font-semibold text-brand-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-secondary focus:outline-none focus:ring-4 focus:ring-brand-primary/50 active:translate-y-0 active:scale-95"
         >
           Solicitar demo gratuita
-          <Sparkles className="h-5 w-5" aria-hidden="true" />
+          <ArrowRight className="h-5 w-5" aria-hidden="true" />
         </Link>
       </motion.div>
     </section>

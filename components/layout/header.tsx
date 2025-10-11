@@ -12,16 +12,16 @@ import { useHeaderVisibility } from "@/hooks/useHeaderVisibility";
 import { useHeaderTheme } from "@/hooks/useHeaderTheme";
 
 export function Header() {
-  const [showHeader, setShowHeader] = useState(false);
+  const pathname = usePathname();
+  const isHome = pathname === "/";
+  const router = useRouter();
+  const [showHeader, setShowHeader] = useState(() => !isHome);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileExpandedMenu, setMobileExpandedMenu] = useState<string | null>(
     null
   );
   // Derived values
-  const pathname = usePathname();
-  const isHome = pathname === "/";
-  const router = useRouter();
   const scrollTo = useSectionScroll(isHome);
   const computedShow = useHeaderVisibility(isHome);
   useEffect(() => setShowHeader(computedShow), [computedShow]);

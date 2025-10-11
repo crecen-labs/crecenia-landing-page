@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
 
-import type { BillingCycle, PackagePlan } from "@/data/packages";
+import type { BillingCycle } from "@/types/packages/billing-cycle";
+import type { PackagePlan } from "@/types/packages/package-plan";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 
@@ -91,8 +92,8 @@ export function PackageCard({ plan, billingCycle, index }: PackageCardProps) {
             size="lg"
             className={`mt-auto rounded-full py-5 font-roboto-mono text-base transition-all ${
               isPopular
-                ? "bg-white text-brand-primary hover:bg-brand-light"
-                : "bg-brand-primary text-white hover:bg-brand-secondary"
+                ? "bg-white text-brand-primary hover:bg-brand-light hover:scale-110"
+                : "bg-brand-primary text-white hover:bg-brand-secondary hover:scale-105"
             }`}
           >
             {plan.ctaLabel}

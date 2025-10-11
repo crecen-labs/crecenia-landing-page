@@ -35,16 +35,17 @@ export function SolutionsSection({ solutions, motionPreset }: SolutionsSectionPr
               key={solution.title}
               {...motionPreset}
               transition={{ ...motionPreset.transition, delay: index * 0.08 }}
-              className="group flex flex-col gap-3 rounded-2xl border border-brand-light/20 bg-white/10 p-5 shadow-lg backdrop-blur transition-transform duration-300 hover:-translate-y-1"
+              whileHover={{ scale: 1.05, transition: { duration: 0.3 } }}
+              className="group flex flex-col gap-3 rounded-2xl bg-brand-light p-5 shadow-lg backdrop-blur"
             >
-              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-light/20 text-brand-light shadow-md transition-colors duration-300 group-hover:bg-gradient-to-r group-hover:from-brand-secondary group-hover:to-brand-accent">
+              <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-primary text-brand-light shadow-md transition-all duration-300 group-hover:bg-gradient-to-r group-hover:from-brand-secondary group-hover:to-brand-accent">
                 <solution.icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <div>
-                <h3 className="font-orbitron text-lg font-semibold text-brand-white">
+                <h3 className="font-orbitron text-lg font-semibold text-brand-primary">
                   {solution.title}
                 </h3>
-                <p className="font-inter text-sm text-brand-accent/90">{solution.description}</p>
+                <p className="font-inter text-sm text-brand-muted">{solution.description}</p>
               </div>
             </motion.li>
           ))}

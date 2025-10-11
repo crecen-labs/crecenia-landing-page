@@ -8,6 +8,7 @@ import type { MotionValue } from "framer-motion";
 interface UseCaseCardProps {
   title: string;
   caption: string;
+  link: string;
   image: string;
   priority?: boolean;
   parallaxY: MotionValue<number>;
@@ -16,6 +17,7 @@ interface UseCaseCardProps {
 export function UseCaseCard({
   title,
   caption,
+  link,
   image,
   priority = false,
   parallaxY,
@@ -33,7 +35,7 @@ export function UseCaseCard({
         </span>
         <h3 className="font-orbitron text-2xl text-white md:text-3xl">{caption}</h3>
         <Link
-          href="/casos"
+          href={link}
           className="mt-auto inline-flex items-center gap-3 rounded-full bg-white/15 px-4 py-2 font-roboto-mono text-sm uppercase tracking-[0.3em] text-white transition-colors duration-300 group-hover:bg-white/25"
         >
           <span>Conocer más</span>

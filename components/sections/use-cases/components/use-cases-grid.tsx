@@ -25,6 +25,7 @@ export function UseCasesGrid({ gridOpacity, gridY, cardParallax }: UseCasesGridP
             key={item.title}
             title={item.title}
             caption={item.caption}
+            link={item.link}
             image={item.image}
             priority={index === 0}
             parallaxY={parallaxY}
