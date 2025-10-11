@@ -33,6 +33,20 @@ export function Header() {
     setActiveDropdown(null);
   };
 
+  const handleLogoClick = (options?: { closeMobileMenu?: boolean }) => {
+    if (isHome) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    } else {
+      router.push("/");
+    }
+
+    if (options?.closeMobileMenu) {
+      setIsMobileMenuOpen(false);
+      setActiveDropdown(null);
+      setMobileExpandedMenu(null);
+    }
+  };
+
   const navLinkClass =
     theme === "dark"
       ? "text-white hover:text-white/80"
@@ -54,9 +68,7 @@ export function Header() {
               <div className="flex items-center justify-between">
                 {/* Logo */}
                 <motion.button
-                  onClick={() =>
-                    window.scrollTo({ top: 0, behavior: "smooth" })
-                  }
+                  onClick={() => handleLogoClick()}
                   className="relative group"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
@@ -195,10 +207,7 @@ export function Header() {
             <div className="flex items-center justify-between px-4 py-3">
               {/* Logo */}
               <motion.button
-                onClick={() => {
-                  window.scrollTo({ top: 0, behavior: "smooth" });
-                  setIsMobileMenuOpen(false);
-                }}
+                onClick={() => handleLogoClick({ closeMobileMenu: true })}
                 whileTap={{ scale: 0.95 }}
               >
                 <Image

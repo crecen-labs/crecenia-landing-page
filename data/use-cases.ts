@@ -9,7 +9,7 @@ export const useCases: UseCases = [
   },
   {
     title: "Inmobiliarias y Construcción",
-    link: "/casos/inmobiliarias-y-construccion",
+    link: "/casos/inmobiliaria-y-construccion",
     caption: "Leads filtrados y visitas organizadas con IA.",
     image: "/images/use-cases/inmobiliaria.jpg",
   },
