@@ -1,10 +1,20 @@
 "use client"
 
-import LegalLayout from "../layout"
+import { Header } from "@/components/layout/header"
+import { Footer } from "@/components/layout/footer"
+
+
+export const metadata = {
+  title: "Política de Privacidad | Crecen IA",
+  description:
+    "Lee nuestra Política de Privacidad para entender cómo recopilamos, usamos y protegemos tus datos personales en CrecenIA. Tu privacidad es nuestra prioridad.",
+}
 
 export default function PrivacidadPage() {
   return (
-       <LegalLayout>
+    <main className="bg-brand-light text-brand-muted">
+      <Header />
+      <div className="mx-auto max-w-3xl px-4 py-12 md:px-8 lg:px-16 lg:py-16 lg:max-w-5xl mt-16 mb-16">
         <h1 className="font-orbitron text-4xl md:text-5xl font-bold text-brand-primary mb-4">Política de Privacidad</h1>
         <p className="text-gray-600 mb-12">
           Última actualización:{" "}
@@ -198,6 +208,8 @@ export default function PrivacidadPage() {
             </p>
           </section>
         </div>
-    </LegalLayout>
+      </div>
+      <Footer />
+    </main>
   )
 }

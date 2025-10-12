@@ -11,13 +11,13 @@ export function DemoForm() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6 }}
-      className="mt-20 rounded-[2.5rem] border border-brand-primary/10 bg-white/90 p-10 shadow-[0_32px_70px_rgba(61,43,255,0.12)] backdrop-blur"
+      className="mt-20 rounded-[2.5rem] border border-brand-primary bg-brand-white p-10 shadow-sm shadow-brand-primary backdrop-blur"
     >
       <div className="mx-auto max-w-3xl text-center">
         <h3 className="font-orbitron text-3xl font-semibold text-brand-primary md:text-4xl">
           Completa el formulario y agenda tu demo gratuita
         </h3>
-        <p className="mt-4 font-inter text-base text-brand-primary/70">
+        <p className="mt-4 font-inter text-base text-brand-muted md:text-lg">
           Te contactaremos para definir fecha, canal y objetivo. Respetamos la privacidad de tu
           información y solo la usaremos para esta demo.
         </p>
@@ -42,7 +42,7 @@ export function DemoForm() {
         />
 
         <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-between">
-          <p className="font-inter text-xs text-brand-primary/60">
+          <p className="font-inter text-xs text-brand-muted">
             Nos comprometemos a responderte en menos de 24 horas hábiles.
           </p>
           <Button
@@ -67,13 +67,13 @@ interface InputFieldProps {
 function InputField({ label, placeholder, type }: InputFieldProps) {
   return (
     <label className="flex flex-col gap-2">
-      <span className="font-roboto-mono text-xs uppercase tracking-[0.3em] text-brand-primary/60">
+      <span className="font-roboto-mono text-xs uppercase tracking-[0.3em] text-brand-primary">
         {label}
       </span>
       <input
         type={type}
         placeholder={placeholder}
-        className="rounded-2xl border border-brand-primary/20 bg-white/80 px-5 py-4 font-inter text-sm text-brand-primary/80 transition focus:border-brand-secondary focus:shadow-[0_0_0_3px_rgba(107,78,255,0.18)] focus:outline-none"
+        className="rounded-2xl border border-brand-muted bg-brand-white px-5 py-4 font-inter text-sm text-brand-primary transition focus:border-brand-secondary focus:shadow-[0_0_0_3px_rgba(107,78,255,0.18)] focus:outline-none"
       />
     </label>
   );
@@ -88,13 +88,13 @@ interface TextareaFieldProps {
 function TextareaField({ label, placeholder, rows = 4 }: TextareaFieldProps) {
   return (
     <label className="flex flex-col gap-2">
-      <span className="font-roboto-mono text-xs uppercase tracking-[0.3em] text-brand-primary/60">
+      <span className="font-roboto-mono text-xs uppercase tracking-[0.3em] text-brand-primary">
         {label}
       </span>
       <textarea
         rows={rows}
         placeholder={placeholder}
-        className="rounded-2xl border border-brand-primary/20 bg-white/80 px-5 py-4 font-inter text-sm text-brand-primary/80 transition focus:border-brand-secondary focus:shadow-[0_0_0_3px_rgba(107,78,255,0.18)] focus:outline-none"
+        className="rounded-2xl border border-brand-primary bg-brand-white px-5 py-4 font-inter text-sm text-brand-primary transition focus:border-brand-secondary focus:shadow-[0_0_0_3px_rgba(107,78,255,0.18)] focus:outline-none"
       />
     </label>
   );

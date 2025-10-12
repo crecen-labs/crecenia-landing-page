@@ -27,9 +27,15 @@ export function CaseSection({
   };
 
   return (
-    <section className="bg-brand-light py-24">
-      <div className="mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
-        <div className="mx-auto max-w-3xl text-center">
+    <section className="relative overflow-hidden bg-brand-light py-24">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_bottom,_rgba(107,122,255,0.12),_transparent_65%)]" />
+
+      <div className="relative mx-auto max-w-6xl px-6 md:px-12 lg:px-16">
+        <motion.div
+          {...motionPreset}
+          transition={transition}
+          className="mx-auto max-w-3xl text-center"
+        >
           <span className="font-roboto-mono text-xs uppercase tracking-[0.32em] text-brand-muted">
             {copy.eyebrow}
           </span>
@@ -39,12 +45,13 @@ export function CaseSection({
           <p className="font-inter mt-4 text-base text-brand-muted">
             {copy.description}
           </p>
-        </div>
+        </motion.div>
 
-        <div className="mt-16 flex flex-col gap-10">
-          {caseStudies.map((caseStudy) => (
+        <div className="mt-16 flex flex-col gap-12">
+          {caseStudies.map((caseStudy, index) => (
             <CaseCard
               key={caseStudy.title}
+              index={index}
               caseStudy={caseStudy}
               viewport={viewport}
               transition={transition}
@@ -57,37 +64,41 @@ export function CaseSection({
 }
 
 type CaseCardProps = {
+  index: number;
   caseStudy: RealEstateCaseStudy;
   viewport: MotionProps["viewport"];
   transition: MotionProps["transition"];
 };
 
-function CaseCard({ caseStudy, viewport, transition }: CaseCardProps) {
+function CaseCard({ caseStudy, viewport, transition, index }: CaseCardProps) {
   return (
     <motion.article
-      initial={{ opacity: 0, y: 32 }}
+      initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={viewport}
-      transition={transition}
-      className="flex flex-col gap-8 rounded-[32px] border-l-4 border-brand-primary bg-white/90 p-10 shadow-lg transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-xl md:flex-row md:items-center md:justify-between"
+      transition={{ ...transition, delay: index * 0.08 }}
+      className="grid gap-8 rounded-[32px] border border-brand-secondary/30 bg-white/95 p-10 shadow-2xl transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-2xl md:grid-cols-[1.1fr,0.9fr]"
     >
-      <div className="flex flex-1 flex-col gap-5 text-center md:text-right">
-        <h3 className="font-orbitron text-2xl font-semibold text-brand-primary md:ml-auto md:max-w-lg">
+      <div className="flex flex-col gap-5">
+        <span className="font-roboto-mono text-xs uppercase tracking-[0.3em] text-brand-accent/80">
+          Caso {index + 1}
+        </span>
+        <h3 className="font-orbitron text-2xl font-semibold text-brand-primary sm:text-3xl">
           {caseStudy.title}
         </h3>
-        <p className="font-inter text-base leading-relaxed text-brand-muted md:ml-auto md:max-w-xl">
+        <p className="font-inter text-base leading-relaxed text-brand-muted">
           {caseStudy.description}
         </p>
-        <div className="flex flex-col gap-4 sm:flex-row sm:justify-end">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {caseStudy.metrics.map((metric) => (
             <div
               key={metric.description}
-              className="rounded-2xl border border-brand-accent/40 bg-brand-light/60 px-6 py-4 text-left shadow-sm sm:min-w-[180px] sm:text-right"
+              className="rounded-2xl border border-brand-accent/40 bg-brand-light/80 px-6 py-4 shadow-sm"
             >
-              <p className="font-orbitron text-3xl font-semibold text-brand-primary">
+              <p className="font-orbitron text-3xl font-semibold text-brand-primary sm:text-4xl">
                 {metric.label}
               </p>
-              <p className="font-roboto-mono mt-1 text-[0.65rem] uppercase tracking-[0.28em] text-brand-muted/70">
+              <p className="font-roboto-mono mt-2 text-[0.65rem] uppercase tracking-[0.28em] text-brand-muted/70">
                 {metric.description}
               </p>
             </div>
@@ -95,16 +106,15 @@ function CaseCard({ caseStudy, viewport, transition }: CaseCardProps) {
         </div>
       </div>
 
-      <div className="md:ml-10 md:w-64">
-        <div className="relative overflow-hidden rounded-3xl border border-brand-accent/40 bg-white/70 shadow-md transition-transform duration-300 hover:-translate-y-1">
-          <Image
-            src={caseStudy.image.src}
-            alt={caseStudy.image.alt}
-            width={420}
-            height={280}
-            className="h-full w-full object-cover"
-          />
-        </div>
+      <div className="relative overflow-hidden rounded-[28px] border border-brand-secondary/40 bg-brand-primary/10 shadow-lg transition-transform duration-300 hover:-translate-y-1">
+        <Image
+          src={caseStudy.image.src}
+          alt={caseStudy.image.alt}
+          width={520}
+          height={360}
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-primary/60 via-brand-primary/0 to-transparent" />
       </div>
     </motion.article>
   );

@@ -36,11 +36,10 @@ function HighlightCard({ icon: Icon, title, description }: HighlightCardProps) {
   return (
     <motion.div
       whileHover={{ y: -6 }}
-      className="group relative overflow-hidden rounded-3xl border border-brand-primary/10 bg-brand-white p-6 shadow-sm shadow-brand-light transition-all"
+      className="group relative overflow-hidden rounded-3xl border border-brand-primary bg-brand-light p-6 shadow-sm shadow-brand-primary transition-all"
     >
-      <span className="pointer-events-none absolute inset-0 bg-gradient-to-br from-brand-primary via-brand-secondary to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       <div className="relative flex items-start gap-4">
-        <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brand-primary text-brand-white transition group-hover:bg-brand-light group-hover:text-brand-primary">
+        <span className="flex h-12 w-12 items-center justify-center rounded-2xl border-2 border-brand-primary bg-brand-light text-brand-primary transition group-hover:bg-brand-primary group-hover:text-brand-light">
           <Icon className="h-6 w-6" />
         </span>
         <div>

@@ -33,7 +33,7 @@ export function DemoHero() {
           <Button
             onClick={scrollToForm}
             size="lg"
-            className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-brand-primary px-8 py-6 font-inter text-base font-semibold text-white shadow-[0_24px_48px_rgba(61,43,255,0.24)] transition-transform duration-300 hover:-translate-y-1"
+            className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-brand-primary px-8 py-6 font-inter text-base font-semibold text-white transition-transform duration-300 hover:-translate-y-1"
           >
             <span className="absolute inset-0 bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
             <span className="relative">Solicitar tu demo gratuita</span>
@@ -51,8 +51,8 @@ export function DemoHero() {
         transition={{ duration: 0.6, delay: 0.1 }}
         className="relative mx-auto w-full max-w-lg"
       >
-        <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-brand-primary via-brand-secondary to-brand-accent blur-lg" />
-        <div className="relative rounded-[2.5rem] border border-brand-accent bg-brand-white p-8 shadow-2xl shadow-brand-accent backdrop-blur">
+        <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-brand-primary via-brand-secondary to-brand-accent blur-sm" />
+        <div className="relative rounded-[2.5rem] border border-brand-accent bg-brand-white p-8 backdrop-blur">
           <div className="mb-6 flex items-center gap-3">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-primary">
               <Bot className="h-5 w-5 text-brand-white" />

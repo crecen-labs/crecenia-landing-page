@@ -14,7 +14,7 @@ type HeroSectionProps = {
 
 export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
   return (
-    <section className="relative overflow-hidden">
+    <section className="relative overflow-hidden mt-3">
       <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(107,122,255,0.18),_transparent_55%)]" />
 
       <div className="relative mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-[1.05fr,0.95fr] md:px-10 lg:px-16">

@@ -1,38 +1,12 @@
-"use client";
+import { InmobiliariaYConstruccionPageContent } from "./page-content";
 
-import {
-  realEstateBenefitsCopy,
-  realEstateCaseCopy,
-  realEstateCaseStudies,
-  realEstateFadeUp,
-  realEstateFeatures,
-  realEstateFinalCta,
-  realEstateHero,
-} from "@/data/use-cases/inmobiliaria-y-construccion";
-import { BenefitsSection } from "@/components/pages/inmobiliaria-y-construccion/benefits-section";
-import { CaseSection } from "@/components/pages/inmobiliaria-y-construccion/cases-section";
-import { FinalCTA } from "@/components/pages/inmobiliaria-y-construccion/final-cta";
-import { HeroSection } from "@/components/pages/inmobiliaria-y-construccion/hero-section";
-import { Header } from "@/components/layout/header";
-import { Footer } from "@/components/layout/footer";
+export const metadata = {
+  title: "Inmobiliaria y Construcci��n Inteligente | Crecen IA",
+  description:
+    "Revoluciona la gesti��n inmobiliaria y de construcci��n con IA. Desde la captaci��n de clientes hasta la administraci��n de proyectos, automatizamos procesos clave para maximizar eficiencia y rentabilidad.",
+};
 
 export default function InmobiliariaYConstruccionPage() {
-  return (
-    <main className="bg-brand-light text-brand-muted">
-      <Header />
-      <HeroSection content={realEstateHero} motionPreset={realEstateFadeUp} />
-      <BenefitsSection
-        copy={realEstateBenefitsCopy}
-        features={realEstateFeatures}
-        motionPreset={realEstateFadeUp}
-      />
-      <CaseSection
-        copy={realEstateCaseCopy}
-        caseStudies={realEstateCaseStudies}
-        motionPreset={realEstateFadeUp}
-      />
-      <FinalCTA content={realEstateFinalCta} />
-      <Footer />
-    </main>
-  );
+  return <InmobiliariaYConstruccionPageContent />;
 }
+

@@ -42,6 +42,19 @@ export type RealEstateCaseCopy = {
   description: string;
 };
 
+export type RealEstateJourneyCopy = {
+  title: string;
+  description: string;
+  stages: {
+    title: string;
+    description: string;
+  }[];
+  outcomes: {
+    label: string;
+    description: string;
+  }[];
+};
+
 export type RealEstateCaseStudy = {
   title: string;
   description: string;
@@ -122,6 +135,43 @@ export const realEstateCaseCopy: RealEstateCaseCopy = {
   title: "Resultados medibles en desarrollos inmobiliarios",
   description:
     "Alineamos equipos comerciales, técnicos y legales con copilotos de IA que documentan cada avance y aceleran decisiones críticas.",
+};
+
+export const realEstateJourney: RealEstateJourneyCopy = {
+  title: "Del primer lead a la entrega de llaves",
+  description:
+    "Orquestamos la relaci??n con compradores, socios y obra desde un gnico hub inteligente, evitando fugas de informaci??n en cada fase.",
+  stages: [
+    {
+      title: "Captaci??n precisa",
+      description:
+        "Sincronizamos portales, CRM y redes para calificar leads al momento e iniciar seguimientos autom??ticos.",
+    },
+    {
+      title: "Documentaci??n sin fricci??n",
+      description:
+        "Generamos y versionamos contratos, anexos y licencias con controles y aprobaciones autom??ticas.",
+    },
+    {
+      title: "Obra trazable",
+      description:
+        "Conectamos compras, certificaciones y reportes de obra para anticipar desviaciones de costo o plazos.",
+    },
+  ],
+  outcomes: [
+    {
+      label: "+30%",
+      description: "Visitas que terminan en propuesta gracias a workflows de nurturing.",
+    },
+    {
+      label: "48 h",
+      description: "Promedio en revisar contratos y anexos con IA asistiendo al equipo legal.",
+    },
+    {
+      label: "1 panel",
+      description: "Toda la obra y las ventas visibles para direcci??n en tiempo real.",
+    },
+  ],
 };
 
 export const realEstateCaseStudies: readonly RealEstateCaseStudy[] = [

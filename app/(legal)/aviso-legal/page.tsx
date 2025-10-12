@@ -1,9 +1,17 @@
-import LegalLayout from "../layout"
+import { Header } from "@/components/layout/header"
+import { Footer } from "@/components/layout/footer"
 
+export const metadata = {
+  title: "Aviso Legal | Crecen IA",
+  description:
+    "Consulta el Aviso Legal de CrecenIA para entender los términos y condiciones de uso de nuestro sitio web, incluyendo información sobre propiedad intelectual, responsabilidad y protección de datos.",
+}
 export default function AvisoLegalPage() {
   return (
-    <LegalLayout>
-      <h1 className="font-orbitron text-4xl md:text-5xl font-bold text-brand-primary mb-4">Aviso Legal</h1>
+    <main className="bg-brand-light text-brand-muted">
+      <Header />
+      <div className="mx-auto max-w-3xl px-4 py-12 md:px-8 lg:px-16 lg:py-16 lg:max-w-5xl mt-16 mb-16">
+        <h1 className="font-orbitron text-4xl md:text-5xl font-bold text-brand-primary mb-4">Aviso Legal</h1>
         <p className="text-gray-600 mb-12">
           Última actualización:{" "}
           {new Date().toLocaleDateString("es-ES", { year: "numeric", month: "long", day: "numeric" })}
@@ -150,6 +158,8 @@ export default function AvisoLegalPage() {
             </p>
           </section>
         </div>
-    </LegalLayout>
+      </div>
+      <Footer />
+    </main>
   )
 }

@@ -108,7 +108,7 @@ export function Footer() {
             <h3 className="font-orbitron text-lg font-bold mb-4">Legal</h3>
             <nav className="flex flex-col gap-3">
               <Link
-                href="/terminos"
+                href="/terminos-y-condiciones"
                 className="text-brand-muted hover:text-white hover:translate-x-1 transition-colors font-inter text-sm  inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
@@ -118,7 +118,7 @@ export function Footer() {
                 </span>
               </Link>
               <Link
-                href="/privacidad"
+                href="/politica-de-privacidad"
                 className="text-brand-muted hover:text-white hover:translate-x-1 transition-colors font-inter text-sm inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
