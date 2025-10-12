@@ -12,7 +12,7 @@ export const ValuesScene = forwardRef<HTMLElement, ValuesSceneProps>(
     <motion.section
       id="valores"
       ref={ref}
-      className="relative min-h-[70vh] overflow-hidden rounded-[3rem] border border-[color:var(--brand-light)]/50 bg-white px-8 py-20 shadow-[0_30px_90px_rgba(15,23,42,0.08)] lg:px-16"
+      className="relative min-h-[70vh] overflow-hidden rounded-[3rem] border border-brand-light shadow-md shadow-brand-light bg-white px-8 py-20 lg:px-16"
     >
       <motion.div
         style={{ y: floatY }}
@@ -22,14 +22,14 @@ export const ValuesScene = forwardRef<HTMLElement, ValuesSceneProps>(
       <div className="relative z-10 space-y-10">
         <div className="flex flex-col items-start gap-4 text-left lg:flex-row lg:items-center lg:justify-between">
           <div>
-            <span className="font-roboto-mono text-xs uppercase tracking-[0.4em] text-[color:var(--brand-secondary)]">
+            <span className="font-roboto-mono text-xs uppercase tracking-[0.4em] text-brand-secondary border-b-2 border-brand-primary">
               Nuestros valores
             </span>
-            <h4 className="mt-4 max-w-xl font-orbitron text-3xl text-[color:var(--brand-primary)]">
+            <h4 className="mt-4 max-w-xl font-orbitron text-3xl text-brand-primary">
               Cuatro principios que guían cada estrategia de Crecen IA.
             </h4>
           </div>
-          <p className="max-w-xl font-inter text-base text-slate-500">
+          <p className="max-w-xl font-inter text-base text-brand-muted lg:text-right">
             Construimos relaciones duraderas combinando visión estratégica,
             ética de datos y creatividad aplicada.
           </p>
@@ -61,16 +61,16 @@ function ValueCard({ value, delay }: ValueCardProps) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: false, amount: 0.4 }}
       transition={{ duration: 0.6, delay }}
-      className="group relative overflow-hidden rounded-3xl border border-[color:var(--brand-light)]/60 bg-white/90 p-8 shadow-[0_20px_60px_rgba(15,23,42,0.06)] backdrop-blur"
+      className="group relative overflow-hidden rounded-3xl border border-brand-light bg-brand-white p-8 shadow-md shadow-brand-light backdrop-blur"
     >
-      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white via-white/70 to-[color:var(--brand-secondary)]/10 opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-[color:var(--brand-secondary)]/10 text-[color:var(--brand-secondary)]">
+      <div className="absolute inset-0 -z-10 bg-gradient-to-br from-white via-white/70 to-brand-secondary opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+      <div className="mb-5 flex h-12 w-12 items-center justify-center rounded-xl bg-brand-secondary text-brand-white transition-colors duration-500 group-hover:bg-brand-primary">
         <Icon className="h-5 w-5" />
       </div>
-      <h5 className="font-orbitron text-xl text-[color:var(--brand-primary)]">
+      <h5 className="font-orbitron text-xl text-brand-primary">
         {value.title}
       </h5>
-      <p className="mt-3 font-inter text-sm text-slate-500">
+      <p className="mt-3 font-inter text-sm text-brand-muted">
         {value.description}
       </p>
     </motion.article>

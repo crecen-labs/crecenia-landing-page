@@ -16,15 +16,15 @@ export function ChatMessageBubble({ message }: ChatMessageBubbleProps) {
     <motion.div
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className={`flex gap-3 ${isBotMessage ? "" : "flex-row-reverse"}`}
+      transition={{ duration: 0.4 }}
+      className={`flex items-end gap-3 ${isBotMessage ? "" : "flex-row-reverse"}`}
     >
       {isBotMessage ? <BotAvatar /> : <UserAvatar />}
       <div
-        className={`max-w-[75%] px-4 py-2.5 rounded-2xl font-inter text-sm shadow-sm transition-all hover:shadow-md ${
+        className={`max-w-[75%] rounded-2xl px-4 py-3 text-sm shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-lg ${
           isBotMessage
-            ? "bg-[#3d2bff] text-white rounded-tl-none"
-            : "bg-white text-brand-primary border-2 border-brand-primary rounded-tr-none"
+            ? "rounded-bl-none border border-brand-accent/30 bg-brand-white text-brand-muted"
+            : "rounded-br-none bg-brand-primary text-brand-white"
         }`}
       >
         {message.text}

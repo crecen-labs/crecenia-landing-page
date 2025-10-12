@@ -1,22 +1,40 @@
+import { FormEvent } from "react";
 import { Send } from "lucide-react";
 
-export function ChatInput() {
+interface ChatInputProps {
+  value: string;
+  onChange: (value: string) => void;
+  onSubmit: () => void;
+  isTyping: boolean;
+}
+
+export function ChatInput({ value, onChange, onSubmit, isTyping }: ChatInputProps) {
+  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    onSubmit();
+  };
+
   return (
-    <div className="border-t border-brand-primary/10 p-4 bg-white/40 backdrop-blur-sm">
-      <div className="flex gap-2">
+    <form
+      onSubmit={handleSubmit}
+      className="sticky bottom-0 border-t border-brand-accent/20 bg-white/80 p-4 backdrop-blur-md"
+    >
+      <div className="flex items-center gap-3 rounded-full border border-brand-accent/40 bg-brand-white px-4 py-2.5 shadow-sm focus-within:border-brand-primary focus-within:shadow-brand-primary/30">
         <input
-          type="text"
-          disabled
-          placeholder="Escribe un mensaje (demo no funcional)"
-          className="flex-1 px-4 py-2.5 rounded-full bg-white border border-brand-primary/20 text-brand-primary/50 font-inter text-sm placeholder:text-brand-primary/40 cursor-not-allowed"
+          value={value}
+          onChange={(event) => onChange(event.target.value)}
+          placeholder="Escribe tu mensaje como si hablaras con un asistente real..."
+          className="flex-1 border-none bg-transparent font-inter text-sm text-brand-primary placeholder:text-brand-muted focus:outline-none"
+          disabled={isTyping}
         />
         <button
-          disabled
-          className="w-10 h-10 rounded-full bg-brand-primary/30 flex items-center justify-center cursor-not-allowed"
+          type="submit"
+          disabled={isTyping || !value.trim()}
+          className="flex h-10 w-10 items-center justify-center rounded-full bg-brand-primary text-white transition-colors hover:bg-brand-secondary disabled:cursor-not-allowed disabled:bg-brand-accent/40"
         >
-          <Send className="w-4 h-4 text-brand-primary/50" />
+          <Send className="h-4 w-4" />
         </button>
       </div>
-    </div>
+    </form>
   );
 }

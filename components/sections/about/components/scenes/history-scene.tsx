@@ -11,7 +11,7 @@ export const HistoryScene = forwardRef<HTMLElement, HistorySceneProps>(
     <motion.section
       id="historia"
       ref={ref}
-      className="relative min-h-[80vh] overflow-hidden rounded-[3rem] border border-[color:var(--brand-light)]/60 bg-white px-8 py-20 shadow-[0_40px_120px_rgba(15,23,42,0.08)] lg:px-16"
+      className="relative min-h-[80vh] overflow-hidden rounded-[3rem] border border-brand-accent shadow-md shadow-brand-accent bg-white px-8 py-20 md:px-12 lg:px-16"
     >
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
         <motion.div
@@ -21,18 +21,18 @@ export const HistoryScene = forwardRef<HTMLElement, HistorySceneProps>(
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="space-y-6"
         >
-          <span className="font-roboto-mono text-xs uppercase tracking-[0.4em] text-[color:var(--brand-secondary)]">
+          <span className="font-roboto-mono text-xs border-b-2 border-brand-secondary uppercase tracking-[0.4em] text-brand-secondary">
             Nuestra Historia
           </span>
-          <h3 className="font-orbitron text-4xl text-[color:var(--brand-primary)] md:text-5xl">
+          <h3 className="font-orbitron text-4xl text-brand-primary md:text-5xl">
             Nacimos creando soluciones con IA antes de que fuera tendencia.
           </h3>
-          <p className="font-inter text-lg leading-relaxed text-slate-600">
+          <p className="font-inter text-lg leading-relaxed text-brand-muted">
             Crecen IA empezó como un laboratorio de ideas entre estrategas,
             creativos y desarrolladores. Hoy acompañamos a agencias y marcas que
             quieren automatizar, aprender y escalar sin perder el toque humano.
           </p>
-          <p className="font-inter text-base text-slate-500">
+          <p className="font-inter text-base text-brand-muted">
             Cada proyecto inició como un experimento; ahora es una historia de
             adopción inteligente y crecimiento sostenible.
           </p>
@@ -40,14 +40,14 @@ export const HistoryScene = forwardRef<HTMLElement, HistorySceneProps>(
 
         <motion.figure
           style={{ x: imageX }}
-          className="relative h-72 overflow-hidden rounded-[2.5rem] bg-gradient-to-br from-[color:var(--brand-primary)]/10 via-white to-[color:var(--brand-secondary)]/10"
+          className="relative h-[400px] overflow-hidden rounded-3xl bg-gradient-to-br from-brand-primary via-white to-brand-secondary"
         >
           <span className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(61,43,255,0.25),transparent_60%)]" />
           <Image
             src="/images/about/history.jpg"
             alt="Laboratorio creativo de Crecen IA"
             fill
-            className="object-cover opacity-80 mix-blend-multiply"
+            className="object-cover opacity-75 mix-blend-multiply transition-opacity duration-500 hover:opacity-100"
             sizes="(min-width: 1024px) 40vw, 90vw"
           />
         </motion.figure>

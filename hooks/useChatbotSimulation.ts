@@ -1,46 +1,108 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
-import { CHAT_TYPING_INTERVAL_MS } from "@/data/chatbot-demo";
 import type { ChatMessage } from "@/types/chatbot-demo/chatbot";
 
 interface UseChatbotSimulationOptions {
-  messages: readonly ChatMessage[];
-  interval?: number;
+  initialMessages?: readonly ChatMessage[];
+  typingDelay?: number;
+}
+
+const DEFAULT_TYPING_DELAY = 1000;
+
+const DEFAULT_INITIAL_MESSAGES: readonly ChatMessage[] = [
+  {
+    type: "bot",
+    text: "Hola, soy el asistente de Crecen IA. \u00BFEn qu\u00E9 puedo ayudarte hoy?",
+  },
+] as const;
+
+export function getBotResponse(message: string) {
+  const normalized = message.toLowerCase();
+
+  if (normalized.includes("servicio") || normalized.includes("ofrece")) {
+    return "Ofrecemos chatbots, automatizaci\u00F3n de procesos y marketing inteligente con IA.";
+  }
+
+  if (normalized.includes("demo")) {
+    return "Puedes solicitar una demo gratuita desde nuestro formulario de contacto o agendar una llamada.";
+  }
+
+  if (normalized.includes("sector") || normalized.includes("trabajan")) {
+    return "Trabajamos con hosteler\u00EDa, construcci\u00F3n, comercio local, turismo y ocio, entre otros sectores.";
+  }
+
+  if (normalized.includes("implement")) {
+    return "Analizamos tus procesos, dise\u00F1amos los flujos conversacionales y conectamos la IA con tus herramientas.";
+  }
+
+  return "Podemos adaptar soluciones de IA a tu negocio. Cu\u00E9ntame m\u00E1s sobre lo que necesitas y te orientamos.";
 }
 
 export function useChatbotSimulation({
-  messages,
-  interval = CHAT_TYPING_INTERVAL_MS,
-}: UseChatbotSimulationOptions) {
-  const [visibleMessages, setVisibleMessages] = useState(0);
+  initialMessages = DEFAULT_INITIAL_MESSAGES,
+  typingDelay = DEFAULT_TYPING_DELAY,
+}: UseChatbotSimulationOptions = {}) {
+  const [messages, setMessages] = useState<ChatMessage[]>(() => [...initialMessages]);
   const [isTyping, setIsTyping] = useState(false);
+  const typingTimeoutRef = useRef<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
-    setVisibleMessages(0);
+    setMessages([...initialMessages]);
     setIsTyping(false);
-  }, [messages, interval]);
 
-  useEffect(() => {
-    const hasMoreMessages = visibleMessages < messages.length;
+    return () => {
+      if (typingTimeoutRef.current) {
+        clearTimeout(typingTimeoutRef.current);
+      }
+    };
+  }, [initialMessages]);
 
-    if (!hasMoreMessages) {
-      setIsTyping(false);
-      return;
-    }
+  const sendMessage = useCallback(
+    (rawMessage: string) => {
+      const trimmed = rawMessage.trim();
 
-    setIsTyping(true);
+      if (!trimmed || isTyping) {
+        return;
+      }
 
-    const typingTimer = setTimeout(() => {
-      setIsTyping(false);
-      setVisibleMessages((prev) => prev + 1);
-    }, interval);
+      setMessages((prev) => [...prev, { type: "user", text: trimmed }]);
+      setIsTyping(true);
 
-    return () => clearTimeout(typingTimer);
-  }, [visibleMessages, messages, interval]);
+      if (typingTimeoutRef.current) {
+        clearTimeout(typingTimeoutRef.current);
+      }
+
+      typingTimeoutRef.current = setTimeout(() => {
+        setMessages((prev) => [
+          ...prev,
+          { type: "bot", text: getBotResponse(trimmed) },
+        ]);
+        setIsTyping(false);
+      }, typingDelay);
+    },
+    [isTyping, typingDelay],
+  );
 
   return {
-    visibleMessages,
+    messages,
     isTyping,
-    isFinished: visibleMessages >= messages.length,
+    isFinished: false,
+    sendMessage,
+    resetConversation: useCallback(() => {
+      if (typingTimeoutRef.current) {
+        clearTimeout(typingTimeoutRef.current);
+      }
+      setMessages([...initialMessages]);
+      setIsTyping(false);
+    }, [initialMessages]),
+    quickReplies: useMemo(
+      () => [
+        "\u00BFQu\u00E9 servicios ofrece Crecen IA?",
+        "\u00BFPuedo pedir una demo gratuita?",
+        "\u00BFEn qu\u00E9 sectores trabajan?",
+        "\u00BFC\u00F3mo implementan la IA?",
+      ],
+      [],
+    ),
   };
 }

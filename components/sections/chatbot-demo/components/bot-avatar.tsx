@@ -21,7 +21,7 @@ export function BotAvatar({ animateGlow = true, className }: BotAvatarProps) {
           ? { duration: 2, repeat: Number.POSITIVE_INFINITY }
           : undefined
       }
-      className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center shadow-md bg-white p-1 ${className ?? ""}`}
+      className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center shadow-md bg-white border-2 border-brand-primary p-1 ${className ?? ""}`}
     >
       <Image
         src="/images/crecenia-logo.png"
