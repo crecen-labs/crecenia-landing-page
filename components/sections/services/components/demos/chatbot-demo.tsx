@@ -32,6 +32,7 @@ export function ChatbotDemo({ isActive }: ChatbotDemoProps) {
                 initial={{ opacity: 0, y: 20, scale: 0.8 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 transition={{ delay: index * 0.6, duration: 0.4 }}
+                exit={{ opacity: 0, y: 20, scale: 0.8 }}
                 className={`flex ${message.type === "user" ? "justify-end" : "justify-start"}`}
               >
                 <div

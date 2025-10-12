@@ -1,5 +1,6 @@
 import { forwardRef } from "react";
 import { motion, MotionValue } from "framer-motion";
+import { tr } from "framer-motion/client";
 
 interface MissionSceneProps {
   leftX: MotionValue<number>;
@@ -18,7 +19,7 @@ export const MissionScene = forwardRef<HTMLElement, MissionSceneProps>(
           style={{ x: leftX }}
           initial={{ opacity: 0, x: -50 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ amount: 0.6, once: false }}
+          viewport={{ amount: 0.6, once: true }}
           transition={{ duration: 0.8 }}
           className="space-y-5"
         >
@@ -28,7 +29,7 @@ export const MissionScene = forwardRef<HTMLElement, MissionSceneProps>(
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ amount: 0.6, once: false }}
+            viewport={{ amount: 0.6, once: true }}
             transition={{ duration: 0.8, delay: 0.1 }}
             className="space-y-5 text-right lg:text-left bg-brand-primary p-5 rounded-2xl"
           >
@@ -42,7 +43,7 @@ export const MissionScene = forwardRef<HTMLElement, MissionSceneProps>(
           style={{ x: rightX }}
           initial={{ opacity: 0, x: 50 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ amount: 0.6, once: false }}
+          viewport={{ amount: 0.6, once: true }}
           transition={{ duration: 0.8, delay: 0.1 }}
           className="space-y-5 text-right lg:text-left"
         >
@@ -52,7 +53,7 @@ export const MissionScene = forwardRef<HTMLElement, MissionSceneProps>(
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ amount: 0.6, once: false }}
+            viewport={{ amount: 0.6, once: true }}
             transition={{ duration: 0.8, delay: 0.2 }}
             className="space-y-5 bg-brand-secondary p-5 rounded-2xl"
           >

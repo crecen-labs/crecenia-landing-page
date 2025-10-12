@@ -25,11 +25,11 @@ export function Footer() {
   };
 
   return (
-    <footer className="relative bg-gradient-to-b from-brand-primary to-[#1a0f5c] text-white overflow-hidden">
+    <footer className="relative bg-brand-primary text-brand-light overflow-hidden">
       {/* Decorative background elements */}
       <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-20 left-10 w-64 h-64 bg-white rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-96 h-96 bg-white rounded-full blur-3xl" />
+        <div className="absolute top-20 left-10 w-64 h-64 bg-brand-secondary rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-96 h-96 bg-brand-secondary rounded-full blur-3xl" />
       </div>
 
       <div className="relative z-10 container mx-auto px-4 py-16">
@@ -42,10 +42,10 @@ export function Footer() {
         >
           {/* Branding Section */}
           <motion.div variants={itemVariants} className="lg:col-span-1">
-            <div className="font-orbitron text-3xl font-extrabold text-white tracking-tight mb-4">
+            <div className="font-orbitron text-3xl font-extrabold text-brand-light tracking-tight mb-4">
               CRECEN IA
             </div>
-            <p className="text-white/70 font-inter text-sm leading-relaxed">
+            <p className="text-brand-light font-inter text-sm leading-relaxed">
               Agencia digital especializada en inteligencia artificial,
               automatización y marketing.
             </p>
@@ -57,7 +57,7 @@ export function Footer() {
             <nav className="flex flex-col gap-3">
               <Link
                 href="#inicio"
-                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                className="text-brand-muted hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
                 <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
@@ -66,7 +66,7 @@ export function Footer() {
               </Link>
               <Link
                 href="#servicios"
-                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                className="text-brand-muted hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
                 <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
@@ -75,7 +75,7 @@ export function Footer() {
               </Link>
               <Link
                 href="#casos-de-uso"
-                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                className="text-brand-muted hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
                 <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
@@ -84,7 +84,7 @@ export function Footer() {
               </Link>
               <Link
                 href="/paquetes"
-                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                className="text-brand-muted hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
                 <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
@@ -93,7 +93,7 @@ export function Footer() {
               </Link>
               <Link
                 href="#contacto"
-                className="text-white/70 hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                className="text-brand-muted hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
                 <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
@@ -109,7 +109,7 @@ export function Footer() {
             <nav className="flex flex-col gap-3">
               <Link
                 href="/terminos"
-                className="text-white/70 hover:text-white hover:translate-x-1 transition-colors font-inter text-sm  inline-block duration-300"
+                className="text-brand-muted hover:text-white hover:translate-x-1 transition-colors font-inter text-sm  inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
                 <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
@@ -119,7 +119,7 @@ export function Footer() {
               </Link>
               <Link
                 href="/privacidad"
-                className="text-white/70 hover:text-white hover:translate-x-1 transition-colors font-inter text-sm inline-block duration-300"
+                className="text-brand-muted hover:text-white hover:translate-x-1 transition-colors font-inter text-sm inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
                 <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
@@ -128,7 +128,7 @@ export function Footer() {
               </Link>
               <Link
                 href="/aviso-legal"
-                className="text-white/70 hover:text-white hover:translate-x-1 transition-colors font-inter text-sm inline-block duration-300"
+                className="text-brand-muted hover:text-white hover:translate-x-1 transition-colors font-inter text-sm inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
                 <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
@@ -144,18 +144,18 @@ export function Footer() {
             <div className="flex flex-col gap-3">
               <a
                 href="mailto:crecenia.agencia@gmail.com"
-                className="flex items-center gap-2 text-white/70 hover:text-white transition-colors font-inter text-sm group"
+                className="flex items-center gap-2 text-brand-muted hover:text-white transition-colors font-inter text-sm group"
               >
                 <Mail className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
                 <span>crecenia.agencia@gmail.com</span>
               </a>
-              <div className="flex items-center gap-2 text-white/70 font-inter text-sm">
+              <div className="flex items-center gap-2 text-brand-muted font-inter text-sm">
                 <Phone className="w-4 h-4" />
                 <span>+34 XXX XXX XXX</span>
               </div>
-              <div className="flex items-center gap-2 text-white/70 font-inter text-sm">
+              <div className="flex items-center gap-2 text-brand-muted font-inter text-sm">
                 <Clock className="w-4 h-4" />
-                <span>Lun - Vie, 9:00 - 18:00</span>
+                <span>Lun - Jue, 9:30 - 14:30</span>
               </div>
             </div>
           </motion.div>
@@ -167,10 +167,10 @@ export function Footer() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ delay: 0.4, duration: 0.5 }}
-          className="flex justify-center gap-6 mb-12 pb-12 border-b border-white/20"
+          className="flex justify-center gap-6 mb-12 pb-12 border-b border-brand-light"
         >
           <a
-            href="https://instagram.com"
+            href="https://www.instagram.com/crecen.ia/"
             target="_blank"
             rel="noopener noreferrer"
             className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
@@ -178,7 +178,7 @@ export function Footer() {
             <Instagram className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
           </a>
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/company/crecenia"
             target="_blank"
             rel="noopener noreferrer"
             className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
@@ -186,7 +186,7 @@ export function Footer() {
             <Linkedin className="w-5 h-5 text-white group-hover:scale-110 transition-transform" />
           </a>
           <a
-            href="https://tiktok.com"
+            href="https://www.tiktok.com/@crecen.ia"
             target="_blank"
             rel="noopener noreferrer"
             className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm flex items-center justify-center hover:bg-white/20 transition-all duration-300 hover:scale-110"
@@ -209,7 +209,7 @@ export function Footer() {
           transition={{ delay: 0.6, duration: 0.5 }}
           className="text-center"
         >
-          <p className="font-inter text-white/60 text-sm mb-2">
+          <p className="font-inter text-brand-muted text-sm mb-2">
             © 2025 CrecenIA. Todos los derechos reservados.
           </p>
         </motion.div>

@@ -18,6 +18,7 @@ export function ConsultingDemo({ isActive }: ConsultingDemoProps) {
           initial={{ scaleX: 0 }}
           animate={isActive ? { scaleX: 1 } : { scaleX: 0 }}
           transition={{ duration: 1.5 }}
+          exit={{ scaleX: 0 }}
           className="absolute left-0 right-0 top-4 h-0.5 origin-left bg-brand-primary"
         />
 
@@ -28,12 +29,14 @@ export function ConsultingDemo({ isActive }: ConsultingDemoProps) {
               initial={{ opacity: 0, x: -30 }}
               animate={isActive ? { opacity: 1, x: 0 } : { opacity: 0, x: -30 }}
               transition={{ delay: index * 0.4, duration: 0.5 }}
+              exit={{ opacity: 0, x: 30 }}
               className="flex items-center gap-3"
             >
               <motion.div
                 initial={{ scale: 0 }}
                 animate={isActive ? { scale: 1 } : { scale: 0 }}
                 transition={{ delay: index * 0.4 + 0.2, duration: 0.3 }}
+                exit={{ scale: 0 }}
                 className="z-10 flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand-primary shadow-lg"
               >
                 <span className="text-xs font-bold text-white">{index + 1}</span>

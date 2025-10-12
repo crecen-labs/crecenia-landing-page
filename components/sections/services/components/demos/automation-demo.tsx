@@ -17,12 +17,14 @@ export function AutomationDemo({ isActive }: AutomationDemoProps) {
             initial={{ opacity: 0, x: -50 }}
             animate={isActive ? { opacity: 1, x: 0 } : { opacity: 0, x: -50 }}
             transition={{ delay: index * 0.4, duration: 0.5 }}
+            exit={{ opacity: 0, x: 50 }}
             className="flex items-center gap-3"
           >
             <motion.div
               initial={{ scale: 0 }}
               animate={isActive ? { scale: 1 } : { scale: 0 }}
               transition={{ delay: index * 0.4 + 0.2, duration: 0.3 }}
+              exit={{ scale: 0 }}
               className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-full bg-brand-primary shadow-lg"
             >
               <step.icon className="h-4 w-4 text-white" />

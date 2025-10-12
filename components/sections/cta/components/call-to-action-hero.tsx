@@ -31,7 +31,7 @@ export function CallToActionHero() {
         >
           <Button
             asChild
-            className="rounded-full bg-white px-12 py-7 font-inter text-lg font-semibold text-brand-primary shadow-[0_28px_60px_rgba(15,23,42,0.25)] transition-all duration-300 hover:-translate-y-1 hover:bg-white hover:shadow-[0_35px_75px_rgba(15,23,42,0.28)]"
+            className="rounded-full bg-white px-12 py-7 font-inter text-lg font-semibold text-brand-primary transition-all duration-300 hover:-translate-y-1 hover:bg-brand-accent hover:text-white focus:outline-none focus:ring-4 focus:ring-brand-accent/30"
           >
             <Link href="/solicitar-demo">Solicita tu demo</Link>
           </Button>

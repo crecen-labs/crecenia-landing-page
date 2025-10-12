@@ -24,6 +24,7 @@ export function MarketingDemo({ isActive }: MarketingDemoProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={isActive ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
             transition={{ delay: index * 0.3, duration: 0.5 }}
+            exit={{ opacity: 0, y: 20 }}
             className="rounded-lg bg-white p-2 shadow-sm"
           >
             <p className="mb-0.5 text-[10px] text-gray-500">{metric.label}</p>
@@ -31,6 +32,7 @@ export function MarketingDemo({ isActive }: MarketingDemoProps) {
               initial={{ scale: 0 }}
               animate={isActive ? { scale: 1 } : { scale: 0 }}
               transition={{ delay: index * 0.3 + 0.2, duration: 0.4 }}
+              exit={{ scale: 0 }}
               className="text-lg font-bold text-brand-primary"
             >
               {metric.value}

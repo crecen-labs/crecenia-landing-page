@@ -17,7 +17,7 @@ export const HistoryScene = forwardRef<HTMLElement, HistorySceneProps>(
         <motion.div
           initial={{ opacity: 0, x: -40 }}
           whileInView={{ opacity: 1, x: 0 }}
-          viewport={{ amount: 0.6, once: false }}
+          viewport={{ amount: 0.6, once: true }}
           transition={{ duration: 0.8, ease: "easeOut" }}
           className="space-y-6"
         >

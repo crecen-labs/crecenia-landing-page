@@ -59,7 +59,7 @@ function ValueCard({ value, delay }: ValueCardProps) {
     <motion.article
       initial={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: false, amount: 0.4 }}
+      viewport={{ once: true, amount: 0.4 }}
       transition={{ duration: 0.6, delay }}
       className="group relative overflow-hidden rounded-3xl border border-brand-light bg-brand-white p-8 shadow-md shadow-brand-light backdrop-blur"
     >

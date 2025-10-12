@@ -36,6 +36,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
     <motion.div
       ref={ref}
       style={{ opacity, scale, y }}
+      transition={{ duration: 0.8 }}
       className="flex min-h-[80vh] items-center justify-center py-12"
     >
       <Card className="relative mx-4 w-full max-w-4xl overflow-hidden border-none shadow-2xl">

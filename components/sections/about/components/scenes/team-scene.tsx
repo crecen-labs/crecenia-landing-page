@@ -49,7 +49,7 @@ export const TeamScene = forwardRef<HTMLElement, TeamSceneProps>(
                 key={index}
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: false, amount: 0.6 }}
+                viewport={{ once: true, amount: 0.6 }}
                 transition={{ duration: 0.5, delay: index * 0.05 }}
                 className="aspect-square rounded-full border border-white/15 bg-white/10 backdrop-blur"
               />
