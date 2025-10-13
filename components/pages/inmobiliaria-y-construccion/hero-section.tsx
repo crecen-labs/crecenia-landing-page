@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, type MotionProps } from "framer-motion";
 
 import type { RealEstateHeroContent } from "@/data/use-cases/inmobiliaria-y-construccion";
+import { ArrowRight } from "lucide-react";
 
 type HeroSectionProps = {
   content: RealEstateHeroContent;
@@ -20,8 +21,8 @@ export function HeroSection({ content, motionPreset }: HeroSectionProps) {
   };
 
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-brand-light via-white to-brand-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(107,122,255,0.18),_transparent_60%)]" />
+    <section className="relative overflow-hidden bg-brand-primary">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_left,_rgba(61,43,255,0.18),_transparent_60%)]" />
 
       <div className="relative mx-auto grid max-w-6xl items-center gap-16 px-6 py-24 md:grid-cols-[1.05fr,0.95fr] md:px-12 lg:px-16">
         <motion.div
@@ -32,8 +33,8 @@ export function HeroSection({ content, motionPreset }: HeroSectionProps) {
           className="order-2 flex justify-center md:order-1"
         >
           <div className="relative w-full max-w-[460px]">
-            <div className="absolute -inset-6 rounded-[36px] bg-gradient-to-r from-brand-primary/30 via-brand-secondary/25 to-brand-accent/30 blur-2xl" />
-            <div className="relative overflow-hidden rounded-[36px] border border-brand-accent/40 bg-white/85 shadow-2xl transition-transform duration-700 hover:-translate-y-2">
+            <div className="absolute -inset-6 rounded-[36px] bg-gradient-to-r from-brand-accent via-brand-secondary to-brand-accent blur-2xl" />
+            <div className="relative overflow-hidden rounded-[36px] bg-brand-light transition-transform duration-700 hover:-translate-y-2">
               <Image
                 src={content.image.src}
                 alt={content.image.alt}
@@ -42,7 +43,7 @@ export function HeroSection({ content, motionPreset }: HeroSectionProps) {
                 className="h-full w-full object-cover"
                 priority
               />
-              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-primary/85 via-brand-primary/20 to-transparent p-6">
+              <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-brand-light to-transparent p-6">
                 <p className="font-roboto-mono text-xs uppercase tracking-[0.32em] text-brand-light">
                   {content.image.annotation}
                 </p>
@@ -58,28 +59,26 @@ export function HeroSection({ content, motionPreset }: HeroSectionProps) {
           transition={transition}
           className="order-1 flex flex-col gap-6 text-center md:order-2 md:text-right"
         >
-          <span className="font-roboto-mono inline-flex items-center gap-2 self-center rounded-full border border-brand-accent/40 bg-white/85 px-4 py-2 text-[0.7rem] uppercase tracking-[0.3em] text-brand-muted md:self-end">
+          <span className="font-roboto-mono inline-flex items-center gap-2 self-center rounded-full border-2 border-brand-secondary bg-brand-light px-4 py-2 text-[0.69rem] uppercase tracking-[0.3em] text-brand-secondary md:self-end">
             {content.eyebrow}
           </span>
 
-          <h1 className="font-orbitron text-4xl font-semibold leading-tight text-brand-primary sm:text-5xl lg:text-6xl">
+          <h1 className="font-orbitron text-4xl font-semibold leading-tight text-brand-light sm:text-5xl lg:text-6xl">
             {content.title}
           </h1>
 
-          <p className="font-inter text-base leading-relaxed text-brand-muted sm:text-lg md:ml-auto md:max-w-xl">
+          <p className="font-inter text-base leading-relaxed text-brand-light sm:text-lg md:ml-auto md:max-w-xl">
             {content.description}
           </p>
 
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-end">
             <Link
               href={content.cta.href}
-              className="font-roboto-mono inline-flex items-center justify-center rounded-full bg-brand-primary px-8 py-3 text-sm font-semibold text-white shadow-lg transition-all duration-300 hover:-translate-y-1 hover:bg-brand-secondary focus:outline-none focus:ring-4 focus:ring-brand-primary/40"
+              className="font-roboto-mono inline-flex items-center gap-3 rounded-full bg-brand-light px-8 py-4 text-base font-semibold text-brand-primary shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-accent hover:text-brand-light focus:outline-none focus:ring-4 focus:ring-brand-primary/50 active:translate-y-0 active:scale-95"
             >
+              <ArrowRight className="h-5 w-5" aria-hidden="true" />
               {content.cta.label}
             </Link>
-            <p className="font-inter text-sm text-brand-muted">
-              {content.helperText}
-            </p>
           </div>
         </motion.div>
       </div>

@@ -11,12 +11,9 @@ type FinalCTAProps = {
 
 export function FinalCTA({ content }: FinalCTAProps) {
   return (
-    <section className="relative overflow-hidden bg-brand-primary py-20">
-      <div className="absolute inset-0 opacity-50">
-        <div className="h-full w-full bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.28),_transparent_60%)]" />
-      </div>
-      <div className="relative mx-auto flex max-w-5xl flex-col items-center gap-6 px-6 text-center md:px-12">
-        <h2 className="font-orbitron text-3xl font-semibold text-white sm:text-4xl">
+    <section className="relative overflow-hidden bg-brand-light py-20">
+      <div className="relative mx-auto flex max-w-5xl flex-col items-center bg-brand-primary gap-6 px-6 py-12 rounded-3xl text-center md:px-12">
+        <h2 className="font-orbitron max-w-2xl text-3xl font-semibold text-white sm:text-4xl">
           {content.title}
         </h2>
         <p className="font-inter max-w-2xl text-base text-brand-light">
