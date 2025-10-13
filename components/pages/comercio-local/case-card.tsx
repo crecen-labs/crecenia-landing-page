@@ -10,25 +10,32 @@ type CaseCardProps = {
 
 export function CaseCard({ study }: CaseCardProps) {
   return (
-    <article className="flex flex-col gap-6 rounded-3xl border border-brand-accent/30 bg-white/95 p-8 shadow-lg transition-transform duration-300 hover:-translate-y-1.5 hover:shadow-xl md:flex-row md:items-center md:justify-between">
-      <div className="flex-1 space-y-4 text-center md:text-left">
-        <h3 className="font-orbitron text-xl font-semibold text-brand-primary sm:text-2xl">
+    <article className="grid gap-6 rounded-[32px] border border-brand-light bg-brand-white p-8 shadow-md shadow-brand-light transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl md:grid-cols-[1.1fr,0.9fr]">
+      <div className="flex flex-col gap-4">
+        <span className="font-roboto-mono text-xs uppercase tracking-[0.3em] text-brand-secondary">
+          Caso destacado
+        </span>
+        <h3 className="font-orbitron text-2xl font-semibold text-brand-primary sm:text-3xl">
           {study.title}
         </h3>
-        <p className="font-inter text-sm leading-relaxed text-brand-muted sm:text-base">
+        <p className="font-inter text-base leading-relaxed text-brand-muted">
           {study.description}
         </p>
       </div>
 
-      <div className="md:ml-8 md:w-48">
-        <div className="relative overflow-hidden rounded-2xl border border-brand-accent/30 bg-white shadow-md">
-          <Image
-            src={study.image.src}
-            alt={study.image.alt}
-            width={320}
-            height={220}
-            className="h-full w-full object-cover"
-          />
+      <div className="relative overflow-hidden rounded-[28px] border border-brand-light bg-brand-primary/10 shadow-lg">
+        <Image
+          src={study.image.src}
+          alt={study.image.alt}
+          width={420}
+          height={280}
+          className="h-full w-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-primary/55 via-brand-primary/0 to-transparent" />
+        <div className="absolute inset-0 flex items-end p-6">
+          <p className="font-roboto-mono text-[0.65rem] uppercase tracking-[0.28em] text-brand-light/80">
+            Comercio omnicanal
+          </p>
         </div>
       </div>
     </article>

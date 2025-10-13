@@ -13,30 +13,30 @@ type CaseListProps = {
 
 export function CaseList({ studies, motionPreset }: CaseListProps) {
   const transition: MotionProps["transition"] = {
-    duration: 0.7,
+    duration: 0.75,
     ease: "easeOut",
     ...(motionPreset.transition ?? {}),
   };
   const viewport = motionPreset.viewport ?? { once: true, amount: 0.35 };
 
   return (
-    <section className="bg-brand-light/70 py-24">
-      <div className="mx-auto max-w-6xl space-y-12 px-6 md:px-12 lg:px-16">
+    <section className="relative bg-brand-light py-24">
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(139,154,255,0.22),_transparent_65%)]" />
+
+      <div className="relative mx-auto max-w-6xl space-y-12 px-6 md:px-10 lg:px-16">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewport}
+          {...motionPreset}
           transition={transition}
-          className="text-center"
+          className="mx-auto max-w-4xl text-center md:text-left"
         >
-          <span className="font-roboto-mono text-xs uppercase tracking-[0.32em] text-brand-muted">
+          <span className="font-roboto-mono text-xs uppercase tracking-[0.32em] text-brand-secondary">
             Historias reales
           </span>
           <h2 className="font-orbitron mt-4 text-3xl font-semibold text-brand-primary sm:text-4xl">
             Casos que demuestran el impacto
           </h2>
           <p className="font-inter mt-4 text-base text-brand-muted">
-            Acompañamos a tiendas y marketplaces a escalar sin perder el trato cercano.
+            Acompanamos a tiendas y marketplaces a escalar sin perder el trato cercano.
           </p>
         </motion.div>
 

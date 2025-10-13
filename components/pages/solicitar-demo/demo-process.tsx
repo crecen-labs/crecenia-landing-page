@@ -11,7 +11,7 @@ export function DemoProcess() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6 }}
-      className="mt-20 rounded-[2.5rem] border border-brand-primary/10 bg-brand-primary/5 p-10"
+      className="mt-20 rounded-[2.5rem] border border-brand-light bg-brand-white px-8 p-10 shadow-md shadow-brand-light backdrop-blur"
     >
       <h3 className="font-orbitron text-3xl font-semibold text-brand-primary md:text-4xl">
         Cómo funciona

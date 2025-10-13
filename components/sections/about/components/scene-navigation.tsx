@@ -14,11 +14,15 @@ export function SceneNavigation({
       <nav className="sticky top-1/2 -translate-y-1/8 space-y-6">
         {scenes.map((scene) => {
           const isActive = activeScene === scene.id;
+          const linkColorClass = isActive
+            ? "text-brand-primary font-bold"
+            : "text-brand-muted";
           return (
             <a
               key={scene.id}
               href={`#${scene.id}`}
-              className="group flex items-center gap-3 text-sm font-roboto-mono uppercase tracking-[0.35em] text-slate-400 transition-colors hover:text-[color:var(--brand-primary)]"
+              className={`group flex items-center gap-3 text-sm font-roboto-mono uppercase tracking-[0.35em] transition-colors hover:text-[color:var(--brand-primary)] ${linkColorClass}`}
+              aria-current={isActive ? "true" : undefined}
             >
               <motion.span
                 layout

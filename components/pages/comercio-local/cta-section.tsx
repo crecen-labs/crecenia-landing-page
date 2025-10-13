@@ -10,20 +10,17 @@ type CTASectionProps = {
 
 export function CTASection({ content }: CTASectionProps) {
   return (
-    <section className="relative overflow-hidden bg-brand-primary py-20">
-      <div className="absolute inset-0 opacity-50">
-        <div className="h-full w-full bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.28),_transparent_60%)]" />
-      </div>
-      <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-6 px-6 text-center md:px-12">
-        <h2 className="font-orbitron text-3xl font-semibold text-white sm:text-4xl">
+    <section className="bg-brand-light pb-24">
+      <div className="mx-auto flex max-w-4xl flex-col items-center gap-6 rounded-[32px] border border-brand-light bg-brand-white px-8 py-14 text-center shadow-md shadow-brand-light backdrop-blur">
+        <h2 className="font-orbitron text-3xl font-semibold text-brand-primary sm:text-4xl">
           {content.title}
         </h2>
-        <p className="font-inter max-w-2xl text-base text-brand-light">
+        <p className="font-inter max-w-2xl text-base text-brand-muted sm:text-lg">
           {content.description}
         </p>
         <Link
           href={content.ctaHref}
-          className="font-roboto-mono inline-flex items-center justify-center rounded-full bg-white px-8 py-3 text-sm font-semibold text-brand-primary transition-colors duration-300 hover:bg-brand-accent hover:text-white focus:outline-none focus:ring-4 focus:ring-white/30"
+          className="font-roboto-mono inline-flex items-center gap-3 rounded-full bg-brand-primary px-10 py-4 text-base font-semibold text-brand-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-secondary focus:outline-none focus:ring-4 focus:ring-brand-primary/50 active:translate-y-0 active:scale-95"
         >
           {content.ctaLabel}
         </Link>

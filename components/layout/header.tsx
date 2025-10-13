@@ -62,7 +62,7 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="hidden md:block fixed top-0 left-0 right-0 z-50 bg-white/10 backdrop-blur-xl border-b border-white/20 shadow-lg"
+            className="hidden md:block fixed top-0 left-0 right-0 z-50 bg-white/10 border-b border-white/20 shadow-sm backdrop-blur-sm"
           >
             <div className="container mx-auto px-6 py-4">
               <div className="flex items-center justify-between">
@@ -117,9 +117,8 @@ export function Header() {
                           >
                             {item.label}
                             <ChevronDown
-                              className={`w-4 h-4 transition-transform duration-200 ${
-                                activeDropdown === item.id ? "rotate-180" : ""
-                              }`}
+                              className={`w-4 h-4 transition-transform duration-200 ${activeDropdown === item.id ? "rotate-180" : ""
+                                }`}
                             />
                             <motion.span
                               className="absolute -bottom-1 left-0 h-0.5 bg-brand-primary"
@@ -280,11 +279,10 @@ export function Header() {
                                 {item.label}
                               </span>
                               <ChevronDown
-                                className={`w-5 h-5 transition-transform duration-200 ${
-                                  mobileExpandedMenu === item.id
+                                className={`w-5 h-5 transition-transform duration-200 ${mobileExpandedMenu === item.id
                                     ? "rotate-180"
                                     : ""
-                                }`}
+                                  }`}
                               />
                             </motion.button>
 

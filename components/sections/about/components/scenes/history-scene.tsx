@@ -11,7 +11,7 @@ export const HistoryScene = forwardRef<HTMLElement, HistorySceneProps>(
     <motion.section
       id="historia"
       ref={ref}
-      className="relative min-h-[80vh] overflow-hidden rounded-[3rem] border border-brand-accent shadow-md shadow-brand-accent bg-white px-8 py-20 md:px-12 lg:px-16"
+      className="relative min-h-[80vh] overflow-hidden rounded-[3rem] border border-brand-light shadow-md shadow-brand-light bg-white px-8 py-20 md:px-12 lg:px-16"
     >
       <div className="grid gap-12 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:items-center">
         <motion.div
@@ -32,7 +32,7 @@ export const HistoryScene = forwardRef<HTMLElement, HistorySceneProps>(
             creativos y desarrolladores. Hoy acompañamos a agencias y marcas que
             quieren automatizar, aprender y escalar sin perder el toque humano.
           </p>
-          <p className="font-inter text-base text-brand-muted">
+          <p className="font-inter text-base text-brand-secondary">
             Cada proyecto inició como un experimento; ahora es una historia de
             adopción inteligente y crecimiento sostenible.
           </p>

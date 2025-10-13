@@ -11,7 +11,7 @@ export function DemoForm() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.2 }}
       transition={{ duration: 0.6 }}
-      className="mt-20 rounded-[2.5rem] border border-brand-primary bg-brand-white p-10 shadow-sm shadow-brand-primary backdrop-blur"
+      className="mt-20 rounded-[2.5rem] border border-brand-light bg-brand-white p-10 shadow-md shadow-brand-light backdrop-blur"
     >
       <div className="mx-auto max-w-3xl text-center">
         <h3 className="font-orbitron text-3xl font-semibold text-brand-primary md:text-4xl">

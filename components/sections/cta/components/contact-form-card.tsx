@@ -10,7 +10,7 @@ export function ContactFormCard() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: 0.1 }}
-      className="group relative rounded-[2.5rem] border border-brand-muted bg-brand-white p-10 shadow-md shadow-brand-muted backdrop-blur"
+      className="group relative rounded-[2.5rem] border border-brand-light bg-brand-white p-10 shadow-md shadow-brand-light backdrop-blur"
     >
       <span className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-brand-secondary to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       <form className="grid gap-6">
@@ -61,9 +61,9 @@ function FormField({
   rows = 3,
 }: FormFieldProps) {
   const inputClassName =
-    "rounded-2xl border border-brand-muted bg-brand-white px-5 py-4 font-inter text-sm text-brand-primary transition focus:border-brand-secondary focus:shadow-[0_0_0_3px_rgba(107,78,255,0.18)] focus:outline-none";
+    "rounded-2xl border border-brand-light bg-brand-white px-5 py-4 font-inter text-sm text-brand-primary transition focus:border-brand-secondary focus:shadow-[0_0_0_3px_rgba(107,78,255,0.18)] focus:outline-none";
   const textareaClassName =
-    "rounded-3xl border border-brand-muted bg-brand-white px-5 py-4 font-inter text-sm text-brand-primary transition focus:border-brand-secondary focus:shadow-[0_0_0_3px_rgba(107,78,255,0.18)] focus:outline-none";
+    "rounded-3xl border border-brand-light bg-brand-white px-5 py-4 font-inter text-sm text-brand-primary transition focus:border-brand-secondary focus:shadow-[0_0_0_3px_rgba(107,78,255,0.18)] focus:outline-none";
 
   return (
     <label className="flex flex-col gap-2 text-left">

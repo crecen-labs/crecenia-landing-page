@@ -15,7 +15,7 @@ type HeroSectionProps = {
 export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
   return (
     <section className="relative overflow-hidden mt-3">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(107,122,255,0.18),_transparent_55%)]" />
+      <div className="absolute inset-0 bg-brand-light" />
 
       <div className="relative mx-auto grid max-w-6xl gap-12 px-6 py-24 md:grid-cols-[1.05fr,0.95fr] md:px-10 lg:px-16">
         <motion.div
@@ -23,7 +23,7 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
           transition={{ ...motionPreset.transition, duration: 0.9 }}
           className="flex flex-col gap-6"
         >
-          <span className="font-roboto-mono inline-flex items-center gap-2 rounded-full bg-white/90 px-4 py-2 text-xs uppercase tracking-[0.28em] text-brand-muted shadow-sm">
+          <span className="font-roboto-mono inline-flex items-center gap-2 rounded-full bg-brand-white px-4 py-2 text-xs uppercase tracking-[0.28em] border border-brand-light text-brand-secondary shadow-md shadow-brand-light">
             Casos de uso · Hostelería y Turismo
           </span>
 
@@ -31,7 +31,7 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
             Hostelería y Turismo inteligente con IA
           </h1>
 
-          <p className="font-inter max-w-2xl text-base leading-relaxed sm:text-lg">
+          <p className="font-inter text-brand-muted max-w-2xl text-base leading-relaxed sm:text-lg">
             Hoteles, cafeterías y alojamientos turísticos invierten horas
             gestionando reservas, mensajes y reseñas. Automatizamos esos
             procesos para que tu equipo se concentre en ofrecer experiencias
@@ -44,7 +44,7 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
                 key={highlight.metric}
                 {...motionPreset}
                 transition={{ ...motionPreset.transition, delay: 0.15 }}
-                className="rounded-3xl border border-brand-secondary/30 bg-white/90 p-6 shadow-sm backdrop-blur"
+                className="rounded-3xl border border-brand-light bg-brand-white p-6 shadow-sm shadow-brand-light backdrop-blur"
               >
                 <p className="font-roboto-mono text-xs uppercase tracking-wide text-brand-muted">
                   {highlight.label}
@@ -62,7 +62,7 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
           <motion.blockquote
             {...motionPreset}
             transition={{ ...motionPreset.transition, delay: 0.2 }}
-            className="flex items-start gap-3 rounded-3xl border border-brand-primary/20 bg-brand-white/95 p-6 shadow-md"
+            className="flex items-start gap-3 rounded-3xl border border-brand-light bg-brand-white p-6 shadow-md shadow-brand-light backdrop-blur"
           >
             <Quote
               className="mt-1 h-6 w-6 text-brand-secondary"
@@ -104,8 +104,6 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
             <div className="absolute -inset-6 rounded-[32px] bg-gradient-to-br from-brand-primary/25 via-brand-secondary/25 to-brand-accent/25 blur-2xl" />
 
             <div className="relative overflow-hidden rounded-[32px] border border-brand-secondary/30 bg-brand-primary text-brand-white shadow-2xl">
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(255,255,255,0.22),_transparent_65%)]" />
-
               <Image
                 src="/images/use-cases/hosteleria.jpg"
                 alt="Recepcionista gestionando reservas con IA"
@@ -122,7 +120,7 @@ export function HeroSection({ highlights, motionPreset }: HeroSectionProps) {
                 <p className="font-orbitron mt-4 text-2xl font-semibold">
                   Más reservas confirmadas, menos tareas repetitivas
                 </p>
-                <p className="font-inter mt-3 text-sm text-brand-light/90">
+                <p className="font-inter mt-3 text-sm text-brand-light">
                   Integramos PMS, motores de reserva y canales de atención.
                 </p>
               </div>

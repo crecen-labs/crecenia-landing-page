@@ -34,28 +34,24 @@ export function AboutSection() {
   const valuesFloat = useTransform(scrollYProgress, [0.45, 0.75], [50, -30]);
   const teamParallax = useTransform(scrollYProgress, [0.7, 1], [80, -40]);
 
-  const historyInView = useInView(historyRef, {
-    amount: 0.55,
-    margin: "-20% 0px",
-  });
-  const missionInView = useInView(missionRef, {
-    amount: 0.55,
-    margin: "-20% 0px",
-  });
-  const valuesInView = useInView(valuesRef, {
-    amount: 0.55,
-    margin: "-20% 0px",
-  });
-  const teamInView = useInView(teamRef, { amount: 0.4, margin: "-20% 0px" });
+  const sectionInViewOptions = useMemo(
+    () => ({ amount: 0.45, margin: "-15% 0px" }),
+    [],
+  );
+
+  const historyInView = useInView(historyRef, sectionInViewOptions);
+  const missionInView = useInView(missionRef, sectionInViewOptions);
+  const valuesInView = useInView(valuesRef, sectionInViewOptions);
+  const teamInView = useInView(teamRef, sectionInViewOptions);
 
   const sceneStates = useMemo<ReadonlyArray<SceneState>>(
     () => [
-      { id: "equipo", inView: teamInView },
-      { id: "valores", inView: valuesInView },
-      { id: "mision", inView: missionInView },
       { id: "historia", inView: historyInView },
+      { id: "mision", inView: missionInView },
+      { id: "valores", inView: valuesInView },
+      { id: "equipo", inView: teamInView },
     ],
-    [teamInView, valuesInView, missionInView, historyInView],
+    [historyInView, missionInView, valuesInView, teamInView],
   );
 
   const activeScene = useActiveScene(sceneStates, "historia");
@@ -72,7 +68,7 @@ export function AboutSection() {
         <div className="flex flex-col gap-16 lg:flex-row lg:gap-20">
           <SceneNavigation scenes={sceneOrder} activeScene={activeScene} />
 
-          <div className="flex-1 space-y-32">
+          <div className="flex-1 space-y-40">
             <HistoryScene ref={historyRef} imageX={historyImageX} />
             <MissionScene
               ref={missionRef}

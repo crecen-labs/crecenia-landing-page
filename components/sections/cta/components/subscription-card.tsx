@@ -9,7 +9,7 @@ export function SubscriptionCard() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: 0.15 }}
-      className="rounded-[2rem] border border-brand-accent bg-brand-white px-8 py-8 backdrop-blur"
+      className="rounded-[2rem] border border-brand-light bg-brand-white px-8 py-8 shadow-md shadow-brand-light backdrop-blur"
     >
       <p className="font-roboto-mono text-xs uppercase tracking-[0.3em] text-brand-secondary">
         Suscríbete a nuestras novedades
@@ -18,11 +18,11 @@ export function SubscriptionCard() {
         <input
           type="email"
           placeholder="crecenia.agencia.com"
-          className="w-full rounded-full border border-brand-muted bg-brand-white px-5 py-3 font-inter text-sm text-brand-primary transition focus:border-brand-secondary focus:shadow-[0_0_0_3px_rgba(125,85,255,0.15)] focus:outline-none"
+          className="w-full rounded-full border border-brand-light bg-brand-white px-5 py-3 font-inter text-sm text-brand-primary transition focus:border-brand-secondary focus:shadow-[0_0_0_3px_rgba(125,85,255,0.15)] focus:outline-none"
         />
         <Button
           type="button"
-          className="group/subscription relative inline-flex items-center justify-center rounded-full bg-white px-6 py-3 font-roboto-mono text-xs uppercase tracking-[0.3em] text-brand-primary border border-brand-muted shadow-md shadow-brand-light transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-secondary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-secondary"
+          className="group/subscription relative inline-flex items-center justify-center rounded-full bg-white px-6 py-3 font-roboto-mono text-xs uppercase tracking-[0.3em] text-brand-primary border border-brand-light shadow-md shadow-brand-light transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-secondary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-brand-secondary"
         >
           <span>Suscribirme</span>
         </Button>

@@ -14,7 +14,7 @@ export function ClosingCTA({ motionPreset }: ClosingCTAProps) {
       <motion.div
         {...motionPreset}
         transition={{ ...motionPreset.transition, duration: 0.8 }}
-        className="mx-auto flex max-w-4xl flex-col items-center gap-6 rounded-[32px] border border-brand-secondary/20 bg-white/95 px-8 py-14 text-center shadow-2xl"
+        className="mx-auto flex max-w-4xl flex-col items-center gap-6 rounded-[32px] border border-brand-light bg-brand-white px-8 py-14 text-center shadow-md shadow-brand-light backdrop-blur"
       >
         <h2 className="font-orbitron text-3xl font-semibold text-brand-primary sm:text-4xl">
           ¿Listo para automatizar tu alojamiento?

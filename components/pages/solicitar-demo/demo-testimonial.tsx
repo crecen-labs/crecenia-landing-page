@@ -14,9 +14,9 @@ export function DemoTestimonial() {
       <p className="font-orbitron text-2xl font-semibold text-brand-primary md:text-3xl">
         "Más de 30 empresas ya probaron nuestra demo y automatizaron su primer proceso con IA."
       </p>
-      <footer className="mt-4 font-roboto-mono text-xs uppercase tracking-[0.3em] text-brand-muted">
+      <p className="mt-4 font-roboto-mono text-xs uppercase tracking-[0.3em] text-brand-muted">
         Casos reales - Sectores retail, servicios y B2B
-      </footer>
+      </p>
     </motion.blockquote>
   );
 }

@@ -12,14 +12,26 @@ interface ChatMessagesProps {
 }
 
 export function ChatMessages({ messages, isTyping }: ChatMessagesProps) {
-  const endRef = useRef<HTMLDivElement | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const previousMessageCountRef = useRef(messages.length);
 
   useEffect(() => {
-    endRef.current?.scrollIntoView({ behavior: "smooth", block: "end" });
-  }, [messages, isTyping]);
+    const previousCount = previousMessageCountRef.current;
+    if (messages.length > previousCount) {
+      containerRef.current?.scrollTo({
+        top: containerRef.current.scrollHeight,
+        behavior: "smooth",
+      });
+    }
+
+    previousMessageCountRef.current = messages.length;
+  }, [messages]);
 
   return (
-    <div className="max-h-[60vh] min-h-[320px] space-y-4 overflow-y-auto px-6 py-6 font-inter">
+    <div
+      ref={containerRef}
+      className="max-h-[60vh] min-h-[320px] space-y-4 overflow-y-auto px-6 py-6 font-inter"
+    >
       <AnimatePresence initial={false}>
         {messages.map((message, index) => (
           <ChatMessageBubble
@@ -29,7 +41,6 @@ export function ChatMessages({ messages, isTyping }: ChatMessagesProps) {
         ))}
         {isTyping && <TypingIndicator key="typing" />}
       </AnimatePresence>
-      <div ref={endRef} />
     </div>
   );
 }

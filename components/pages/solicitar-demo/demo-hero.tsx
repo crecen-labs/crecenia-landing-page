@@ -51,8 +51,7 @@ export function DemoHero() {
         transition={{ duration: 0.6, delay: 0.1 }}
         className="relative mx-auto w-full max-w-lg"
       >
-        <div className="absolute inset-0 rounded-[2.5rem] bg-gradient-to-br from-brand-primary via-brand-secondary to-brand-accent blur-sm" />
-        <div className="relative rounded-[2.5rem] border border-brand-accent bg-brand-white p-8 backdrop-blur">
+        <div className="relative rounded-[2.5rem] border border-brand-light bg-brand-white p-8 shadow-md shadow-brand-light backdrop-blur">
           <div className="mb-6 flex items-center gap-3">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-primary">
               <Bot className="h-5 w-5 text-brand-white" />

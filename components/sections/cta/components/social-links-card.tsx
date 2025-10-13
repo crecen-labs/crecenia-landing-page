@@ -14,7 +14,7 @@ export function SocialLinksCard() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true }}
       transition={{ duration: 0.6, delay: 0.2 }}
-      className="rounded-[2rem] border border-brand-muted bg-brand-white px-8 py-8 text-center shadow-md shadow-brand-muted backdrop-blur"
+      className="rounded-[2rem] border border-brand-light bg-brand-white px-8 py-8 text-center shadow-md shadow-brand-light backdrop-blur"
     >
       <div className="flex items-center justify-center gap-6">
         {socialLinks.map((link) => (
@@ -50,7 +50,7 @@ function SocialLink({ href, label, Icon }: SocialLinkProps) {
       rel="noopener noreferrer"
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.96 }}
-      className="rounded-full border border-brand-muted bg-brand-white p-3 text-brand-primary transition hover:border-brand-secondary hover:text-brand-secondary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-secondary"
+      className="rounded-full border border-brand-light bg-brand-white p-3 text-brand-primary transition hover:border-brand-secondary hover:text-brand-secondary focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-brand-secondary"
       aria-label={label}
     >
       <Icon className="h-5 w-5" />

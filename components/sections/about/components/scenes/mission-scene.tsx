@@ -12,7 +12,7 @@ export const MissionScene = forwardRef<HTMLElement, MissionSceneProps>(
     <motion.section
       id="mision"
       ref={ref}
-      className="relative min-h-[70vh] rounded-[3rem] border border-brand-accent shadow-md shadow-brand-primary bg-white px-8 py-20 lg:px-20"
+      className="relative min-h-[70vh] rounded-[3rem] border border-brand-light shadow-sm shadow-brand-light bg-white px-8 py-20 lg:px-20"
     >
       <div className="grid gap-12 lg:grid-cols-2 lg:items-center">
         <motion.div

@@ -11,7 +11,7 @@ export const TeamScene = forwardRef<HTMLElement, TeamSceneProps>(
     <motion.section
       id="equipo"
       ref={ref}
-      className="relative overflow-hidden rounded-[3rem] border border-brand-light bg-white px-8 py-20 shadow-lg shadow-brand-muted md:px-12 lg:px-20"
+      className="relative overflow-hidden rounded-[3rem] border border-brand-light bg-brand-white px-8 py-20 shadow-md shadow-brand-light md:px-12 lg:px-20"
     >
       <motion.div
         style={{ y: parallaxY }}

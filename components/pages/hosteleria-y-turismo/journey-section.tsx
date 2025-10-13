@@ -12,7 +12,7 @@ export function JourneySection({ motionPreset }: JourneySectionProps) {
       <motion.div
         {...motionPreset}
         transition={{ ...motionPreset.transition, duration: 0.8 }}
-        className="grid gap-10 rounded-[32px] border border-brand-secondary/20 bg-white/90 p-10 shadow-xl backdrop-blur md:grid-cols-[1.1fr,0.9fr]"
+        className="grid gap-10 rounded-[32px] border border-brand-light bg-brand-white p-10 shadow-md shadow-brand-light backdrop-blur md:grid-cols-[1.1fr,0.9fr]"
       >
         <div className="space-y-5">
           <h2 className="font-orbitron text-2xl font-semibold text-brand-primary sm:text-3xl">
@@ -44,7 +44,7 @@ export function JourneySection({ motionPreset }: JourneySectionProps) {
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.8, ease: "easeOut", delay: 0.1 }}
           whileHover={{ scale: 1.02 }}
-          className="rounded-3xl border border-brand-secondary bg-brand-light p-8 shadow-inner"
+          className="rounded-3xl border border-brand-light bg-brand-light p-8 shadow-inner"
         >
           <h3 className="font-orbitron text-xl font-semibold text-brand-primary">Qué conseguimos</h3>
           <ul className="mt-4 space-y-4 text-sm text-brand-muted">
