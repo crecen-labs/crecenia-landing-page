@@ -22,12 +22,17 @@ export type LocalFeature = {
 };
 
 export type LocalCaseStudy = {
+  id: string;
   title: string;
   description: string;
   image: {
     src: string;
     alt: string;
   };
+  metrics: {
+    label: string;
+    description: string;
+  }[];
 };
 
 export type LocalCTAContent = {
@@ -80,6 +85,7 @@ export const localFeatures: readonly LocalFeature[] = [
 
 export const localCaseStudies: readonly LocalCaseStudy[] = [
   {
+    id: "1",
     title: "Cómo una tienda local aumentó un 50 % su retención con IA",
     description:
       "Implementamos recorridos personalizados post-compra y recomendaciones inteligentes. Los clientes reciben mensajes oportunos según su historial y preferencias.",
@@ -87,8 +93,13 @@ export const localCaseStudies: readonly LocalCaseStudy[] = [
       src: "/images/use-cases/comercio.jpg",
       alt: "Clientes felices en tienda local",
     },
+    metrics: [
+      { label: "50 %", description: "Aumento en retencion de clientes" },
+      { label: "35 %", description: "Incremento en conversion tras la primera compra" },
+    ],
   },
   {
+    id: "2",
     title: "Marketplace artesanal que duplicó sus ventas omnicanal",
     description:
       "Unificamos inventario y automatizamos campañas segmentadas por categorías. Las vendedoras administran pedidos y reservas sin duplicar tareas.",
@@ -96,6 +107,10 @@ export const localCaseStudies: readonly LocalCaseStudy[] = [
       src: "/images/use-cases/ocio.jpg",
       alt: "Marketplace artesanal con productos digitales",
     },
+    metrics: [
+      { label: "2x", description: "Ventas omnicanal en tres meses" },
+      { label: "-40 %", description: "Tiempo dedicado a tareas manuales de inventario" },
+    ],
   },
 ] as const;
 

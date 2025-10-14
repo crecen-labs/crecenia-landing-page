@@ -21,7 +21,6 @@ export function CaseList({ studies, motionPreset }: CaseListProps) {
 
   return (
     <section className="relative bg-brand-light py-24">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(139,154,255,0.22),_transparent_65%)]" />
 
       <div className="relative mx-auto max-w-6xl space-y-12 px-6 md:px-10 lg:px-16">
         <motion.div
@@ -29,9 +28,6 @@ export function CaseList({ studies, motionPreset }: CaseListProps) {
           transition={transition}
           className="mx-auto max-w-4xl text-center md:text-left"
         >
-          <span className="font-roboto-mono text-xs uppercase tracking-[0.32em] text-brand-secondary">
-            Historias reales
-          </span>
           <h2 className="font-orbitron mt-4 text-3xl font-semibold text-brand-primary sm:text-4xl">
             Casos que demuestran el impacto
           </h2>

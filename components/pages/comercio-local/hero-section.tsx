@@ -3,9 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { motion, type MotionProps } from "framer-motion";
-import { Sparkles } from "lucide-react";
 
 import type { LocalHeroContent } from "@/data/use-cases/comercio-local";
+import { MessageSquare } from "lucide-react";
 
 type HeroSectionProps = {
   content: LocalHeroContent;
@@ -52,12 +52,9 @@ export function HeroSection({ content, motionPreset }: HeroSectionProps) {
               href={content.ctaHref}
               className="font-roboto-mono inline-flex items-center gap-3 rounded-full bg-brand-primary px-8 py-4 text-sm font-semibold text-brand-white shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-secondary focus:outline-none focus:ring-4 focus:ring-brand-primary/45 active:translate-y-0 active:scale-95"
             >
-              <Sparkles className="h-5 w-5" aria-hidden="true" />
+              <MessageSquare className="h-5 w-5" aria-hidden="true" />
               {content.ctaLabel}
             </Link>
-            <p className="font-inter text-sm text-brand-muted sm:max-w-xs">
-              {content.helperText}
-            </p>
           </motion.div>
         </motion.div>
 
@@ -69,9 +66,9 @@ export function HeroSection({ content, motionPreset }: HeroSectionProps) {
           className="relative flex justify-center"
         >
           <div className="relative w-full max-w-[440px]">
-            <div className="absolute -inset-6 rounded-[32px] bg-gradient-to-br from-brand-primary/20 via-brand-secondary/20 to-brand-accent/25 blur-2xl" />
+            <div className="absolute -inset-6 rounded-[32px]" />
 
-            <div className="relative overflow-hidden rounded-[32px] border border-brand-secondary/30 bg-brand-primary text-brand-white shadow-2xl">
+            <div className="relative overflow-hidden rounded-[32px] border border-brand-secondary bg-brand-primary text-brand-white shadow-sm shadow-brand-primary">
               <Image
                 src={content.image.src}
                 alt={content.image.alt}
@@ -83,7 +80,7 @@ export function HeroSection({ content, motionPreset }: HeroSectionProps) {
 
               <div className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-[#2a1bcc]/85 via-[#2a1bcc]/35 to-transparent p-8">
                 <p className="font-roboto-mono text-sm font-medium uppercase tracking-[0.3em] text-brand-light/80">
-                  Comercio local �� Omnicanal �� Proximidad
+                  Comercio local · Omnicanal · Proximidad
                 </p>
                 <p className="font-orbitron mt-4 text-2xl font-semibold">
                   Experiencias cohesionadas en todos los canales

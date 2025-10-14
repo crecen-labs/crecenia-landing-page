@@ -33,9 +33,6 @@ export function FeatureGrid({
           transition={{ ...transition, duration: 0.85 }}
           className="flex-1 space-y-5"
         >
-          <span className="font-roboto-mono text-xs uppercase tracking-[0.32em] text-brand-light/80">
-            IA que impulsa tu negocio
-          </span>
           <h2 className="font-orbitron text-3xl font-semibold sm:text-4xl">
             {title}
           </h2>

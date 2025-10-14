@@ -10,10 +10,10 @@ type CaseCardProps = {
 
 export function CaseCard({ study }: CaseCardProps) {
   return (
-    <article className="grid gap-6 rounded-[32px] border border-brand-light bg-brand-white p-8 shadow-md shadow-brand-light transition-transform duration-300 hover:-translate-y-1 hover:shadow-xl md:grid-cols-[1.1fr,0.9fr]">
+    <article className="grid gap-6 rounded-[32px] border border-brand-light bg-brand-white p-8 shadow-sm shadow-brand-light transition-transform duration-300 hover:-translate-y-1 hover:shadow-md hover:shadow-brand-primary md:grid-cols-[1.1fr,0.9fr]">
       <div className="flex flex-col gap-4">
         <span className="font-roboto-mono text-xs uppercase tracking-[0.3em] text-brand-secondary">
-          Caso destacado
+          Caso {study.id}
         </span>
         <h3 className="font-orbitron text-2xl font-semibold text-brand-primary sm:text-3xl">
           {study.title}
@@ -21,6 +21,21 @@ export function CaseCard({ study }: CaseCardProps) {
         <p className="font-inter text-base leading-relaxed text-brand-muted">
           {study.description}
         </p>
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+          {study.metrics.map((metric) => (
+            <div
+              key={metric.description}
+              className="rounded-2xl border border-brand-light bg-brand-light px-4 py-4 shadow-sm shadow-brand-light transition-all duration-300 hover:-translate-y-1.5 hover:shadow-md hover:shadow-brand-primary"
+            >
+              <p className="font-orbitron text-3xl font-semibold text-brand-primary sm:text-4xl">
+                {metric.label}
+              </p>
+              <p className="font-roboto-mono mt-2 text-[0.6rem] uppercase tracking-[0.28em] text-brand-muted">
+                {metric.description}
+              </p>
+            </div>
+          ))}
+        </div>
       </div>
 
       <div className="relative overflow-hidden rounded-[28px] border border-brand-light bg-brand-primary/10 shadow-lg">
