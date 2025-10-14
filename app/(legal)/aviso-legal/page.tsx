@@ -110,7 +110,7 @@ export default function AvisoLegalPage() {
             <h2 className="font-orbitron text-2xl font-semibold text-brand-primary mb-4">7. Protección de Datos</h2>
             <p>
               Para información sobre el tratamiento de datos personales, consulte nuestra{" "}
-              <a href="/privacidad" className="text-brand-primary hover:underline">
+              <a href="/politica-de-privacidad" className="text-brand-primary hover:underline">
                 Política de Privacidad
               </a>
               .

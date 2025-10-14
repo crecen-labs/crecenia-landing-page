@@ -10,7 +10,11 @@ export function useScrollToSection({ behavior = "smooth" }: UseScrollToSectionOp
   return useCallback(
     (sectionId: string) => {
       const section = document.getElementById(sectionId);
-      section?.scrollIntoView({ behavior });
+      if (section) {
+        section.scrollIntoView({ behavior });
+        return true;
+      }
+      return false;
     },
     [behavior],
   );

@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import { motion } from "framer-motion";
 import { Bot } from "lucide-react";
 
+import { GlassPanel } from "@/components/ui/glass-panel";
 import { Button } from "@/components/ui/button";
 import { demoScenarioPoints } from "@/data/demo/demo-scenario-points";
 
@@ -39,7 +40,7 @@ export function DemoHero() {
             <span className="relative">Solicitar tu demo gratuita</span>
           </Button>
           <p className="font-roboto-mono text-xs uppercase tracking-[0.3em] text-brand-primary">
-            Sin costo inicial - Respuesta en menos de 24 h
+            Sin costo inicial · Respuesta en menos de 24 h
           </p>
         </div>
       </motion.div>
@@ -51,7 +52,7 @@ export function DemoHero() {
         transition={{ duration: 0.6, delay: 0.1 }}
         className="relative mx-auto w-full max-w-lg"
       >
-        <div className="relative rounded-[2.5rem] border border-brand-light bg-brand-white p-8 shadow-md shadow-brand-light backdrop-blur">
+        <GlassPanel className="relative p-8">
           <div className="mb-6 flex items-center gap-3">
             <span className="inline-flex h-10 w-10 items-center justify-center rounded-full bg-brand-primary">
               <Bot className="h-5 w-5 text-brand-white" />
@@ -76,14 +77,14 @@ export function DemoHero() {
           </ul>
           <div className="mt-8 rounded-2xl bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent p-5">
             <p className="font-inter text-sm text-brand-light">
-              "Me sorprendió ver la demo configurada con nuestros datos. Salí con un plan claro y
-              tareas concretas para mi equipo."
+              “Me sorprendió ver la demo configurada con nuestros datos. Salí con un plan claro y
+              tareas concretas para mi equipo.”
             </p>
             <p className="mt-3 font-roboto-mono text-xs uppercase tracking-[0.35em] text-brand-light">
               Directora de operaciones · Retail
             </p>
           </div>
-        </div>
+        </GlassPanel>
       </motion.div>
     </div>
   );

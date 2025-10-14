@@ -2,7 +2,7 @@
 
 import { motion, type MotionProps } from "framer-motion";
 
-import { cn } from "@/utils/helpers";
+import { cn } from "@/lib/utils";
 import type { RealEstateJourneyCopy } from "@/data/use-cases/inmobiliaria-y-construccion";
 
 type JourneySectionProps = {

@@ -8,60 +8,50 @@ import type { TeamMember, TeamValue } from "../../../data/types";
 
 const teamMembers: TeamMember[] = [
   {
-    name: "Ana Garcia",
-    role: "CEO y fundadora",
-    bio: "Estratega de negocio con mas de una decada liderando programas de transformacion digital. Conecta la vision de Crecen IA con las necesidades reales de cada cliente.",
-    image: "/professional-woman-ceo.png",
-    socials: [
-      { type: "linkedin", url: "https://www.linkedin.com" },
-      { type: "x", url: "https://x.com" },
-    ],
-  },
-  {
-    name: "Carlos Mendoza",
-    role: "CTO",
-    bio: "Arquitecto de soluciones inteligentes. Disena y supervisa la infraestructura tecnica que sostiene nuestros copilotos y sistemas de automatizacion.",
-    image: "/professional-man-cto-technology.jpg",
+    name: "César Aramis Suárez Orizondo",
+    role: "Director Técnico y Estratégico",
+    bio: "Fundador y mente detrás de Crecen IA. Lidera la visión técnica y creativa de la agencia, integrando inteligencia artificial, automatización y desarrollo web para transformar ideas en soluciones con impacto real en las empresas.",
+    image: "/images/team/cesar-aramis.jpg",
     socials: [
       { type: "linkedin", url: "https://www.linkedin.com" },
       { type: "github", url: "https://github.com" },
     ],
   },
   {
-    name: "Laura Sanchez",
-    role: "Head of Design",
-    bio: "Lidera la experiencia de producto con un enfoque centrado en las personas. Convierte procesos complejos en servicios claros y agradables.",
-    image: "/professional-woman-designer-smiling.jpg",
+    name: "Markus",
+    role: "Desarrollador de Inteligencia Artificial y Automatización",
+    bio: "Especialista en sistemas inteligentes y automatización de procesos. Diseña y entrena los agentes IA que impulsan las soluciones de Crecen IA, conectando herramientas y optimizando flujos repetitivos para cada cliente.",
+    image: "/images/team/markus-ai.jpg",
     socials: [
       { type: "linkedin", url: "https://www.linkedin.com" },
       { type: "x", url: "https://x.com" },
     ],
   },
   {
-    name: "Miguel Torres",
-    role: "Lead AI Engineer",
-    bio: "Especialista en modelos de lenguaje y orquestacion de flujos inteligentes. Garantiza que cada despliegue sea fiable, explicable y seguro.",
-    image: "/professional-engineer.png",
+    name: "Joao",
+    role: "Desarrollador Backend y Gestor Comercial",
+    bio: "Fusiona su conocimiento técnico con un fuerte enfoque comercial. Acompaña a los clientes desde la primera reunión hasta la implementación final, asegurando integraciones fluidas y resultados medibles.",
+    image: "/images/team/joao-backend.jpg",
     socials: [
       { type: "linkedin", url: "https://www.linkedin.com" },
       { type: "github", url: "https://github.com" },
     ],
   },
   {
-    name: "Sofia Ramirez",
-    role: "Head of Marketing",
-    bio: "Disena estrategias omnicanal basadas en datos para llevar las soluciones de Crecen IA a nuevos mercados con enfoque medible.",
-    image: "/professional-woman-marketing.png",
+    name: "Edwin",
+    role: "Diseñador Gráfico e Identidad Visual",
+    bio: "Responsable de la identidad visual de Crecen IA. Diseña materiales gráficos, contenidos para redes y experiencias visuales coherentes con la marca, manteniendo una comunicación atractiva y profesional.",
+    image: "/images/team/edwin-design.jpg",
     socials: [
       { type: "linkedin", url: "https://www.linkedin.com" },
       { type: "x", url: "https://x.com" },
     ],
   },
   {
-    name: "Diego Fernandez",
-    role: "Customer Success Lead",
-    bio: "Acompana a cada cliente en la adopcion de la tecnologia asegurando impacto continuo, soporte proactivo y mejora constante.",
-    image: "/professional-customer-service-man.png",
+    name: "Cristian",
+    role: "Especialista en Marketing Digital y Comunicación",
+    bio: "Estratega de comunicación y marketing. Gestiona la presencia digital de Crecen IA, planifica campañas inteligentes con IA y crea contenido para conectar con las audiencias y potenciar la visibilidad de la marca.",
+    image: "/images/team/cristian-marketing.jpg",
     socials: [
       { type: "linkedin", url: "https://www.linkedin.com" },
       { type: "x", url: "https://x.com" },
@@ -71,17 +61,17 @@ const teamMembers: TeamMember[] = [
 
 const teamValues: TeamValue[] = [
   {
-    title: "Colaboracion real",
-    description: "Facilitamos espacios donde negocio, tecnologia y diseno trabajan juntos desde el primer dia.",
+    title: "Colaboración real",
+    description: "Facilitamos espacios donde negocio, tecnología y diseño trabajan juntos desde el primer día.",
     icon: "handshake",
   },
   {
-    title: "Tecnologia al servicio",
+    title: "Tecnología al servicio",
     description: "Seleccionamos herramientas y modelos que aportan valor tangible sin complejidad innecesaria.",
     icon: "cog",
   },
   {
-    title: "Innovacion accesible",
+    title: "Innovación accesible",
     description: "Traducimos la IA en experiencias claras para que cualquier equipo pueda adoptarla con confianza.",
     icon: "lightbulb",
   },
@@ -98,15 +88,15 @@ export default function EquipoPage() {
       <Header />
       <HeroSection
         title="Nuestro equipo"
-        subtitle="Personas detras de la inteligencia que impulsa la automatizacion"
-        description="Cada iniciativa de Crecen IA nace de un equipo cercano, multidisciplinar y comprometido con el impacto. Creemos en soluciones que combinan estrategia, diseno y tecnologia para generar valor duradero."
+        subtitle="Personas detrás de la inteligencia que impulsa la automatización"
+        description="Cada iniciativa de Crecen IA nace de un equipo cercano, multidisciplinar y comprometido con el impacto. Creemos en soluciones que combinan estrategia, diseño y tecnología para generar valor duradero."
       />
       <TeamGrid members={teamMembers} />
       <ValuesSection values={teamValues} />
       <CTAJoinSection
-        title="Quieres formar parte del equipo?"
+        title="¿Quieres formar parte del equipo?"
         subtitle="Buscamos mentes curiosas que disfruten creando experiencias inteligentes y cercanas. Comparte tu perfil y conversemos."
-        ctaLabel="Contactanos"
+        ctaLabel="Contáctanos"
         ctaHref="/contacto"
       />
       <Footer />

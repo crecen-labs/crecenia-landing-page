@@ -22,6 +22,24 @@ Continue building your app on:
 
 **[https://v0.app/chat/projects/tAA8D34W1Fl](https://v0.app/chat/projects/tAA8D34W1Fl)**
 
+## Configuración de Resend
+
+Los formularios de contacto y solicitud de demo utilizan [Resend](https://resend.com) para enviar notificaciones por correo. Añade las siguientes variables de entorno en tu proyecto (por ejemplo, en `.env.local`):
+
+```env
+RESEND_API_KEY=tu_clave_api_de_resend
+RESEND_FROM_EMAIL=notificaciones@crecenia.com
+# Opcional: por defecto se usa RESEND_FROM_EMAIL si no se define
+RESEND_NOTIFICATION_EMAIL=contacto@crecenia.com
+```
+
+Tras definir las variables, instala las dependencias y levanta el proyecto:
+
+```bash
+pnpm install
+pnpm dev
+```
+
 ## How It Works
 
 1. Create and modify your project using [v0.app](https://v0.app)

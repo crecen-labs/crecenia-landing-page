@@ -38,11 +38,11 @@ export function TeamMemberCard({ member, index }: TeamMemberCardProps) {
 
         <div className="absolute inset-0 flex flex-col justify-end gap-4 p-6 text-brand-white">
           <div className="space-y-2">
-            <h3 className="font-orbitron text-xl font-semibold">{member.name}</h3>
-            <p className="font-roboto-mono text-[0.65rem] uppercase tracking-[0.32em] text-brand-accent/90">
+            <h3 className="font-orbitron text-lg font-semibold">{member.name}</h3>
+            <p className="font-roboto-mono text-[0.6rem] uppercase tracking-[0.32em] text-brand-accent/90">
               {member.role}
             </p>
-            <p className="font-inter text-sm leading-relaxed text-brand-light/80">{member.bio}</p>
+            <p className="font-inter text-xs leading-relaxed text-brand-light/80">{member.bio}</p>
           </div>
 
           {member.socials.length > 0 && (

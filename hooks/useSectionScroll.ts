@@ -2,20 +2,20 @@
 
 import { useRouter } from "next/navigation"
 
+import { useScrollToSection } from "./useScrollToSection"
+
 export function useSectionScroll(isHome: boolean) {
   const router = useRouter()
+  const scrollWithinPage = useScrollToSection()
 
-  const scrollToSection = (sectionId: string) => {
+  return (sectionId: string) => {
     if (isHome) {
-      const section = document.getElementById(sectionId)
-      if (section) {
-        section.scrollIntoView({ behavior: "smooth" })
+      const scrolled = scrollWithinPage(sectionId)
+      if (scrolled) {
         return
       }
     }
+
     router.push(`/#${sectionId}`)
   }
-
-  return scrollToSection
 }
-
