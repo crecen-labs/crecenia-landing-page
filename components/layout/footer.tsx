@@ -58,47 +58,47 @@ export function Footer() {
             <h3 className="font-orbitron text-lg font-bold mb-4">Navegación</h3>
             <nav className="flex flex-col gap-3">
               <Link
-                href="#inicio"
-                className="text-brand-muted hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                href="/#inicio"
+                className="text-brand-white hover:text-brand-muted transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
-                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                <span className="border-b-2 border-transparent hover:border-brand-muted transition-all duration-300">
                   Inicio
                 </span>
               </Link>
               <Link
-                href="#servicios"
-                className="text-brand-muted hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                href="/#servicios"
+                className="text-brand-white hover:text-brand-muted transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
-                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                <span className="border-b-2 border-transparent hover:border-brand-muted transition-all duration-300">
                   Servicios
                 </span>
               </Link>
               <Link
-                href="#casos-de-uso"
-                className="text-brand-muted hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                href="/#casos-de-uso"
+                className="text-brand-white hover:text-brand-muted transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
-                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                <span className="border-b-2 border-transparent hover:border-brand-muted transition-all duration-300">
                   Casos de Uso
                 </span>
               </Link>
               <Link
                 href="/#paquetes"
-                className="text-brand-muted hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                className="text-brand-white hover:text-brand-muted transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
-                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                <span className="border-b-2 border-transparent hover:border-brand-muted transition-all duration-300">
                   Paquetes
                 </span>
               </Link>
               <Link
-                href="#contacto"
-                className="text-brand-muted hover:text-white transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
+                href="/#contacto"
+                className="text-brand-white hover:text-brand-muted transition-colors font-inter text-sm hover:translate-x-1 inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
-                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                <span className="border-b-2 border-transparent hover:border-brand-muted transition-all duration-300">
                   Contacto
                 </span>
               </Link>
@@ -111,29 +111,29 @@ export function Footer() {
             <nav className="flex flex-col gap-3">
               <Link
                 href="/terminos-y-condiciones"
-                className="text-brand-muted hover:text-white hover:translate-x-1 transition-colors font-inter text-sm  inline-block duration-300"
+                className="text-brand-white hover:text-brand-muted hover:translate-x-1 transition-colors font-inter text-sm  inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
-                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                <span className="border-b-2 border-transparent hover:border-brand-muted transition-all duration-300">
                   {" "}
                   Términos y Condiciones
                 </span>
               </Link>
               <Link
                 href="/politica-de-privacidad"
-                className="text-brand-muted hover:text-white hover:translate-x-1 transition-colors font-inter text-sm inline-block duration-300"
+                className="text-brand-white hover:text-brand-muted hover:translate-x-1 transition-colors font-inter text-sm inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
-                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                <span className="border-b-2 border-transparent hover:border-brand-muted transition-all duration-300">
                   Política de Privacidad
                 </span>
               </Link>
               <Link
                 href="/aviso-legal"
-                className="text-brand-muted hover:text-white hover:translate-x-1 transition-colors font-inter text-sm inline-block duration-300"
+                className="text-brand-white hover:text-brand-muted hover:translate-x-1 transition-colors font-inter text-sm inline-block duration-300"
                 style={{ width: "fit-content" }}
               >
-                <span className="border-b-2 border-transparent hover:border-white transition-all duration-300">
+                <span className="border-b-2 border-transparent hover:border-brand-muted transition-all duration-300">
                   Aviso Legal
                 </span>
               </Link>
@@ -146,16 +146,19 @@ export function Footer() {
             <div className="flex flex-col gap-3">
               <a
                 href="mailto:crecenia.agencia@gmail.com"
-                className="flex items-center gap-2 text-brand-muted hover:text-white transition-colors font-inter text-sm group"
+                className="flex items-center gap-2 text-brand-white hover:text-brand-muted transition-colors font-inter text-sm group"
               >
                 <Mail className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
                 <span>crecenia.agencia@gmail.com</span>
               </a>
-              <div className="flex items-center gap-2 text-brand-muted font-inter text-sm">
-                <Phone className="w-4 h-4" />
-                <span>+34 XXX XXX XXX</span>
-              </div>
-              <div className="flex items-center gap-2 text-brand-muted font-inter text-sm">
+              <a
+                href="tel:+34675423776"
+                className="flex items-center gap-2 text-brand-white hover:text-brand-muted transition-colors font-inter text-sm group"
+              >
+                <Phone className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
+                <span>+34 675 42 37 76</span>
+              </a>
+              <div className="flex items-center gap-2 text-brand-white font-inter text-sm">
                 <Clock className="w-4 h-4" />
                 <span>Lun - Jue, 9:30 - 14:30</span>
               </div>
@@ -196,7 +199,7 @@ export function Footer() {
           transition={{ delay: 0.6, duration: 0.5 }}
           className="text-center"
         >
-          <p className="font-inter text-brand-muted text-sm mb-2">
+          <p className="font-inter text-brand-white text-sm mb-2">
             © 2025 CrecenIA. Todos los derechos reservados.
           </p>
         </motion.div>

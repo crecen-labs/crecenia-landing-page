@@ -12,9 +12,6 @@ export function TypingIndicator() {
     >
       <BotAvatar />
       <div className="flex items-center gap-3 rounded-2xl rounded-bl-none border border-brand-accent/30 bg-brand-white px-4 py-3 text-sm text-brand-muted">
-        <span className="font-roboto-mono text-xs uppercase tracking-[0.25em] text-brand-accent">
-          Escribiendo\u2026
-        </span>
         <div className="flex gap-1">
           {[0, 0.2, 0.4].map((delay) => (
             <motion.span

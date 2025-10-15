@@ -8,30 +8,27 @@ import type { TeamMember, TeamValue } from "../../../data/types";
 
 const teamMembers: TeamMember[] = [
   {
-    name: "César Aramis Suárez Orizondo",
+    name: "César Suárez",
     role: "Director Técnico y Estratégico",
-    bio: "Fundador y mente detrás de Crecen IA. Lidera la visión técnica y creativa de la agencia, integrando inteligencia artificial, automatización y desarrollo web para transformar ideas en soluciones con impacto real en las empresas.",
-    image: "/images/team/cesar-aramis.jpg",
+    bio: "Fundador y director técnico de Crecen IA. Une estrategia, automatización y diseño para transformar operaciones en resultados medibles.",
     socials: [
       { type: "linkedin", url: "https://www.linkedin.com" },
       { type: "github", url: "https://github.com" },
     ],
   },
   {
-    name: "Markus",
+    name: "Markus Abramian",
     role: "Desarrollador de Inteligencia Artificial y Automatización",
-    bio: "Especialista en sistemas inteligentes y automatización de procesos. Diseña y entrena los agentes IA que impulsan las soluciones de Crecen IA, conectando herramientas y optimizando flujos repetitivos para cada cliente.",
-    image: "/images/team/markus-ai.jpg",
+    bio: "Especialista en IA aplicada. Diseña agentes que conectan datos, automatizan procesos y personalizan cada interacción.",
     socials: [
       { type: "linkedin", url: "https://www.linkedin.com" },
       { type: "x", url: "https://x.com" },
     ],
   },
   {
-    name: "Joao",
+    name: "Joao Pedro",
     role: "Desarrollador Backend y Gestor Comercial",
-    bio: "Fusiona su conocimiento técnico con un fuerte enfoque comercial. Acompaña a los clientes desde la primera reunión hasta la implementación final, asegurando integraciones fluidas y resultados medibles.",
-    image: "/images/team/joao-backend.jpg",
+    bio: "Desarrollador backend con foco comercial. Acompaña a los clientes desde la detección de necesidades hasta la integración definitiva.",
     socials: [
       { type: "linkedin", url: "https://www.linkedin.com" },
       { type: "github", url: "https://github.com" },
@@ -40,18 +37,16 @@ const teamMembers: TeamMember[] = [
   {
     name: "Edwin",
     role: "Diseñador Gráfico e Identidad Visual",
-    bio: "Responsable de la identidad visual de Crecen IA. Diseña materiales gráficos, contenidos para redes y experiencias visuales coherentes con la marca, manteniendo una comunicación atractiva y profesional.",
-    image: "/images/team/edwin-design.jpg",
+    bio: "Diseñador responsable de la identidad visual y las experiencias digitales. Garantiza consistencia en cada punto de contacto.",
     socials: [
       { type: "linkedin", url: "https://www.linkedin.com" },
       { type: "x", url: "https://x.com" },
     ],
   },
   {
-    name: "Cristian",
+    name: "Cristian Méndez",
     role: "Especialista en Marketing Digital y Comunicación",
-    bio: "Estratega de comunicación y marketing. Gestiona la presencia digital de Crecen IA, planifica campañas inteligentes con IA y crea contenido para conectar con las audiencias y potenciar la visibilidad de la marca.",
-    image: "/images/team/cristian-marketing.jpg",
+    bio: "Estratega de marketing digital. Construye campañas y contenidos que amplifican la voz de Crecen IA en todos los canales.",
     socials: [
       { type: "linkedin", url: "https://www.linkedin.com" },
       { type: "x", url: "https://x.com" },

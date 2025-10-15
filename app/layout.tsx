@@ -5,6 +5,8 @@ import { Suspense } from "react";
 import { orbitron, robotoMono, inter } from "@/data/fonts";
 
 import "./globals.css";
+import { PageTransition } from "@/components/layout/page-transition";
+import { FloatingActions } from "@/components/layout/floating-actions";
 
 export const metadata: Metadata = {
   title:
@@ -42,7 +44,10 @@ export default function RootLayout({
       <body
         className={`${orbitron.variable} ${robotoMono.variable} ${inter.variable} font-inter antialiased`}
       >
-        <Suspense fallback={null}>{children}</Suspense>
+        <Suspense fallback={null}>
+          <PageTransition>{children}</PageTransition>
+        </Suspense>
+        <FloatingActions />
         <Analytics />
       </body>
     </html>

@@ -6,5 +6,7 @@ export type PackagePlan = {
   note: string;
   benefits: readonly string[];
   ctaLabel: string;
+  ctaHref?: string;
+  ctaDisabled?: boolean;
   popular?: boolean;
 };

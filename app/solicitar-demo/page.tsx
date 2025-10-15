@@ -14,7 +14,7 @@ export const metadata = {
 
 export default function SolicitarDemoPage() {
   return (
-    <main className="min-h-screen bg-gradient-to-b from-brand-light via-brand-light to-white">
+    <main className="min-h-screen bg-brand-white">
       <Header />
       <section className="relative overflow-hidden py-28 px-4 sm:pb-32">
 

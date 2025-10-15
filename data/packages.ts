@@ -15,6 +15,7 @@ export const packages: readonly PackagePlan[] = [
       "Panel de control con métricas esenciales.",
     ],
     ctaLabel: "Comenzar prueba gratis",
+    ctaHref: "/solicitar-demo",
   },
   {
     name: "Paquete Standard",
@@ -29,7 +30,8 @@ export const packages: readonly PackagePlan[] = [
       "Campañas inteligentes basadas en hábitos reales.",
       "Soporte proactivo y optimizaciones mensuales.",
     ],
-    ctaLabel: "Agendar demostración",
+    ctaLabel: "Demo (próximamente)",
+    ctaDisabled: true,
     popular: true,
   },
   {
@@ -46,5 +48,6 @@ export const packages: readonly PackagePlan[] = [
       "Equipo dedicado para evolución continua.",
     ],
     ctaLabel: "Diseñar plan a medida",
+    ctaHref: "/#contacto",
   },
 ];

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import type { MotionValue } from "framer-motion";
 
-import { useCases } from "@/data/use-cases";
+import { useCases } from "@/data/use-cases/use-cases";
 
 import { UseCaseCard } from "./use-case-card";
 

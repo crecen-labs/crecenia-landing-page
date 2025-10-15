@@ -2,9 +2,9 @@ export type TeamMember = {
   name: string;
   role: string;
   bio: string;
-  image: string;
+  image?: string | null;
   socials: {
-    type: "linkedin" | "github" | "x";
+    type: "linkedin" | "github" | "instagram" | "x";
     url: string;
   }[];
 };

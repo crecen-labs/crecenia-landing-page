@@ -32,7 +32,7 @@ export function TeamGrid({ members }: TeamGridProps) {
           </p>
         </motion.div>
 
-        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-3">
+        <div className="grid gap-10 md:grid-cols-2">
           {members.map((member, index) => (
             <TeamMemberCard key={member.name} member={member} index={index} />
           ))}

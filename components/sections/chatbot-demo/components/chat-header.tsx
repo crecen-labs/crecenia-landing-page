@@ -14,7 +14,7 @@ export function ChatHeader() {
       </div>
       <div>
         <h3 className="font-roboto-mono text-white font-semibold text-base">
-          CrecenIA
+          Crecen IA
         </h3>
         <div className="flex items-center gap-2">
           <span className="inline-block w-2 h-2 rounded-full bg-green-500 align-middle" />

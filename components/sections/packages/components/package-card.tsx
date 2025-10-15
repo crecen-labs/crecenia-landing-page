@@ -1,6 +1,6 @@
 import { motion } from "framer-motion";
 import { Check } from "lucide-react";
-
+import Link from "next/link";
 import type { BillingCycle } from "@/types/packages/billing-cycle";
 import type { PackagePlan } from "@/types/packages/package-plan";
 import { Card } from "@/components/ui/card";
@@ -16,6 +16,15 @@ export function PackageCard({ plan, billingCycle, index }: PackageCardProps) {
   const price = billingCycle === "monthly" ? plan.monthlyPrice : plan.yearlyPrice;
   const priceCaption = billingCycle === "monthly" ? "Por mes" : "Por año";
   const isPopular = Boolean(plan.popular);
+  const isDisabled = plan.ctaDisabled || !plan.ctaHref;
+  const buttonBaseClasses =
+    "mt-auto rounded-full py-5 font-roboto-mono text-base transition-all";
+  const enabledClasses = isPopular
+    ? "bg-white text-brand-primary hover:bg-brand-light hover:scale-110"
+    : "bg-brand-primary text-white hover:bg-brand-secondary hover:scale-105";
+  const disabledClasses = isPopular
+    ? "bg-white/60 text-brand-primary/60"
+    : "bg-brand-primary/70 text-white/80";
 
   return (
     <motion.div
@@ -90,13 +99,19 @@ export function PackageCard({ plan, billingCycle, index }: PackageCardProps) {
 
           <Button
             size="lg"
-            className={`mt-auto rounded-full py-5 font-roboto-mono text-base transition-all ${
-              isPopular
-                ? "bg-white text-brand-primary hover:bg-brand-light hover:scale-110"
-                : "bg-brand-primary text-white hover:bg-brand-secondary hover:scale-105"
+            disabled={isDisabled}
+            className={`${buttonBaseClasses} ${
+              isDisabled ? disabledClasses : enabledClasses
             }`}
+            asChild={!isDisabled}
           >
-            {plan.ctaLabel}
+            {isDisabled ? (
+              <span>{plan.ctaLabel}</span>
+            ) : (
+              <Link href={plan.ctaHref!} rel="noopener noreferrer">
+                {plan.ctaLabel}
+              </Link>
+            )}
           </Button>
         </div>
       </Card>
