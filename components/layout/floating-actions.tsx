@@ -68,21 +68,21 @@ export function FloatingActions() {
                   href={whatsappLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="group inline-flex items-center gap-3 rounded-full border border-brand-primary/40 bg-white px-4 py-2 text-sm font-medium text-brand-primary shadow-md shadow-brand-primary/20 transition-colors duration-200 hover:border-brand-primary hover:text-brand-secondary"
+                  className="group inline-flex items-center gap-3 rounded-full border border-brand-primary/40 bg-white px-3 py-2 text-sm font-medium text-brand-primary shadow-md shadow-brand-primary/20 transition-colors duration-200 hover:border-brand-primary hover:text-brand-secondary"
                   whileHover={{ x: -2 }}
                 >
                   <MessageCircle className="h-4 w-4" />
-                  <span>Hablar por WhatsApp</span>
+                  <span className="sr-only sm:not-sr-only sm:inline">Hablar por WhatsApp</span>
                 </motion.a>
 
                 <motion.button
                   type="button"
                   disabled
                   title="Opciones de agenda disponibles próximamente"
-                  className="inline-flex items-center gap-3 rounded-full border border-brand-primary/20 bg-white px-4 py-2 text-sm font-medium text-brand-primary/70 shadow-md shadow-brand-primary/10 transition-opacity duration-200 disabled:cursor-not-allowed"
+                  className="inline-flex items-center gap-3 rounded-full border border-brand-primary/20 bg-white px-3 py-2 text-sm font-medium text-brand-primary/70 shadow-md shadow-brand-primary/10 transition-opacity duration-200 disabled:cursor-not-allowed"
                 >
                   <CalendarClock className="h-4 w-4" />
-                  <span>Agendar llamada (próximamente)</span>
+                  <span className="sr-only sm:not-sr-only sm:inline">Agendar llamada (próximamente)</span>
                 </motion.button>
               </motion.div>
             )}
@@ -101,22 +101,12 @@ export function FloatingActions() {
             <motion.button
               type="button"
               onClick={toggleMenu}
-              className="inline-flex h-12 items-center gap-3 rounded-full bg-white px-4 text-sm font-semibold text-brand-primary shadow-lg shadow-brand-primary/30 transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-brand-primary/25"
+              className="inline-flex h-12 w-12 items-center justify-center rounded-full bg-white text-brand-primary shadow-lg shadow-brand-primary/30 transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-brand-primary/25"
               aria-expanded={menuOpen}
               aria-label={menuOpen ? "Cerrar acciones rápidas" : "Abrir acciones rápidas"}
               whileTap={{ scale: 0.97 }}
             >
-              {menuOpen ? (
-                <>
-                  <X className="h-5 w-5" />
-                  <span className="pr-1">Cerrar</span>
-                </>
-              ) : (
-                <>
-                  <Phone className="h-5 w-5" />
-                  <span className="pr-1">Contactar</span>
-                </>
-              )}
+              {menuOpen ? <X className="h-5 w-5" /> : <Phone className="h-5 w-5" />}
             </motion.button>
           </div>
         </motion.div>
