@@ -22,7 +22,7 @@ export default function EquipoPage() {
         title="¿Quieres formar parte del equipo?"
         subtitle="Buscamos mentes curiosas que disfruten creando experiencias inteligentes y cercanas. Comparte tu perfil y conversemos."
         ctaLabel="Contáctanos"
-        ctaHref="#contacto"
+        ctaHref="/#contacto"
       />
       <Footer />
     </main>

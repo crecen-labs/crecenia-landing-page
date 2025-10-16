@@ -23,11 +23,11 @@ export function CTAJoinSection({ title, subtitle, ctaLabel, ctaHref }: CTAJoinSe
           className="space-y-6"
         >
           <h2 className="font-orbitron text-3xl font-semibold text-brand-white sm:text-4xl">{title}</h2>
-          <p className="font-inter text-base leading-relaxed text-brand-light/90 md:text-lg">{subtitle}</p>
+          <p className="font-inter text-base leading-relaxed text-brand-muted md:text-lg">{subtitle}</p>
           <Button
             asChild
             size="lg"
-            className="font-roboto-mono rounded-full bg-brand-white px-8 py-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand-primary transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-accent hover:text-brand-white focus:outline-none focus:ring-4 focus:ring-brand-primary/50 active:translate-y-0 active:scale-95"
+            className="font-roboto-mono rounded-full bg-brand-white px-8 py-6 text-sm font-semibold uppercase tracking-[0.2em] text-brand-primary transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-accent hover:text-brand-white focus:outline-none focus:ring-4 focus:ring-brand-primary active:translate-y-0 active:scale-95"
           >
             <Link href={ctaHref}>{ctaLabel}</Link>
           </Button>

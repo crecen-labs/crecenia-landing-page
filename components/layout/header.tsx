@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -10,6 +10,7 @@ import Image from "next/image";
 import { useSectionScroll } from "@/hooks/useSectionScroll";
 import { useHeaderVisibility } from "@/hooks/useHeaderVisibility";
 import { useHeaderTheme } from "@/hooks/useHeaderTheme";
+import { cn } from "@/lib/utils";
 
 export function Header() {
   const pathname = usePathname();
@@ -18,14 +19,37 @@ export function Header() {
   const [showHeader, setShowHeader] = useState(() => !isHome);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
-  const [mobileExpandedMenu, setMobileExpandedMenu] = useState<string | null>(
-    null
-  );
+  const [mobileExpandedMenu, setMobileExpandedMenu] = useState<string | null>(null);
+  const originalBodyOverflow = useRef<string | null>(null);
   // Derived values
   const scrollTo = useSectionScroll(isHome);
   const computedShow = useHeaderVisibility(isHome);
   useEffect(() => setShowHeader(computedShow), [computedShow]);
   const theme = useHeaderTheme(72);
+  const isDarkTheme = theme === "dark";
+
+  useEffect(() => {
+    if (typeof document === "undefined") {
+      return;
+    }
+
+    if (isMobileMenuOpen) {
+      if (originalBodyOverflow.current === null) {
+        originalBodyOverflow.current = document.body.style.overflow;
+      }
+      document.body.style.overflow = "hidden";
+    } else if (originalBodyOverflow.current !== null) {
+      document.body.style.overflow = originalBodyOverflow.current;
+      originalBodyOverflow.current = null;
+    }
+
+    return () => {
+      if (originalBodyOverflow.current !== null) {
+        document.body.style.overflow = originalBodyOverflow.current;
+        originalBodyOverflow.current = null;
+      }
+    };
+  }, [isMobileMenuOpen]);
 
   const handleNavClick = (sectionId: string) => {
     scrollTo(sectionId);
@@ -203,7 +227,10 @@ export function Header() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.4, ease: "easeOut" }}
-            className="md:hidden fixed top-0 left-0 right-0 z-50 bg-white/10 backdrop-blur-xl border-b border-white/20 shadow-lg"
+            className={cn(
+              "md:hidden fixed top-0 left-0 right-0 z-50 backdrop-blur-xl border-b shadow-lg transition-colors duration-200",
+              isDarkTheme ? "bg-slate-950/70 border-white/15" : "bg-white/90 border-brand-primary/10",
+            )}
           >
             <div className="flex items-center justify-between px-4 py-3">
               {/* Logo */}
@@ -223,7 +250,11 @@ export function Header() {
               {/* Hamburger Menu Button */}
               <motion.button
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-                className="p-2 text-brand-primary"
+                className={cn(
+                  "p-2 transition-colors duration-200",
+                  isDarkTheme ? "text-white" : "text-brand-primary",
+                )}
+                aria-label={isMobileMenuOpen ? "Cerrar menú de navegación" : "Abrir menú de navegación"}
                 whileTap={{ scale: 0.95 }}
               >
                 {isMobileMenuOpen ? (
@@ -242,9 +273,17 @@ export function Header() {
                   animate={{ height: "auto", opacity: 1 }}
                   exit={{ height: 0, opacity: 0 }}
                   transition={{ duration: 0.3, ease: "easeInOut" }}
-                  className="overflow-hidden bg-white/95 backdrop-blur-xl border-t border-white/20"
+                  className={cn(
+                    "overflow-hidden border-t backdrop-blur-xl transition-colors duration-200",
+                    isDarkTheme ? "bg-slate-950/90 border-white/15" : "bg-white/95 border-white/20",
+                  )}
                 >
-                  <nav className="py-2">
+                  <nav
+                    className={cn(
+                      "max-h-[calc(100vh-88px)] overflow-y-auto px-3 py-2",
+                      isDarkTheme ? "text-white" : "text-gray-900",
+                    )}
+                  >
                     {navData.map((item, index) => (
                       <div key={item.id}>
                         {item.type === "scroll" ? (
@@ -253,7 +292,12 @@ export function Header() {
                             animate={{ opacity: 1, x: 0 }}
                             transition={{ delay: index * 0.05 }}
                             onClick={() => handleNavClick(item.id)}
-                            className="w-full flex items-center gap-4 px-6 py-4 text-left text-gray-800 hover:bg-brand-primary/10 hover:text-brand-primary active:bg-brand-primary/20 transition-all duration-200"
+                            className={cn(
+                              "w-full flex items-center gap-4 px-6 py-4 text-left font-inter font-medium transition-all duration-200",
+                              isDarkTheme
+                                ? "text-white hover:bg-white/10 hover:text-brand-secondary active:bg-white/15"
+                                : "text-gray-800 hover:bg-brand-primary/10 hover:text-brand-primary active:bg-brand-primary/20",
+                            )}
                             whileTap={{ scale: 0.98 }}
                           >
                             <span className="font-inter font-medium">
@@ -274,17 +318,23 @@ export function Header() {
                                     : item.id
                                 )
                               }
-                              className="w-full flex items-center justify-between px-6 py-4 text-left text-gray-800 hover:bg-brand-primary/10 hover:text-brand-primary transition-all duration-200"
+                              className={cn(
+                                "w-full flex items-center justify-between px-6 py-4 text-left font-inter font-medium transition-all duration-200",
+                                isDarkTheme
+                                  ? "text-white hover:bg-white/10 hover:text-brand-secondary"
+                                  : "text-gray-800 hover:bg-brand-primary/10 hover:text-brand-primary",
+                              )}
                               whileTap={{ scale: 0.98 }}
                             >
                               <span className="font-inter font-medium">
                                 {item.label}
                               </span>
                               <ChevronDown
-                                className={`w-5 h-5 transition-transform duration-200 ${mobileExpandedMenu === item.id
-                                    ? "rotate-180"
-                                    : ""
-                                  }`}
+                                className={cn(
+                                  "w-5 h-5 transition-transform duration-200",
+                                  mobileExpandedMenu === item.id ? "rotate-180" : "",
+                                  isDarkTheme ? "text-white" : "text-brand-primary",
+                                )}
                               />
                             </motion.button>
 
@@ -310,10 +360,20 @@ export function Header() {
                                             onClick={() =>
                                               setIsMobileMenuOpen(false)
                                             }
-                                            className="w-full flex items-center gap-3 px-10 py-3 text-left text-gray-700 hover:bg-brand-primary/10 hover:text-brand-primary transition-all duration-200 cursor-pointer"
+                                            className={cn(
+                                              "w-full flex items-center gap-3 px-10 py-3 text-left transition-all duration-200 cursor-pointer",
+                                              isDarkTheme
+                                                ? "text-white hover:bg-white/10 hover:text-brand-secondary"
+                                                : "text-gray-700 hover:bg-brand-primary/10 hover:text-brand-primary",
+                                            )}
                                             whileTap={{ scale: 0.98 }}
                                           >
-                                            <Icon className="w-4 h-4 text-brand-primary" />
+                                            <Icon
+                                              className={cn(
+                                                "w-4 h-4",
+                                                isDarkTheme ? "text-brand-secondary" : "text-brand-primary",
+                                              )}
+                                            />
                                             <span className="font-inter text-sm">
                                               {subItem.label}
                                             </span>
@@ -340,7 +400,12 @@ export function Header() {
                         setActiveDropdown(null);
                         setMobileExpandedMenu(null);
                       }}
-                      className="w-full mx-6 my-4 px-6 py-3 bg-brand-primary text-white font-inter font-semibold text-sm rounded-lg"
+                      className={cn(
+                        "mx-auto my-4 w-full max-w-sm rounded-full px-6 py-3 font-inter font-semibold text-base transition-colors duration-200",
+                        isDarkTheme
+                          ? "bg-white text-brand-primary hover:bg-white/90"
+                          : "bg-brand-primary text-white hover:bg-brand-primary/90",
+                      )}
                       whileTap={{ scale: 0.98 }}
                     >
                       Solicita tu demo
