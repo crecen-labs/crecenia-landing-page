@@ -7,6 +7,7 @@ export const packages: readonly PackagePlan[] = [
       "Ideal para pequeñas empresas que inician su transformación digital con IA.",
     monthlyPrice: "€299",
     yearlyPrice: "€2.990",
+    upfrontPrice: "€2.990",
     note: "Soporte básico y actualizaciones regulares.",
     benefits: [
       "Chatbots para web y redes sociales.",
@@ -23,6 +24,7 @@ export const packages: readonly PackagePlan[] = [
       "Nuestro plan más elegido para escalar atención y marketing sin complicaciones.",
     monthlyPrice: "€549",
     yearlyPrice: "€5.490",
+    upfrontPrice: "€5.490",
     note: "Resultados visibles desde el primer mes.",
     benefits: [
       "Chatbots multicanal con experiencias personalizadas.",
@@ -40,6 +42,7 @@ export const packages: readonly PackagePlan[] = [
       "La solución integral para operaciones de alto volumen con IA dedicada.",
     monthlyPrice: "€849",
     yearlyPrice: "€8.490",
+    upfrontPrice: "€8.490",
     note: "Consultor senior y soporte 24/7 incluidos.",
     benefits: [
       "Experiencias conversacionales diseñadas a medida.",

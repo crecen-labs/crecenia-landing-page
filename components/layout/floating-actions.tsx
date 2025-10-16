@@ -12,10 +12,32 @@ export function FloatingActions() {
   const isHome = pathname === "/";
   const isVisible = useHeaderVisibility(isHome);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [isHidden, setIsHidden] = useState(true);
 
   useEffect(() => {
     setMenuOpen(false);
   }, [pathname]);
+
+  useEffect(() => {
+    if (typeof document === "undefined") {
+      return;
+    }
+
+    const updateHiddenState = () => {
+      const hidden = document.body.dataset.hideFloatingActions === "true";
+      setIsHidden(hidden);
+    };
+
+    updateHiddenState();
+
+    const observer = new MutationObserver(updateHiddenState);
+    observer.observe(document.body, {
+      attributes: true,
+      attributeFilter: ["data-hide-floating-actions"],
+    });
+
+    return () => observer.disconnect();
+  }, []);
 
   const handleScrollToTop = () => {
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -25,7 +47,7 @@ export function FloatingActions() {
 
   return (
     <AnimatePresence>
-      {isVisible && (
+      {isVisible && !isHidden && (
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}

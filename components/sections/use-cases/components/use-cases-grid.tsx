@@ -29,6 +29,10 @@ export function UseCasesGrid({ gridOpacity, gridY, cardParallax }: UseCasesGridP
             image={item.image}
             priority={index === 0}
             parallaxY={parallaxY}
+            tagLabel={item.tagLabel}
+            tagClasses={item.tagClasses}
+            overlayClasses={item.overlayClasses}
+            disabled={item.disabled}
           />
         );
       })}

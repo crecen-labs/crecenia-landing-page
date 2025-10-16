@@ -71,7 +71,7 @@ export function HeroSection({ content, motionPreset }: HeroSectionProps) {
             {content.description}
           </p>
 
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-end">
+          <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:justify-end">
             <Link
               href={content.cta.href}
               className="font-roboto-mono inline-flex items-center gap-3 rounded-full bg-brand-light px-8 py-4 text-base font-semibold text-brand-primary shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-brand-accent hover:text-brand-light focus:outline-none focus:ring-4 focus:ring-brand-primary/50 active:translate-y-0 active:scale-95"

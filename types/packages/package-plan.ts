@@ -3,6 +3,7 @@ export type PackagePlan = {
   description: string;
   monthlyPrice: string;
   yearlyPrice: string;
+  upfrontPrice?: string;
   note: string;
   benefits: readonly string[];
   ctaLabel: string;

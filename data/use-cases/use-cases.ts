@@ -24,5 +24,9 @@ export const useCases: UseCases = [
     link: "/casos/ocio-y-entretenimiento",
     caption: "Eventos llenos gracias a segmentación inteligente.",
     image: "/images/use-cases/ocio.jpg",
+    tagLabel: "Coming Soon",
+    tagClasses: "text-purple-200/80 drop-shadow-[0_0_12px_rgba(192,132,252,0.5)]",
+    overlayClasses: "bg-brand-secondary opacity-80",
+    disabled: true,
   },
 ];

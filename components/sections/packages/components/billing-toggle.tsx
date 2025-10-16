@@ -26,6 +26,11 @@ export function BillingToggle({ billingCycle, onChange }: BillingToggleProps) {
         label="Facturación anual"
         onClick={() => onChange("yearly")}
       />
+      <ToggleButton
+        active={billingCycle === "upfront"}
+        label="Pago inmediato"
+        onClick={() => onChange("upfront")}
+      />
     </motion.div>
   );
 }

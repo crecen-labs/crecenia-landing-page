@@ -13,8 +13,18 @@ interface PackageCardProps {
 }
 
 export function PackageCard({ plan, billingCycle, index }: PackageCardProps) {
-  const price = billingCycle === "monthly" ? plan.monthlyPrice : plan.yearlyPrice;
-  const priceCaption = billingCycle === "monthly" ? "Por mes" : "Por año";
+  const price =
+    billingCycle === "monthly"
+      ? plan.monthlyPrice
+      : billingCycle === "yearly"
+        ? plan.yearlyPrice
+        : plan.upfrontPrice ?? plan.yearlyPrice;
+  const priceCaption =
+    billingCycle === "monthly"
+      ? "Por mes"
+      : billingCycle === "yearly"
+        ? "Por año"
+        : "Pago inmediato";
   const isPopular = Boolean(plan.popular);
   const isDisabled = plan.ctaDisabled || !plan.ctaHref;
   const buttonBaseClasses =
@@ -60,11 +70,18 @@ export function PackageCard({ plan, billingCycle, index }: PackageCardProps) {
               </h3>
             </div>
             <div
-              className={`rounded-xl px-4 py-2 text-xl font-bold ${
+              className={`flex flex-col items-end gap-1 rounded-xl px-4 py-2 ${
                 isPopular ? "bg-white/20 text-white" : "bg-brand-primary/10 text-brand-primary"
               }`}
             >
-              {price}
+              <span className="text-xl font-bold">{price}</span>
+              <span
+                className={`text-xs font-medium ${
+                  isPopular ? "text-white/80" : "text-brand-primary/80"
+                }`}
+              >
+                Negociable
+              </span>
             </div>
           </div>
 

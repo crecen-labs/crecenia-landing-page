@@ -1,9 +1,9 @@
 import { Instagram, Linkedin, Music2 } from "lucide-react";
 
 export const contactInfo = {
-  email: "crecenia.agencia@gmail.com",
+  email: "crecenia.contact@gmail.com",
   phone: "+34 675 42 37 76",
-  schedule: "Lunes a Jueves · 9:30 - 14:30",
+  schedule: "Lunes a Jueves · 9:00 - 14:00",
 };
 
 export const socialLinks = [

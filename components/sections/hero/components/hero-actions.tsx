@@ -28,9 +28,9 @@ export function HeroActions({ onDiscover }: HeroActionsProps) {
       </Button>
 
       <Button
-        onClick={onDiscover}
-        size="lg"
         variant="outline"
+        size="lg"
+        onClick={onDiscover}
         className="group rounded-full border-2 border-white bg-transparent px-8 py-6 font-inter text-lg font-medium text-white backdrop-blur-sm transition-all duration-300 hover:scale-105 hover:border-brand-primary hover:text-brand-primary"
       >
         Descubre cómo funciona

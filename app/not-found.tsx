@@ -1,7 +1,17 @@
+"use client";
+
+import { useEffect } from "react";
 import Link from "next/link";
 import { ArrowLeft, Compass } from "lucide-react";
 
 export default function NotFound() {
+  useEffect(() => {
+    document.body.dataset.hideFloatingActions = "true";
+    return () => {
+      delete document.body.dataset.hideFloatingActions;
+    };
+  }, []);
+
   return (
     <main className="relative flex min-h-screen items-center justify-center bg-gradient-to-br from-brand-light via-white to-brand-primary px-6 py-24 sm:px-10">
       <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
@@ -26,7 +36,7 @@ export default function NotFound() {
           Regresa al inicio o explora nuestros servicios para continuar.
         </p>
 
-        <div className="mt-12 flex flex-col gap-5 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center gap-5 sm:flex-row">
           <Link
             href="/"
             className="inline-flex items-center justify-center gap-3 rounded-xl border border-brand-primary bg-brand-primary px-8 py-4 font-inter text-base font-semibold text-white shadow-sm shadow-brand-primary transition-transform duration-200 hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-brand-primary focus:ring-offset-2"

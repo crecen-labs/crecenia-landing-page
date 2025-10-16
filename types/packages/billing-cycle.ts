@@ -1,1 +1,1 @@
-export type BillingCycle = "monthly" | "yearly";
+export type BillingCycle = "monthly" | "yearly" | "upfront";

@@ -88,13 +88,13 @@ function SubmitButton() {
   const disabled = isSubmitting;
 
   return (
-    <Button
+    <button
       type="submit"
       disabled={disabled}
-      className="group/button relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-brand-primary px-8 py-4 font-roboto-mono text-xs uppercase tracking-[0.35em] text-white shadow-md shadow-brand-muted transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_28px_64px_rgba(61,43,255,0.32)] disabled:cursor-not-allowed disabled:opacity-60"
+      className="group/button relative inline-flex items-center justify-center gap-3 overflow-hidden rounded-full bg-brand-primary px-8 py-4 font-roboto-mono text-xs uppercase tracking-[0.35em] text-white shadow-md shadow-brand-muted transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_12px_15px_rgba(61,43,255,0.32)] disabled:cursor-not-allowed disabled:opacity-60"
     >
       <span className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover/button:opacity-100 bg-[radial-gradient(circle_at_center,rgba(125,85,255,0.15),transparent_60%)]" />
       <span>{isSubmitting ? "Enviando..." : "Enviar mensaje"}</span>
-    </Button>
+    </button>
   );
 }

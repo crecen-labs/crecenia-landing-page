@@ -130,13 +130,13 @@ function SubmitButton() {
   const { pending } = useFormStatus();
 
   return (
-    <Button
+    <button
       type="submit"
       disabled={pending}
       className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-brand-primary px-8 py-4 font-inter text-sm font-semibold text-white shadow-[0_22px_44px_rgba(61,43,255,0.2)] transition-transform duration-300 hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60"
     >
       <span className="absolute inset-0 bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       <span className="relative">{pending ? "Enviando..." : "Recibir mi demo gratuita"}</span>
-    </Button>
+    </button>
   );
 }

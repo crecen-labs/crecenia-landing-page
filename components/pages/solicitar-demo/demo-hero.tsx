@@ -28,10 +28,9 @@ export function DemoHero() {
           Diseñamos una experiencia a medida para que pruebes, sin compromiso, cómo automatizamos tu
           primer proceso y generamos valor tangible desde el día uno.
         </p>
-        <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+        <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-center">
           <Button
             onClick={scrollToForm}
-            size="lg"
             className="group relative inline-flex items-center justify-center overflow-hidden rounded-full bg-brand-primary px-8 py-6 font-inter text-base font-semibold text-white transition-transform duration-300 hover:-translate-y-1"
           >
             <span className="absolute inset-0 bg-gradient-to-r from-brand-primary via-brand-secondary to-brand-accent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />

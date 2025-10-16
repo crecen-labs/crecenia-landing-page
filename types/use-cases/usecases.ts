@@ -3,4 +3,9 @@ export type UseCases = {
   link: string;
   caption: string;
   image: string;
+  tagLabel?: string;
+  tagClasses?: string;
+  overlayClasses?: string;
+  disabled?: boolean;
 }[];
+

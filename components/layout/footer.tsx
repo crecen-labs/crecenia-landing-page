@@ -131,11 +131,11 @@ export function Footer() {
             <h3 className="font-orbitron text-lg font-bold mb-4">Contacto</h3>
             <div className="flex flex-col gap-3">
               <a
-                href="mailto:crecenia.agencia@gmail.com"
+                href="mailto:creceia.contact@gmail.com"
                 className="flex items-center gap-2 text-brand-white hover:text-brand-muted transition-colors font-inter text-sm group"
               >
                 <Mail className="w-4 h-4 group-hover:scale-110 transition-transform duration-300" />
-                <span>crecenia.agencia@gmail.com</span>
+                <span>crecenia.contact@gmail.com</span>
               </a>
               <a
                 href="tel:+34675423776"
@@ -146,7 +146,7 @@ export function Footer() {
               </a>
               <div className="flex items-center gap-2 text-brand-white font-inter text-sm">
                 <Clock className="w-4 h-4" />
-                <span>Lun - Jue, 9:30 - 14:30</span>
+                <span>Lun - Jue, 9:00 - 14:00</span>
               </div>
             </div>
           </motion.div>

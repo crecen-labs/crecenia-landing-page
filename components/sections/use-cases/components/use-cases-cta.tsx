@@ -10,7 +10,7 @@ export function UseCasesCTA() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, margin: "-10%" }}
         transition={{ duration: 0.7, ease: "easeOut" }}
-        className="mx-auto flex max-w-4xl flex-col items-center gap-6 rounded-[32px] bg-brand-white px-8 py-16 text-center shadow-sm shadow-brand-primary sm:px-16 lg:gap-10 lg:px-24"
+        className="mx-auto flex max-w-4xl flex-col items-center gap-6 rounded-[32px] bg-brand-white border border-brand-light px-8 py-16 text-center shadow-sm shadow-brand-light sm:px-16 lg:gap-10 lg:px-24"
       >
         <h2 className="font-orbitron text-3xl font-semibold text-brand-primary sm:text-4xl">
           ¿Y si tu negocio fuera el siguiente en automatizarse con IA?
