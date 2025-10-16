@@ -22,7 +22,7 @@ export function AboutHeader() {
         ¿Quiénes somos?
       </h2>
       <div className="w-32 h-1 bg-brand-primary mx-auto mb-6" />
-      <p className="font-inter text-lg md:text-xl text-brand-secondary max-w-2xl mx-auto leading-relaxed">
+      <p className="font-inter text-lg md:text-xl text-brand-muted max-w-2xl mx-auto leading-relaxed">
         Conoce la historia, misión y valores que nos inspiran a fusionar
         talento humano con inteligencia artificial para crear experiencias
         memorables.

@@ -4,7 +4,7 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { navItems as navData } from "@/data/nav";
+import { navItems } from "@/config/navigation";
 import { Menu, X, ChevronDown } from "lucide-react";
 import Image from "next/image";
 import { useSectionScroll } from "@/hooks/useSectionScroll";
@@ -46,6 +46,8 @@ export function Header() {
       setMobileExpandedMenu(null);
     }
   };
+
+  const navData = navItems;
 
   const navLinkClass =
     theme === "dark"

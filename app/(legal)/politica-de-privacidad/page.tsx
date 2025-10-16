@@ -36,7 +36,7 @@ export default function PrivacidadPage() {
             <p>
               <strong>Identidad:</strong> CrecenIA
               <br />
-              <strong>Email:</strong> info@crecenia.com
+              <strong>Email:</strong> crecenia.contact@gmail.com
               <br />
               <strong>Ubicación:</strong> Canarias, España
             </p>
@@ -196,8 +196,8 @@ export default function PrivacidadPage() {
             <p>Para cualquier consulta sobre esta Política de Privacidad o el tratamiento de sus datos:</p>
             <p className="mt-2">
               Email:{" "}
-              <a href="mailto:info@crecenia.com" className="text-brand-primary hover:underline">
-                info@crecenia.com
+              <a href="mailto:crecenia.contact@gmail.com" className="text-brand-primary hover:underline">
+                crecenia.contact@gmail.com
               </a>
             </p>
             <p className="mt-4">

@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Cog, Globe2, Handshake, Lightbulb } from "lucide-react";
 
-import type { TeamValue } from "../../../data/types";
+import type { TeamValue } from "../../../types/team/team-value";
 
 const iconMap = {
   handshake: Handshake,

@@ -5,10 +5,8 @@ import { CalendarClock, ChevronUp, MessageCircle, Phone, X } from "lucide-react"
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { whatsappLink } from "@/config/contact";
 import { useHeaderVisibility } from "@/hooks/useHeaderVisibility";
-
-const whatsappHref =
-  "https://wa.me/34675423776?text=Hola%20Crecen%20IA%2C%20quiero%20saber%20m%C3%A1s%20sobre%20sus%20soluciones";
 export function FloatingActions() {
   const pathname = usePathname();
   const isHome = pathname === "/";
@@ -45,7 +43,7 @@ export function FloatingActions() {
                 className="flex flex-col items-end gap-2"
               >
                 <motion.a
-                  href={whatsappHref}
+                  href={whatsappLink}
                   target="_blank"
                   rel="noreferrer"
                   className="group inline-flex items-center gap-3 rounded-full border border-brand-primary/40 bg-white px-4 py-2 text-sm font-medium text-brand-primary shadow-md shadow-brand-primary/20 transition-colors duration-200 hover:border-brand-primary hover:text-brand-secondary"

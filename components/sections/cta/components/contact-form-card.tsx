@@ -4,7 +4,7 @@ import { useActionState, useEffect, useRef } from "react";
 import { useFormStatus } from "react-dom";
 import { motion } from "framer-motion";
 
-import { submitContactForm } from "@/app/actions/forms";
+import { submitContactForm } from "@/lib/actions/formHandlers";
 import { FormInputField, FormTextareaField } from "@/components/shared/form/form-field";
 import { GlassPanel } from "@/components/ui/glass-panel";
 import { Button } from "@/components/ui/button";

@@ -140,17 +140,17 @@ export const realEstateCaseCopy: RealEstateCaseCopy = {
 export const realEstateJourney: RealEstateJourneyCopy = {
   title: "Del primer lead a la entrega de llaves",
   description:
-    "Orquestamos la relaci??n con compradores, socios y obra desde un gnico hub inteligente, evitando fugas de informaci??n en cada fase.",
+    "Orquestamos la relación con compradores, socios y obra desde un sistema hub inteligente, evitando fugas de información en cada fase.",
   stages: [
     {
-      title: "Captaci??n precisa",
+      title: "Captación precisa",
       description:
-        "Sincronizamos portales, CRM y redes para calificar leads al momento e iniciar seguimientos autom??ticos.",
+        "Sincronizamos portales, CRM y redes para calificar leads al momento e iniciar seguimientos automáticos.",
     },
     {
-      title: "Documentaci??n sin fricci??n",
+      title: "Documentación sin fricción",
       description:
-        "Generamos y versionamos contratos, anexos y licencias con controles y aprobaciones autom??ticas.",
+        "Generamos y versionamos contratos, anexos y licencias con controles y aprobaciones automáticas.",
     },
     {
       title: "Obra trazable",
@@ -180,7 +180,7 @@ export const realEstateCaseStudies: readonly RealEstateCaseStudy[] = [
     description:
       "Automatizamos el ciclo de preventa a firma integrando CRM, marketing automation y firma electrónica. Los asesores ahora dedican su tiempo a cerrar acuerdos mientras la IA coordina documentación y recordatorios.",
     image: {
-      src: "/images/use-cases/inmobiliaria.jpg",
+      src: "/images/use-cases/inmobiliaria-y-construccion/caso-inmobiliaria.jpg",
       alt: "Axonometría de un complejo residencial moderno",
     },
     metrics: [
@@ -193,7 +193,7 @@ export const realEstateCaseStudies: readonly RealEstateCaseStudy[] = [
     description:
       "Digitalizamos la lectura de pliegos, analizamos partidas y conectamos el ERP con proveedores para que la aprobación de compras y certificaciones sea automática y trazable.",
     image: {
-      src: "/images/use-cases/comercio.jpg",
+      src: "/images/use-cases/inmobiliaria-y-construccion/caso-constructora.jpg",
       alt: "Equipo de obra revisando planos digitales en la construcción",
     },
     metrics: [

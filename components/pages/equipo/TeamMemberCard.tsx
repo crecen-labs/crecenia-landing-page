@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 import { Github, Linkedin, Twitter, UserRound } from "lucide-react";
 
-import type { TeamMember } from "../../../data/types";
+import type { TeamMember } from "../../../types/team/team-member";
 
 type TeamMemberCardProps = {
   member: TeamMember;

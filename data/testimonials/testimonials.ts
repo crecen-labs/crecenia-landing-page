@@ -7,7 +7,7 @@ export const testimonials: readonly Testimonial[] = [
     company: "TechCorp",
     quote:
       "CrecenIA transformó completamente nuestra atención al cliente. Ahora respondemos 24/7 sin aumentar costos.",
-    image: "/professional-woman-diverse.png",
+    image: "/images/testimonials/professional-woman-diverse.png",
   },
   {
     name: "Carlos Ruiz",
@@ -15,7 +15,7 @@ export const testimonials: readonly Testimonial[] = [
     company: "InnovaRetail",
     quote:
       "La automatización de procesos nos permitió reducir tareas manuales en un 70%. Increíble ROI.",
-    image: "/professional-man.jpg",
+    image: "/images/testimonials/professional-man.jpg",
   },
   {
     name: "Ana Martínez",
@@ -23,6 +23,6 @@ export const testimonials: readonly Testimonial[] = [
     company: "HotelPlus",
     quote:
       "El chatbot de reservas ha mejorado nuestra conversión y la experiencia de nuestros huéspedes.",
-    image: "/professional-woman-smiling.png",
+    image: "/images/testimonials/professional-woman-smiling.png",
   },
 ] as const;

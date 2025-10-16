@@ -4,6 +4,7 @@ import { useCallback } from "react";
 import { motion } from "framer-motion";
 import { Bot } from "lucide-react";
 
+import { fadeInUpInView } from "@/components/animations/presets";
 import { GlassPanel } from "@/components/ui/glass-panel";
 import { Button } from "@/components/ui/button";
 import { demoScenarioPoints } from "@/data/demo/demo-scenario-points";
@@ -17,10 +18,7 @@ export function DemoHero() {
   return (
     <div className="grid gap-16 lg:grid-cols-[1.15fr_minmax(0,1fr)] lg:items-center">
       <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6 }}
+        {...fadeInUpInView({ distance: 40, duration: 0.6, amount: 0.3 })}
         className="space-y-6"
       >
         <h1 className="font-orbitron text-4xl font-bold leading-tight text-brand-primary md:text-5xl">
@@ -46,10 +44,7 @@ export function DemoHero() {
       </motion.div>
 
       <motion.div
-        initial={{ opacity: 0, y: 40 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, amount: 0.3 }}
-        transition={{ duration: 0.6, delay: 0.1 }}
+        {...fadeInUpInView({ distance: 40, duration: 0.6, delay: 0.1, amount: 0.3 })}
         className="relative mx-auto w-full max-w-lg"
       >
         <GlassPanel className="relative p-8">

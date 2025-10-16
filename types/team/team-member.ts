@@ -8,11 +8,3 @@ export type TeamMember = {
     url: string;
   }[];
 };
-
-export type TeamValueIcon = "handshake" | "cog" | "lightbulb" | "globe";
-
-export type TeamValue = {
-  title: string;
-  description: string;
-  icon: TeamValueIcon;
-};

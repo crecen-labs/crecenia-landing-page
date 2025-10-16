@@ -3,6 +3,7 @@
 import { motion, type MotionProps } from "framer-motion";
 import type { CSSProperties, ReactNode } from "react";
 
+import { fadeInUpInView } from "@/components/animations/presets";
 import { cn } from "@/lib/utils";
 
 type HeaderTone = "light" | "brand" | "muted";
@@ -36,13 +37,6 @@ const eyebrowToneStyles: Record<EyebrowTone, string> = {
   secondary:
     "border-brand-secondary text-brand-secondary",
   muted: "border-brand-secondary text-brand-muted",
-};
-
-const baseMotion: MotionProps = {
-  initial: { opacity: 0, y: 30 },
-  whileInView: { opacity: 1, y: 0 },
-  viewport: { once: true },
-  transition: { duration: 0.8 },
 };
 
 type SectionHeaderProps = {
@@ -93,23 +87,20 @@ export function SectionHeader({
   const baseTitleClass =
     "font-orbitron text-4xl font-bold md:text-5xl";
   const baseDescriptionClass =
-    "font-inter text-lg leading-relaxed md:text-xl";
+    "font-inter text-lg leading-relaxed md:text-xl mb-12";
 
   const toneClass = toneStyles[tone] ?? toneStyles.light;
 
   return (
     <motion.div
-      {...baseMotion}
+      {...fadeInUpInView({ distance: 30, duration: 0.8 })}
       {...motionProps}
       style={style}
       className={cn(alignmentClass, wrapperClassName)}
     >
       {eyebrowText ? (
         <motion.span
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
+          {...fadeInUpInView({ distance: 16, duration: 0.6 })}
           {...eyebrowMotionProps}
           className={cn(
             "inline-flex items-center justify-center rounded-full border-2 bg-brand-light px-4 py-1 font-roboto-mono text-xs uppercase tracking-[0.3em]",
@@ -122,10 +113,7 @@ export function SectionHeader({
       ) : null}
 
       <motion.h2
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.6 }}
+        {...fadeInUpInView({ distance: 20, duration: 0.6 })}
         {...titleMotionProps}
         className={cn(
           baseTitleClass,
@@ -152,10 +140,7 @@ export function SectionHeader({
 
       {description ? (
         <motion.p
-          initial={{ opacity: 0, y: 18 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.1 }}
+          {...fadeInUpInView({ distance: 18, duration: 0.6, delay: 0.1 })}
           {...descriptionMotionProps}
           className={cn(
             baseDescriptionClass,

@@ -2,12 +2,12 @@
 
 import { motion } from "framer-motion";
 
-import { HERO_BACKGROUND_GRADIENT } from "@/data/hero-section";
+import { fadeInUp } from "@/components/animations/presets";
+import { NeuralNetworkBackground } from "@/components/animations/backgrounds/NeuralNetworkBackground";
+import { heroContent } from "@/config/hero";
 import { useScrollToSection } from "@/hooks/useScrollToSection";
-
 import { HeroActions } from "@/components/sections/hero/components/hero-actions";
 import { HeroHeadlines } from "@/components/sections/hero/components/hero-headlines";
-import { NeuralNetworkBackground } from "@/components/sections/hero/components/neural-network-background";
 
 export function HeroSection() {
   const scrollToSection = useScrollToSection();
@@ -19,7 +19,7 @@ export function HeroSection() {
     >
       <div
         className="absolute inset-0"
-        style={{ background: HERO_BACKGROUND_GRADIENT }}
+        style={{ background: heroContent.backgroundGradient }}
       />
 
       <NeuralNetworkBackground />
@@ -27,9 +27,7 @@ export function HeroSection() {
       <div className="container relative z-10 mx-auto px-4 py-20">
         <div className="mx-auto max-w-7xl">
           <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
+            {...fadeInUp({ distance: 50, duration: 0.8 })}
             className="mx-auto max-w-4xl space-y-12 text-center"
           >
             <HeroHeadlines />

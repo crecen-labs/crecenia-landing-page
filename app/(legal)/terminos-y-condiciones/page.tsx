@@ -1,5 +1,6 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
+import Link from "next/link";
 
 export const metadata = {
   title: "Política de Privacidad | Crecen IA",
@@ -148,12 +149,12 @@ export default function TerminosPage() {
             </p>
             <p className="mt-2">
               Email:{" "}
-              <a
-                href="mailto:info@crecenia.com"
+              <Link
+                href="mailto:crecenia.contact@gmail.com"
                 className="text-brand-primary hover:underline"
               >
-                info@crecenia.com
-              </a>
+                crecenia.contact@gmail.com
+              </Link>
             </p>
           </section>
         </div>

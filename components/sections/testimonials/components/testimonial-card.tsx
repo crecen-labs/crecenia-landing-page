@@ -4,7 +4,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
 
-import type { Testimonial } from "@/data/testimonials-section";
+import type { Testimonial } from "@/data/testimonials/testimonials";
 import { Card } from "@/components/ui/card";
 
 interface TestimonialCardProps {

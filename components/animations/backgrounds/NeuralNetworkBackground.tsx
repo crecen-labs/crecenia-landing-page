@@ -144,3 +144,4 @@ function AnimatedNode({ node }: AnimatedNodeProps) {
     </motion.div>
   );
 }
+

@@ -1,11 +1,7 @@
 import type { ComponentType, SVGProps } from "react";
 import { motion } from "framer-motion";
 
-import {
-  contactEmail,
-  contactSchedule,
-  socialLinks,
-} from "@/data/cta-section";
+import { contactInfo, socialLinks } from "@/config/contact";
 
 export function SocialLinksCard() {
   return (
@@ -23,13 +19,13 @@ export function SocialLinksCard() {
       </div>
       <div className="mt-6 space-y-3 font-inter text-sm text-brand-primary">
         <a
-          href={`mailto:${contactEmail}`}
+          href={`mailto:${contactInfo.email}`}
           className="block text-base text-brand-primary transition hover:text-brand-secondary"
         >
-          {contactEmail}
+          {contactInfo.email}
         </a>
         <p className="text-xs uppercase tracking-[0.35em] text-brand-secondary">
-          {contactSchedule}
+          {contactInfo.schedule}
         </p>
       </div>
     </motion.div>

@@ -4,27 +4,13 @@ import { motion } from "framer-motion";
 import { Mail, Phone, Clock, Instagram, Linkedin } from "lucide-react";
 import Link from "next/link";
 
+import { fadeInUpInView } from "@/components/animations/presets";
+import { fadeInItem, staggerContainer } from "@/components/animations/variants";
 import { SocialIconLink } from "@/components/ui/social-icon-link";
 
 export function Footer() {
-  const containerVariants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.1,
-      },
-    },
-  };
-
-  const itemVariants = {
-    hidden: { opacity: 0, y: 20 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { duration: 0.5 },
-    },
-  };
+  const containerVariants = staggerContainer(0.1);
+  const itemVariants = fadeInItem(20, 0.5);
 
   return (
     <footer className="relative bg-brand-primary text-brand-light overflow-hidden">
@@ -168,10 +154,7 @@ export function Footer() {
 
         {/* Social Media Section */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.4, duration: 0.5 }}
+          {...fadeInUpInView({ distance: 20, duration: 0.5, delay: 0.4 })}
           className="mb-12 flex justify-center gap-6 border-b border-brand-light pb-12"
         >
           <SocialIconLink href="https://www.instagram.com/crecen.ia/" label="Instagram de Crecen IA">
@@ -193,10 +176,7 @@ export function Footer() {
 
         {/* Copyright Section */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.6, duration: 0.5 }}
+          {...fadeInUpInView({ distance: 10, duration: 0.5, delay: 0.6 })}
           className="text-center"
         >
           <p className="font-inter text-brand-white text-sm mb-2">

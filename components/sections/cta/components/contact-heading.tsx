@@ -10,7 +10,7 @@ export function ContactHeading() {
       tone="brand"
       align="center"
       titleClassName="mt-6 mb-6 md:text-6xl"
-      descriptionClassName="mx-auto mt-4 max-w-2xl text-brand-secondary leading-relaxed"
+      descriptionClassName="mx-auto mt-4 max-w-2xl text-brand-muted leading-relaxed"
       separatorClassName="mx-auto mb-6 w-32"
       wrapperClassName="mx-auto max-w-4xl text-center"
     />

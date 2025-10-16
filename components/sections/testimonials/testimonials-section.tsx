@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence } from "framer-motion";
 
-import { testimonials } from "@/data/testimonials-section";
+import { testimonials } from "@/data/testimonials/testimonials";
 import { TestimonialCard } from "@/components/sections/testimonials/components/testimonial-card";
 import { TestimonialNavigation } from "@/components/sections/testimonials/components/testimonial-navigation";
 import { TestimonialsHeader } from "@/components/sections/testimonials/components/testimonials-header";

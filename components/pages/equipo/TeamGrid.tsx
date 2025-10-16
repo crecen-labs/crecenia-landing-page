@@ -2,7 +2,7 @@
 
 import { motion } from "framer-motion";
 
-import type { TeamMember } from "../../../data/types";
+import type { TeamMember } from "../../../types/team/team-member";
 import { TeamMemberCard } from "./TeamMemberCard";
 
 type TeamGridProps = {

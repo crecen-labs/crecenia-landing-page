@@ -90,7 +90,7 @@ export const localCaseStudies: readonly LocalCaseStudy[] = [
     description:
       "Implementamos recorridos personalizados post-compra y recomendaciones inteligentes. Los clientes reciben mensajes oportunos según su historial y preferencias.",
     image: {
-      src: "/images/use-cases/comercio.jpg",
+      src: "/images/use-cases/comercio-local/caso-tienda-local.jpg",
       alt: "Clientes felices en tienda local",
     },
     metrics: [
@@ -104,7 +104,7 @@ export const localCaseStudies: readonly LocalCaseStudy[] = [
     description:
       "Unificamos inventario y automatizamos campañas segmentadas por categorías. Las vendedoras administran pedidos y reservas sin duplicar tareas.",
     image: {
-      src: "/images/use-cases/ocio.jpg",
+      src: "/images/use-cases/comercio-local/caso-marketplace.jpg",
       alt: "Marketplace artesanal con productos digitales",
     },
     metrics: [

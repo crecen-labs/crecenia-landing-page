@@ -1,7 +1,9 @@
 import { useRef, useState } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion } from "framer-motion";
 import { Play } from "lucide-react";
 
+import { fadeInUpInView, scaleInInView, slideInLeftInView, slideInRightInView } from "@/components/animations/presets";
+import { useScrollTransforms } from "@/components/animations/useScrollTransforms";
 import type { ServiceItem } from "@/types/services/services-item";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -18,14 +20,17 @@ export function ServiceCard({ service }: ServiceCardProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [isDemoActive, setIsDemoActive] = useState(false);
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
+  const { values } = useScrollTransforms(
+    ref,
+    [
+      { key: "opacity", input: [0, 0.2, 0.5, 0.8, 1], output: [0, 1, 1, 1, 0] },
+      { key: "scale", input: [0, 0.2, 0.5, 0.8, 1], output: [0.95, 1, 1, 1, 0.95] },
+      { key: "y", input: [0, 0.2, 0.5, 0.8, 1], output: [50, 0, 0, 0, -50] },
+    ],
+    { offset: ["start end", "end start"] },
+  );
 
-  const opacity = useTransform(scrollYProgress, [0, 0.2, 0.5, 0.8, 1], [0, 1, 1, 1, 0]);
-  const scale = useTransform(scrollYProgress, [0, 0.2, 0.5, 0.8, 1], [0.95, 1, 1, 1, 0.95]);
-  const y = useTransform(scrollYProgress, [0, 0.2, 0.5, 0.8, 1], [50, 0, 0, 0, -50]);
+  const { opacity, scale, y } = values;
 
   const handleDemoClick = () => {
     setIsDemoActive(false);
@@ -44,15 +49,11 @@ export function ServiceCard({ service }: ServiceCardProps) {
 
         <div className="relative z-10 grid gap-8 p-8 md:grid-cols-2 md:p-12">
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.2, duration: 0.8 }}
+            {...slideInLeftInView({ offset: 50, duration: 0.8, delay: 0.2 })}
             className="flex flex-col justify-center space-y-6"
           >
             <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.3, duration: 0.6 }}
+              {...scaleInInView({ from: 0.5, duration: 0.6, delay: 0.3 })}
               className="inline-flex items-center gap-3"
             >
               <span className="font-orbitron text-6xl font-bold text-brand-primary/20">
@@ -62,36 +63,28 @@ export function ServiceCard({ service }: ServiceCardProps) {
             </motion.div>
 
             <motion.div
-              initial={{ opacity: 0, scale: 0.5 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              transition={{ delay: 0.4, duration: 0.6 }}
+              {...scaleInInView({ from: 0.5, duration: 0.6, delay: 0.4 })}
               className="inline-flex h-20 w-20 items-center justify-center rounded-2xl bg-brand-primary"
             >
               <service.icon className="h-10 w-10 text-white" />
             </motion.div>
 
             <motion.h3
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5, duration: 0.6 }}
+              {...fadeInUpInView({ distance: 20, duration: 0.6, delay: 0.5 })}
               className="font-orbitron text-3xl font-bold text-brand-primary md:text-4xl"
             >
               {service.title}
             </motion.h3>
 
             <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6, duration: 0.6 }}
+              {...fadeInUpInView({ distance: 20, duration: 0.6, delay: 0.6 })}
               className="font-inter text-lg leading-relaxed text-gray-700"
             >
               {service.description}
             </motion.p>
 
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7, duration: 0.6 }}
+              {...fadeInUpInView({ distance: 20, duration: 0.6, delay: 0.7 })}
             >
               <Button
                 onClick={handleDemoClick}
@@ -104,9 +97,7 @@ export function ServiceCard({ service }: ServiceCardProps) {
           </motion.div>
 
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ delay: 0.4, duration: 0.8 }}
+            {...slideInRightInView({ offset: 50, duration: 0.8, delay: 0.4 })}
             className="flex items-center justify-center"
           >
             <div className="relative h-full min-h-[300px] w-full">
