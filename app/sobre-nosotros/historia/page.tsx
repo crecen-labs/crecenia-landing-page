@@ -1,8 +1,8 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Navbar } from "@/components/navbar"
-import { Footer } from "@/components/footer"
+import { Header } from "@/components/layout/header"
+import { Footer } from "@/components/layout/footer"
 import { Button } from "@/components/ui/button"
 import { BookOpen, Rocket, Award, TrendingUp, ArrowRight } from "lucide-react"
 import Link from "next/link"
@@ -41,7 +41,7 @@ const milestones = [
 export default function HistoriaPage() {
   return (
     <main className="min-h-screen bg-white">
-      <Navbar />
+      <Header />
 
       {/* Hero Section */}
       <section className="pt-32 pb-20 bg-gradient-to-b from-brand-primary to-brand-primary/80">
