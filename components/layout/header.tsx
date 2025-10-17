@@ -21,6 +21,7 @@ export function Header() {
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [mobileExpandedMenu, setMobileExpandedMenu] = useState<string | null>(null);
   const originalBodyOverflow = useRef<string | null>(null);
+  const pendingSectionRef = useRef<string | null>(null);
   // Derived values
   const scrollTo = useSectionScroll(isHome);
   const computedShow = useHeaderVisibility(isHome);
@@ -50,10 +51,43 @@ export function Header() {
       }
     };
   }, [isMobileMenuOpen]);
+  useEffect(() => {
+    if (!isMobileMenuOpen && pendingSectionRef.current) {
+      const targetSection = pendingSectionRef.current;
+      pendingSectionRef.current = null;
+
+      if (typeof window !== "undefined") {
+        let rafId = 0;
+        let rafId2 = 0;
+
+        rafId = window.requestAnimationFrame(() => {
+          rafId2 = window.requestAnimationFrame(() => {
+            scrollTo(targetSection);
+          });
+        });
+
+        return () => {
+          if (rafId) {
+            window.cancelAnimationFrame(rafId);
+          }
+          if (rafId2) {
+            window.cancelAnimationFrame(rafId2);
+          }
+        };
+      }
+
+      scrollTo(targetSection);
+    }
+  }, [isMobileMenuOpen, scrollTo]);
 
   const handleNavClick = (sectionId: string) => {
-    scrollTo(sectionId);
-    setIsMobileMenuOpen(false);
+    if (isMobileMenuOpen) {
+      pendingSectionRef.current = sectionId;
+      setIsMobileMenuOpen(false);
+      setMobileExpandedMenu(null);
+    } else {
+      scrollTo(sectionId);
+    }
     setActiveDropdown(null);
   };
 
